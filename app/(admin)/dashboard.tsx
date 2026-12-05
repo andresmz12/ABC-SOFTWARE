@@ -34,6 +34,7 @@ interface DashStats {
   openDisputes: number;
   pendingWOs: number;
   pendingInvoices: number;
+  pendingReports: number;
 }
 
 interface DashJob {
@@ -388,7 +389,7 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab]     = useState<CountryTab>('global');
   const [loading, setLoading]         = useState(true);
   const [refreshing, setRefreshing]   = useState(false);
-  const [stats, setStats]             = useState<DashStats>({ activeJobs: 0, pendingProviders: 0, clients: 0, revenue: 0, openDisputes: 0, pendingWOs: 0, pendingInvoices: 0 });
+  const [stats, setStats]             = useState<DashStats>({ activeJobs: 0, pendingProviders: 0, clients: 0, revenue: 0, openDisputes: 0, pendingWOs: 0, pendingInvoices: 0, pendingReports: 0 });
   const [jobs, setJobs]               = useState<DashJob[]>([]);
   const [providers, setProviders]     = useState<DashProvider[]>([]);
   const [clients, setClients]         = useState<DashClient[]>([]);
@@ -437,8 +438,13 @@ export default function AdminDashboard() {
         .select('id', { count: 'exact', head: true })
         .eq('status', 'pending_approval');
 
-      const [pendingCompRes, pendingIndepRes, clientsCountRes, activeJobsRes, revenueRes, disputesRes, pendingWOsRes, pendingInvoicesRes] = await Promise.all([
-        pendingCompQ, pendingIndepQ, clientsQ, activeJQ, revenueQ, disputesQ, pendingWOsQ, pendingInvoicesQ,
+      const pendingReportsQ = supabase
+        .from('job_reports')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', 'submitted');
+
+      const [pendingCompRes, pendingIndepRes, clientsCountRes, activeJobsRes, revenueRes, disputesRes, pendingWOsRes, pendingInvoicesRes, pendingReportsRes] = await Promise.all([
+        pendingCompQ, pendingIndepQ, clientsQ, activeJQ, revenueQ, disputesQ, pendingWOsQ, pendingInvoicesQ, pendingReportsQ,
       ]);
 
       const revenue = (revenueRes.data ?? []).reduce((s: number, r: any) => s + (r.bid_amount_usd ?? r.bid_amount_cop ?? 0), 0);
@@ -451,6 +457,7 @@ export default function AdminDashboard() {
         openDisputes:     disputesRes.count ?? 0,
         pendingWOs:       pendingWOsRes.count ?? 0,
         pendingInvoices:  pendingInvoicesRes.count ?? 0,
+        pendingReports:   pendingReportsRes.count ?? 0,
       });
 
       // ── Jobs ──────────────────────────────────────────────────────────────
@@ -716,6 +723,13 @@ export default function AdminDashboard() {
               value={stats.pendingInvoices}
               color={C.accent2}
               onPress={() => router.push('/(admin)/invoices' as any)}
+            />
+            <StatCard
+              icon="camera"
+              label={es ? 'Reportes por revisar' : 'Reports to Review'}
+              value={stats.pendingReports}
+              color="#8B5CF6"
+              onPress={() => router.push('/(admin)/reports' as any)}
             />
           </View>
 

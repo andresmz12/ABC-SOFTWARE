@@ -57,6 +57,8 @@ export default function Index() {
         router.replace('/(client)/home');
       } else if (user.role === 'company' || user.role === 'independent') {
         router.replace('/(provider)/home');
+      } else if (user.role === 'employee') {
+        router.replace('/(employee)/home');
       } else if (user.role === 'admin') {
         router.replace('/(admin)/dashboard');
       } else {

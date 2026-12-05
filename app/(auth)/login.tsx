@@ -59,6 +59,7 @@ export default function Login() {
     if (loggedInUser?.role === 'client') router.replace('/(client)/home');
     else if (loggedInUser?.role === 'company' || loggedInUser?.role === 'independent') router.replace('/(provider)/home');
     else if (loggedInUser?.role === 'admin') router.replace('/(admin)/dashboard');
+    else if (loggedInUser?.role === 'employee') router.replace('/(employee)/home');
     else {
       // Auth succeeded but no profile found in any table.
       // Distinguish between two cases BEFORE signing out (getUser needs the live session).

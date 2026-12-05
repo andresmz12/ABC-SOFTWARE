@@ -140,6 +140,11 @@ export default function ProviderInvoice() {
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <Feather name="alert-circle" size={32} color={C.danger} />
           <Text style={{ color: C.textSecondary, fontFamily: F.r, marginTop: 12, textAlign: 'center' }}>{error}</Text>
+          {!!error && /job report/i.test(error) && !!jobId && (
+            <TouchableOpacity onPress={() => router.replace({ pathname: '/(provider)/job-report', params: { jobId } } as any)} style={{ marginTop: 16 }}>
+              <Text style={{ color: C.accent, fontFamily: F.s }}>{es ? 'Ir al reporte del trabajo' : 'Go to the job report'}</Text>
+            </TouchableOpacity>
+          )}
           <TouchableOpacity onPress={load} style={{ marginTop: 16 }}>
             <Text style={{ color: C.accent, fontFamily: F.s }}>{es ? 'Reintentar' : 'Retry'}</Text>
           </TouchableOpacity>

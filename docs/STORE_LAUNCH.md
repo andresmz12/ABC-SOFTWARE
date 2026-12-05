@@ -28,10 +28,10 @@ Estado del repo: ✅ = ya hecho en el código · 👤 = lo tienen que hacer uste
 
 ## 2. Preparar Supabase y secretos (👤)
 
-1. Ejecutar migraciones (`supabase/migrations/…037_invoices.sql` incluida) en el proyecto de **producción**. Recomendado: probarlas antes en un proyecto de staging vacío.
+1. Ejecutar migraciones (**`037_invoices.sql` y `038_employees_field_reports.sql`** incluidas; la 038 crea empleados, asignaciones, reportes de campo y el bucket privado `job-reports`) en el proyecto de **producción**. Recomendado: probarlas antes en un proyecto de staging vacío.
 2. Desplegar funciones:
    ```bash
-   supabase functions deploy send-email delete-account
+   supabase functions deploy send-email delete-account manage-employee job-report-pdf
    supabase secrets set SENDGRID_API_KEY=SG.xxx FROM_EMAIL=noreply@tu-dominio.com
    ```
 3. En SendGrid, verificar el dominio/remitente (si no, los correos caen en spam o se rechazan).
@@ -66,7 +66,7 @@ Pruebe en teléfono real: registro de los 3 roles, login, publicar trabajo, ofer
    - **App Privacy** (etiquetas de nutrición): ver sección 8.
    - **URL de privacidad** y **URL de soporte** (obligatorias).
    - **Clasificación por edades**: 4+ (sin contenido sensible). Cuestionario honesto: sin contenido generado por usuarios público (chat solo con soporte).
-   - **Información de revisión**: usuario y contraseña de demo de **cada rol** (cliente, proveedor, admin si aplica) y las notas de la sección 9.
+   - **Información de revisión**: usuario y contraseña de demo de **cada rol** (cliente, proveedor/empresa, **empleado**, admin si aplica) y las notas de la sección 9.
 6. *Enviar para revisión*. Tiempo típico: 24–48 h; si rechazan, responden en Resolution Center.
 
 ## 5. Google Play (👤)
@@ -140,6 +140,7 @@ Datos que la app recopila (según el código): correo, nombre, teléfono, direcc
 > ProVendor is a marketplace for physical cleaning services performed outside the app (Guideline 3.1.3(e)); no digital goods are sold, so no in-app purchases are used. Accounts require verification by our admin team, so please use the pre-approved demo accounts below.
 > Client demo: `____@____` / `________`
 > Provider demo: `____@____` / `________`
+> Employee demo (field staff of the demo company): `____@____` / `________`
 > Account deletion: Profile → "Delete my account". Privacy policy and Terms are linked on the welcome screen and in Profile.
 > Location is used only while the app is open, to show nearby jobs (optional).
 

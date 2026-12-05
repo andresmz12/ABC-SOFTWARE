@@ -126,6 +126,8 @@ export default function ProviderLayout() {
       <Tabs.Screen name="payments"      options={{ href: null }} />
       <Tabs.Screen name="invoice"       options={{ href: null }} />
       <Tabs.Screen name="invoices"      options={{ href: null }} />
+      <Tabs.Screen name="team"          options={{ href: null }} />
+      <Tabs.Screen name="job-report"    options={{ href: null }} />
     </Tabs>
   );
 }

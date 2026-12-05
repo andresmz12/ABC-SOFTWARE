@@ -76,6 +76,7 @@ serve(async (req) => {
   await admin.from('clients').update(scrub).eq('user_id', uid);
   await admin.from('independents').update(scrub).eq('user_id', uid);
   await admin.from('companies').update({ company_name: 'Deleted company', phone: '', address: '' }).eq('user_id', uid);
+  await admin.from('employees').update({ full_name: 'Deleted user', phone: '', status: 'inactive' }).eq('user_id', uid);
   await admin.from('users').update({
     email: `deleted-${tag}@deleted.invalid`,
     status: 'suspended',

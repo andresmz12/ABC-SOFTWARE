@@ -485,6 +485,23 @@ export default function ProviderProfile() {
           <LanguageToggle />
         </View>
 
+        {user?.role === 'company' && (
+          <TouchableOpacity
+            onPress={() => router.push('/(provider)/team' as any)}
+            style={{
+              backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16,
+              height: 56, alignItems: 'center', justifyContent: 'center', marginBottom: 12, flexDirection: 'row',
+            }}
+            activeOpacity={0.85}
+          >
+            <Feather name="users" size={16} color={C.accent} style={{ marginRight: 8 }} />
+            <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+              {es ? 'Mi equipo (empleados)' : 'My Team (employees)'}
+            </Text>
+            <Feather name="chevron-right" size={16} color={C.textMuted} style={{ position: 'absolute', right: 16 }} />
+          </TouchableOpacity>
+        )}
+
         {/* Invoices */}
         <TouchableOpacity
           onPress={() => router.push('/(provider)/invoices' as any)}

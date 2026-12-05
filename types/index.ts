@@ -1,4 +1,4 @@
-export type UserRole = 'company' | 'independent' | 'client' | 'admin';
+export type UserRole = 'company' | 'independent' | 'client' | 'admin' | 'employee';
 export type UserStatus = 'active' | 'pending' | 'approved' | 'rejected' | 'suspended';
 export type Country = 'usa' | 'colombia';
 export type Language = 'en' | 'es';
@@ -298,4 +298,50 @@ export interface Invoice {
   paid_at?: string | null;
   created_at: string;
   items?: InvoiceItem[];
+}
+
+// ─── Employees & field reports ────────────────────────────────────────────────
+
+export interface Employee {
+  id: string;
+  user_id: string;
+  company_id: string;
+  company_name?: string | null;
+  full_name: string;
+  phone?: string | null;
+  email: string;
+  preferred_language: Language;
+  status: 'active' | 'inactive';
+  created_at: string;
+}
+
+export type EntryKind = 'before' | 'progress' | 'after' | 'note' | 'issue';
+export type ReportStatus = 'draft' | 'submitted' | 'approved' | 'changes_requested';
+
+export interface ReportEntry {
+  id: string;
+  job_request_id: string;
+  author_id: string;
+  author_name?: string | null;
+  author_role: 'employee' | 'provider';
+  kind: EntryKind;
+  note?: string | null;
+  photo_path?: string | null;
+  included: boolean;
+  created_at: string;
+  photo_url?: string | null; // signed URL, filled client-side
+}
+
+export interface JobReport {
+  id: string;
+  job_request_id: string;
+  provider_id: string;
+  status: ReportStatus;
+  summary?: string | null;
+  submitted_at?: string | null;
+  reviewed_at?: string | null;
+  admin_notes?: string | null;
+  pdf_path?: string | null;
+  pdf_generated_at?: string | null;
+  created_at: string;
 }

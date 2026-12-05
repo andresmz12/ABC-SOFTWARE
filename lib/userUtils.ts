@@ -111,6 +111,27 @@ export async function getUserProfile(userId: string): Promise<UnifiedUser | null
     }
   }
 
+  // ── 3. Company employees (field staff) ───────────────────────────────────
+  const { data: emp, error: empErr } = await (supabase as any)
+    .from('employees')
+    .select('user_id, full_name, email, country, preferred_language, status, company_name, created_at')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (empErr) console.warn('[getUserProfile] employees query error:', empErr.message);
+  if (emp) {
+    return {
+      id: userId,
+      email: emp.email ?? '',
+      role: 'employee',
+      status: emp.status === 'active' ? 'approved' : 'suspended',
+      country: emp.country ?? 'usa',
+      preferred_language: emp.preferred_language ?? 'en',
+      push_token: null,
+      name: emp.full_name ?? '',
+      created_at: emp.created_at,
+    };
+  }
+
   return null;
 }
 
@@ -258,6 +279,7 @@ export function homeRouteForRole(role?: string | null): string {
     case 'company':
     case 'independent': return '/(provider)/home';
     case 'admin':       return '/(admin)/dashboard';
+    case 'employee':    return '/(employee)/home';
     default:            return '/(auth)/welcome';
   }
 }

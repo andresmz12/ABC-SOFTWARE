@@ -251,7 +251,15 @@ function CompleteModal({ job, visible, es, userId, onClose, onCompleted }: Compl
 
   const handleComplete = async () => {
     if (!job) return;
+    // "After" photos already uploaded to the field report (by employees or the company) count too.
+    let reportedAfter = 0;
     if (photos.length === 0) {
+      const { count } = await supabase
+        .from('job_report_entries').select('id', { count: 'exact', head: true })
+        .eq('job_request_id', job.id).eq('kind', 'after').not('photo_path', 'is', null);
+      reportedAfter = count ?? 0;
+    }
+    if (photos.length === 0 && reportedAfter === 0) {
       Alert.alert(
         es ? 'Foto requerida' : 'Photo required',
         es
@@ -645,6 +653,7 @@ function JobCard({
   onDispute,
   onSignWO,
   onInvoice,
+  onReport,
 }: {
   job: JobRequest;
   appStatus?: string;
@@ -657,6 +666,7 @@ function JobCard({
   onDispute?: () => void;
   onSignWO?: () => void;
   onInvoice?: () => void;
+  onReport?: () => void;
 }) {
   const isCommercial = job.service_type === 'commercial';
   const accentColor = isCommercial ? C.accent2 : C.accent;
@@ -746,7 +756,7 @@ function JobCard({
       </View>
 
       {/* Action buttons — Sign WO / Start Job / Complete Job / Withdraw / Dispute */}
-      {(onSignWO || (job.status === 'accepted' && onStart) || (job.status === 'in_progress' && onComplete) || (appStatus === 'pending' && onWithdraw) || ((job.status === 'in_progress' || job.status === 'completed') && onDispute) || (job.status === 'completed' && onInvoice)) ? (
+      {(onSignWO || (job.status === 'accepted' && onStart) || (job.status === 'in_progress' && onComplete) || (appStatus === 'pending' && onWithdraw) || ((job.status === 'in_progress' || job.status === 'completed') && onDispute) || (job.status === 'completed' && onInvoice) || ((job.status === 'accepted' || job.status === 'in_progress' || job.status === 'completed') && onReport)) ? (
         <View style={{ borderTopWidth: 1, borderTopColor: C.line }}>
           {/* WO Signature Banner */}
           {onSignWO && (
@@ -806,6 +816,18 @@ function JobCard({
               <Feather name="x-circle" size={15} color={C.danger} />
               <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
                 {es ? 'Retirar Aplicación' : 'Withdraw Application'}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {(job.status === 'accepted' || job.status === 'in_progress' || job.status === 'completed') && onReport && (
+            <TouchableOpacity
+              onPress={onReport}
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, gap: 6 }}
+              activeOpacity={0.8}
+            >
+              <Feather name="camera" size={15} color={C.accent2} />
+              <Text style={{ color: C.accent2, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                {es ? 'Reporte y equipo' : 'Report & team'}
               </Text>
             </TouchableOpacity>
           )}
@@ -1079,6 +1101,7 @@ export default function MyJobsScreen() {
       onWithdraw={activeTab === 'applied' && appStatuses[item.id] === 'pending' ? () => handleWithdraw(item) : undefined}
       onDispute={(activeTab === 'active' || activeTab === 'completed') ? () => setDisputeJob(item) : undefined}
       onInvoice={activeTab === 'completed' ? () => openInvoice(item) : undefined}
+      onReport={activeTab === 'active' || activeTab === 'completed' ? () => router.push({ pathname: '/(provider)/job-report', params: { jobId: item.id } } as any) : undefined}
       onSignWO={activeTab === 'active' && woMap[item.id] ? () => router.push({ pathname: '/(shared)/work-order', params: { woId: woMap[item.id] } } as any) : undefined}
     />
   ), [appStatuses, rejectedIds, es, activeTab, router, handleWithdraw, woMap, handleCompleteJob, openInvoice]);
