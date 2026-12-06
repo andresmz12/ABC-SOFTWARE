@@ -10,6 +10,7 @@ import { supabase } from '@/lib/supabase';
 import { useLang } from '@/context/LanguageContext';
 import { C } from '@/constants/theme';
 import { adminAssignJob, adminReassignJob, adminCreateWorkOrder } from '@/lib/jobService';
+import { confirmAction } from '@/lib/dialog';
 
 interface AdminJobFull {
   id: string;
@@ -28,6 +29,7 @@ interface AdminJobFull {
   description: string | null;
   client_id: string;
   client_name: string;
+  client_managed?: boolean;
   created_at: string;
 }
 
@@ -119,12 +121,12 @@ export default function AdminJobDetail() {
       if (jobErr || !jobData) return;
 
       const [clientRes, bidsRes, wosRes] = await Promise.all([
-        supabase.from('clients').select('user_id, full_name').eq('user_id', jobData.client_id).maybeSingle(),
+        supabase.from('clients').select('user_id, full_name, managed').eq('user_id', jobData.client_id).maybeSingle(),
         supabase.from('job_applications').select('*').eq('job_request_id', jobId).order('applied_at', { ascending: false }),
         supabase.from('work_orders').select('id, wo_number, status, provider_id, created_by_admin, created_at').eq('job_request_id', jobId).order('created_at', { ascending: false }),
       ]);
 
-      setJob({ ...(jobData as any), client_name: (clientRes.data as any)?.full_name ?? 'Client' });
+      setJob({ ...(jobData as any), client_name: (clientRes.data as any)?.full_name ?? 'Client', client_managed: !!(clientRes.data as any)?.managed });
 
       const bidRows = (bidsRes.data ?? []) as any[];
       const providerIds = [...new Set(bidRows.map((b) => b.provider_id).filter(Boolean))];
@@ -137,7 +139,12 @@ export default function AdminJobDetail() {
         (cRes.data ?? []).forEach((c: any) => { nameMap[c.user_id] = c.company_name; });
         (iRes.data ?? []).forEach((i: any) => { if (!nameMap[i.user_id]) nameMap[i.user_id] = i.full_name; });
       }
-      setBids(bidRows.map((b) => ({ ...b, provider_name: nameMap[b.provider_id] ?? 'Provider' })));
+      const amountOf = (b: any) => Number(b.bid_amount_usd ?? b.bid_amount_cop ?? Infinity);
+      setBids(
+        bidRows
+          .map((b) => ({ ...b, provider_name: nameMap[b.provider_id] ?? 'Provider' }))
+          .sort((a, b) => amountOf(a) - amountOf(b)),
+      );
       setWos((wosRes.data ?? []) as WORow[]);
     } finally {
       setLoading(false);
@@ -307,7 +314,7 @@ export default function AdminJobDetail() {
             {es ? 'Información del Trabajo' : 'Job Information'}
           </Text>
           {([
-            { icon: 'user'       as const, label: es ? 'Cliente'   : 'Client',   value: job.client_name },
+            { icon: 'user'       as const, label: es ? 'Cliente'   : 'Client',   value: job.client_managed ? `${job.client_name} · ${es ? 'administrado' : 'managed'}` : job.client_name },
             { icon: 'briefcase'  as const, label: es ? 'Servicio'  : 'Service',  value: job.service_type === 'commercial' ? (es ? 'Limpieza Comercial' : 'Commercial Cleaning') : (es ? 'Limpieza Residencial' : 'Residential Cleaning') },
             { icon: 'map-pin'    as const, label: es ? 'Ubicación' : 'Location', value: `${job.city}, ${job.state} ${job.country === 'colombia' ? '🇨🇴' : '🇺🇸'}` },
             { icon: 'calendar'   as const, label: es ? 'Fecha'     : 'Date',     value: `${job.scheduled_date} · ${(job.scheduled_time ?? '').slice(0, 5)}` },
@@ -316,8 +323,8 @@ export default function AdminJobDetail() {
               icon: 'dollar-sign' as const,
               label: es ? 'Presupuesto' : 'Budget',
               value: currency === 'usd'
-                ? (job.budget_max_usd ? `${fmtMoney(job.budget_usd, 'usd')} – ${fmtMoney(job.budget_max_usd, 'usd')}` : fmtMoney(job.budget_usd, 'usd'))
-                : (job.budget_max_cop ? `${fmtMoney(job.budget_cop, 'cop')} – ${fmtMoney(job.budget_max_cop, 'cop')}` : fmtMoney(job.budget_cop, 'cop')),
+                ? fmtMoney(job.budget_usd, 'usd')
+                : fmtMoney(job.budget_cop, 'cop'),
             },
           ]).map(({ icon, label, value }) => (
             <View key={label} style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: 10 }}>
@@ -481,6 +488,36 @@ export default function AdminJobDetail() {
                       {bid.message}
                     </Text>
                   ) : null}
+                  {job.status === 'open' && bid.status === 'pending' && (
+                    <TouchableOpacity
+                      onPress={() => confirmAction(
+                        es ? 'Aceptar oferta' : 'Accept offer',
+                        es
+                          ? `¿Aceptar la oferta de ${bid.provider_name}${job.client_managed ? ` en nombre de ${job.client_name}` : ''}? Se rechazan las demás y se crea la orden de trabajo.`
+                          : `Accept ${bid.provider_name}'s offer${job.client_managed ? ` on behalf of ${job.client_name}` : ''}? The others are rejected and a work order is created.`,
+                        es ? 'Aceptar' : 'Accept',
+                        es ? 'Cancelar' : 'Cancel',
+                        async () => {
+                          setSaving(true);
+                          try {
+                            await adminAssignJob(job.id, bid.provider_id, bid.provider_type, job.client_id, job.country);
+                            await load();
+                          } catch (e: any) {
+                            Alert.alert('Error', e.message ?? 'Unknown error');
+                          } finally {
+                            setSaving(false);
+                          }
+                        },
+                      )}
+                      disabled={saving}
+                      style={{ marginTop: 10, height: 38, borderRadius: 10, backgroundColor: C.accent2, alignItems: 'center', justifyContent: 'center', opacity: saving ? 0.6 : 1 }}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                        {job.client_managed ? (es ? 'Aceptar por el cliente' : 'Accept for the client') : (es ? 'Aceptar oferta' : 'Accept offer')}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               );
             })

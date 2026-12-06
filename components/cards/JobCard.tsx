@@ -39,14 +39,11 @@ const JobCard = React.memo(function JobCard({ job, onPress, applied }: Props) {
   const isColombia = job.country === 'colombia';
   const accentColor = isCommercial ? C.accent2 : C.accent;
 
+  // One reference price; providers bid on it (old ranges show their minimum).
   const budgetText = job.budget_usd
-    ? job.budget_max_usd
-      ? `${formatUSD(job.budget_usd)}–${formatUSD(job.budget_max_usd)}`
-      : formatUSD(job.budget_usd)
+    ? formatUSD(job.budget_usd)
     : job.budget_cop
-    ? job.budget_max_cop
-      ? `${formatCOP(job.budget_cop)}–${formatCOP(job.budget_max_cop)}`
-      : formatCOP(job.budget_cop)
+    ? formatCOP(job.budget_cop)
     : null;
 
   const timer = job.expires_at ? countdown(job.expires_at, es) : null;

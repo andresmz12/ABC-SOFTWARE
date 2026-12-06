@@ -44,7 +44,7 @@ interface WODetail {
     estimated_hours: number;
     country: string;
   } | null;
-  client: { full_name: string; phone: string } | null;
+  client: { full_name: string; phone: string; managed?: boolean } | null;
   provider: { name: string; phone: string; type: string } | null;
 }
 
@@ -396,7 +396,7 @@ export default function WorkOrderScreen() {
       // Fetch job, client, provider in parallel
       const [jobRes, clientRes, companyRes, indepRes] = await Promise.all([
         supabase.from('job_requests').select('service_type, city, state, scheduled_date, scheduled_time, description, budget_usd, budget_cop, estimated_hours, country').eq('id', woData.job_request_id).maybeSingle(),
-        supabase.from('clients').select('full_name, phone').eq('user_id', woData.client_id).maybeSingle(),
+        supabase.from('clients').select('full_name, phone, managed').eq('user_id', woData.client_id).maybeSingle(),
         supabase.from('companies').select('company_name, phone').eq('user_id', woData.provider_id).maybeSingle(),
         supabase.from('independents').select('full_name, phone').eq('user_id', woData.provider_id).maybeSingle(),
       ]);
@@ -424,8 +424,10 @@ export default function WorkOrderScreen() {
 
   const handleSign = async (signature: string) => {
     if (!wo || !user?.id) return;
-    const isClient   = user.id === wo.client_id;
-    const isProvider = user.id === wo.provider_id;
+    // An admin signs on behalf of a managed client (a client with no login of its own).
+    const adminProxy = user.role === 'admin' && !!wo.client?.managed;
+    const isClient   = adminProxy || user.id === wo.client_id;
+    const isProvider = !adminProxy && user.id === wo.provider_id;
     if (!isClient && !isProvider) return;
 
     setSaving(true);
@@ -817,6 +819,13 @@ export default function WorkOrderScreen() {
               </Text>
               {wo.client_signature ? (
                 <SignedBanner name={wo.client?.full_name ?? 'Client'} dateStr={formatSignedDate(wo.client_signed_at)} es={es} />
+              ) : wo.client?.managed && wo.status !== 'cancelled' ? (
+                <>
+                  <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginBottom: 8 }}>
+                    {es ? 'Cliente administrado: firmas tú en su nombre.' : 'Managed client: you sign on its behalf.'}
+                  </Text>
+                  <SignatureCanvas onSign={handleSign} saving={saving} es={es} />
+                </>
               ) : (
                 <WaitingBanner name={wo.client?.full_name ?? (es ? 'Cliente' : 'Client')} es={es} />
               )}

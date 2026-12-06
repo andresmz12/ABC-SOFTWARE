@@ -17,6 +17,7 @@ interface ClientRow {
   country: string;
   status: string;
   created_at: string;
+  managed?: boolean;
 }
 
 const STATUS_FILTERS: { key: StatusFilter; labelEn: string; labelEs: string }[] = [
@@ -52,10 +53,17 @@ export default function AdminClients() {
 
   const load = useCallback(async () => {
     try {
-      const { data, error } = await supabase
+      let { data, error }: { data: any[] | null; error: any } = await supabase
         .from('clients')
-        .select('user_id, full_name, country, status, created_at')
+        .select('user_id, full_name, country, status, created_at, managed')
         .order('created_at', { ascending: false });
+      if (error) {
+        // `managed` arrives with migration 039; keep working until it is applied.
+        ({ data, error } = await supabase
+          .from('clients')
+          .select('user_id, full_name, country, status, created_at')
+          .order('created_at', { ascending: false }));
+      }
       if (error) throw error;
       setClients((data ?? []).map((r: any) => ({
         id: r.user_id,
@@ -63,6 +71,7 @@ export default function AdminClients() {
         country: r.country ?? 'usa',
         status: r.status ?? 'approved',
         created_at: r.created_at ?? '',
+        managed: !!r.managed,
       })));
     } catch (e: any) {
       console.warn('[AdminClients] load error:', e.message);
@@ -111,7 +120,7 @@ export default function AdminClients() {
             {item.name || (es ? 'Sin nombre' : 'No name')}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
-            {isColombia ? '🇨🇴 Colombia' : '🇺🇸 USA'} · {formatDate(item.created_at)}
+            {isColombia ? '🇨🇴 Colombia' : '🇺🇸 USA'} · {formatDate(item.created_at)}{item.managed ? (es ? ' · Administrado' : ' · Managed') : ''}
           </Text>
         </View>
         <View style={{ alignItems: 'flex-end', gap: 6 }}>

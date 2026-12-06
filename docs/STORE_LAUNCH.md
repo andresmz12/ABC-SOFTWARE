@@ -28,10 +28,10 @@ Estado del repo: ✅ = ya hecho en el código · 👤 = lo tienen que hacer uste
 
 ## 2. Preparar Supabase y secretos (👤)
 
-1. Ejecutar migraciones (**`037_invoices.sql` y `038_employees_field_reports.sql`** incluidas; la 038 crea empleados, asignaciones, reportes de campo y el bucket privado `job-reports`) en el proyecto de **producción**. Recomendado: probarlas antes en un proyecto de staging vacío.
+1. Ejecutar migraciones (**`037_invoices.sql`, `038_employees_field_reports.sql` y `039_managed_clients_open_bidding.sql`** incluidas; la 038 crea empleados, asignaciones, reportes de campo y el bucket privado `job-reports`) en el proyecto de **producción**. Recomendado: probarlas antes en un proyecto de staging vacío.
 2. Desplegar funciones:
    ```bash
-   supabase functions deploy send-email delete-account manage-employee job-report-pdf
+   supabase functions deploy send-email delete-account manage-employee manage-client job-report-pdf
    supabase secrets set SENDGRID_API_KEY=SG.xxx FROM_EMAIL=noreply@tu-dominio.com
    ```
 3. En SendGrid, verificar el dominio/remitente (si no, los correos caen en spam o se rechazan).

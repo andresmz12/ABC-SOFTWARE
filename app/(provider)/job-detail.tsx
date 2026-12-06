@@ -6,7 +6,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAuthStore } from '@/store/authStore';
 import { useJobStore } from '@/store/jobStore';
 import { useLang } from '@/context/LanguageContext';
-import { applyToJob } from '@/lib/jobService';
+import { applyToJob, fetchPublicBids, updateMyBid, type PublicBid } from '@/lib/jobService';
 import { formatUSD, formatCOP } from '@/lib/countryData';
 import { supabase } from '@/lib/supabase';
 import Input from '@/components/ui/Input';
@@ -40,6 +40,8 @@ export default function JobDetail() {
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [applied, setApplied] = useState(false);
+  const [bids, setBids] = useState<PublicBid[]>([]);
+  const [editingBid, setEditingBid] = useState(false);
 
   useEffect(() => {
     if (!jobId) return;
@@ -55,6 +57,7 @@ export default function JobDetail() {
             .eq('provider_id', user.id)
             .maybeSingle();
           if (existing) setApplied(true);
+          setBids(await fetchPublicBids(jobId));
         }
       } finally {
         setLoadingJob(false);
@@ -82,20 +85,26 @@ export default function JobDetail() {
 
     setSubmitting(true);
     try {
-      await applyToJob({
-        jobId: job.id,
-        providerId: user.id,
-        providerType: user.role as 'company' | 'independent',
-        bidAmount: amount,
-        currency: isColombia ? 'cop' : 'usd',
-        message,
-      });
+      if (editingBid) {
+        await updateMyBid(job.id, amount, message.trim() || undefined);
+      } else {
+        await applyToJob({
+          jobId: job.id,
+          providerId: user.id,
+          providerType: user.role as 'company' | 'independent',
+          bidAmount: amount,
+          currency: isColombia ? 'cop' : 'usd',
+          message,
+        });
+      }
       setApplied(true);
       setModalVisible(false);
+      setEditingBid(false);
+      setBids(await fetchPublicBids(job.id));
       if (user?.id) fetchMyJobs(user.id); // refresh store so home feed shows Applied badge
       Alert.alert(
-        es ? '¡Aplicación enviada!' : 'Application Sent!',
-        es ? 'El cliente recibirá tu oferta pronto.' : 'The client will review your bid.',
+        editingBid ? (es ? 'Oferta actualizada' : 'Offer updated') : (es ? '¡Oferta enviada!' : 'Offer sent!'),
+        es ? 'El cliente verá tu oferta.' : 'The client will see your offer.',
       );
     } catch (e: any) {
       Alert.alert('Error', e.message ?? 'Failed to submit.');
@@ -138,14 +147,21 @@ export default function JobDetail() {
     : `${job.city}, ${job.state}`;
 
   const budgetText = job.budget_usd
-    ? job.budget_max_usd
-      ? `${formatUSD(job.budget_usd)}–${formatUSD(job.budget_max_usd)}`
-      : formatUSD(job.budget_usd)
+    ? formatUSD(job.budget_usd)
     : job.budget_cop
-    ? job.budget_max_cop
-      ? `${formatCOP(job.budget_cop)}–${formatCOP(job.budget_max_cop)}`
-      : formatCOP(job.budget_cop)
+    ? formatCOP(job.budget_cop)
     : null;
+  const budgetValue = job.budget_usd ?? job.budget_cop ?? null;
+  const fmtBid = (b: { bid_amount_usd: number | null; bid_amount_cop: number | null }) =>
+    b.bid_amount_usd != null ? formatUSD(b.bid_amount_usd) : b.bid_amount_cop != null ? formatCOP(b.bid_amount_cop) : '—';
+  const myBid = bids.find((b) => b.is_mine) ?? null;
+  const canEditMyBid = !!myBid && myBid.status === 'pending' && !isJobClosed;
+  const openBidModal = (editing: boolean) => {
+    setEditingBid(editing);
+    setBidAmount(editing && myBid ? formatBidInput(String(Math.round(myBid.bid_amount_usd ?? myBid.bid_amount_cop ?? 0)), isColombia) : '');
+    setMessage(editing && myBid?.message ? myBid.message : '');
+    setModalVisible(true);
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: C.background }}>
@@ -256,6 +272,29 @@ export default function JobDetail() {
           ))}
         </View>
 
+        {/* Open bidding: everyone can see the current offers */}
+        <View style={{ marginHorizontal: 20, marginBottom: 16, backgroundColor: C.surface, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: C.line }}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 10 }}>
+            {es ? `Ofertas actuales (${bids.length})` : `Current offers (${bids.length})`}
+          </Text>
+          {bids.length === 0 ? (
+            <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular' }}>
+              {es ? 'Todavía no hay ofertas. Sé el primero.' : 'No offers yet. Be the first.'}
+            </Text>
+          ) : bids.map((b, idx) => (
+            <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: idx === 0 ? 0 : 1, borderTopColor: C.line }}>
+              <Feather name={b.provider_type === 'company' ? 'briefcase' : 'user'} size={14} color={b.is_mine ? C.accent : C.textMuted} style={{ marginRight: 10 }} />
+              <Text style={{ flex: 1, color: b.is_mine ? C.accent : C.textSecondary, fontSize: 13, fontFamily: b.is_mine ? 'Inter_600SemiBold' : 'Inter_400Regular' }} numberOfLines={1}>
+                {b.is_mine ? (es ? 'Tu oferta' : 'Your offer') : b.provider_name}
+              </Text>
+              {idx === 0 && bids.length > 1 ? (
+                <Text style={{ color: C.success, fontSize: 10, fontFamily: 'Inter_600SemiBold', marginRight: 8 }}>{es ? 'MÁS BAJA' : 'LOWEST'}</Text>
+              ) : null}
+              <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_700Bold' }}>{fmtBid(b)}</Text>
+            </View>
+          ))}
+        </View>
+
         {job.description ? (
           <View style={{
             marginHorizontal: 20,
@@ -332,13 +371,20 @@ export default function JobDetail() {
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Feather name="check-circle" size={16} color={C.success} style={{ marginRight: 8 }} />
               <Text style={{ color: C.success, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
-                {es ? 'Aplicación enviada' : 'Application submitted'}
+                {myBid ? `${es ? 'Tu oferta' : 'Your offer'}: ${fmtBid(myBid)}` : (es ? 'Oferta enviada' : 'Offer submitted')}
               </Text>
             </View>
+            {canEditMyBid ? (
+              <TouchableOpacity onPress={() => openBidModal(true)} style={{ marginTop: 8 }} activeOpacity={0.7}>
+                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                  {es ? 'Cambiar mi oferta' : 'Change my offer'}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
           </View>
         ) : (
           <TouchableOpacity
-            onPress={() => setModalVisible(true)}
+            onPress={() => openBidModal(false)}
             style={{
               backgroundColor: C.accent,
               borderRadius: 12,
@@ -371,7 +417,7 @@ export default function JobDetail() {
               }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
                   <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
-                    {es ? 'Enviar Oferta' : 'Submit Your Bid'}
+                    {editingBid ? (es ? 'Cambiar Oferta' : 'Change Your Offer') : (es ? 'Enviar Oferta' : 'Submit Your Bid')}
                   </Text>
                   <TouchableOpacity onPress={() => setModalVisible(false)}>
                     <Feather name="x" size={22} color={C.textSecondary} />
@@ -387,9 +433,20 @@ export default function JobDetail() {
                   iconName="dollar-sign"
                 />
 
+                {budgetValue ? (
+                  <TouchableOpacity
+                    onPress={() => setBidAmount(formatBidInput(String(Math.round(budgetValue)), isColombia))}
+                    style={{ alignSelf: 'flex-start', marginBottom: 14, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: C.surface2, borderWidth: 1, borderColor: C.line }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                      {es ? `Aceptar el presupuesto (${budgetText})` : `Accept the budget (${budgetText})`}
+                    </Text>
+                  </TouchableOpacity>
+                ) : null}
+
                 <Input
                   label={es ? 'Mensaje (opcional)' : 'Message (optional)'}
-                  placeholder={es ? 'Cuéntale al cliente sobre tu servicio...' : 'Tell the client about your service...'}
                   value={message}
                   onChangeText={setMessage}
                   multiline

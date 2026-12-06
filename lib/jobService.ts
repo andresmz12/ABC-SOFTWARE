@@ -72,27 +72,9 @@ export async function fetchOpenJobsForProvider(
 
   if (jobs.length === 0) return { jobs: [], hasMore };
 
-  // Feed visibility rule: show a job to a provider if either:
-  //   (a) the provider has already applied (they can see their "Applied" badge), OR
-  //   (b) no one has applied yet (so the job is still up for grabs)
-  // Once ANY other provider applies, the job disappears from other providers' feeds.
-  const jobIds = jobs.map((j) => j.id);
-  const { data: allApps } = await supabase
-    .from('job_applications')
-    .select('job_request_id, provider_id')
-    .in('job_request_id', jobIds);
-
-  const myAppliedJobIds = new Set<string>(
-    (allApps ?? []).filter((a) => a.provider_id === providerId).map((a) => a.job_request_id),
-  );
-  const jobsWithOtherApplicants = new Set<string>(
-    (allApps ?? []).filter((a) => a.provider_id !== providerId).map((a) => a.job_request_id),
-  );
-
-  return {
-    jobs: jobs.filter((job) => myAppliedJobIds.has(job.id) || !jobsWithOtherApplicants.has(job.id)),
-    hasMore,
-  };
+  // Open bidding: a job stays in every eligible provider's feed until an offer is accepted
+  // (it then stops being 'open'), so providers can see the offers and improve theirs.
+  return { jobs, hasMore };
 }
 
 export interface BidWithProvider {
@@ -116,6 +98,8 @@ export async function fetchJobBids(jobRequestId: string): Promise<BidWithProvide
     .order('applied_at', { ascending: false });
 
   if (error || !apps?.length) return [];
+  // Cheapest offer first
+  apps.sort((a: any, b: any) => Number(a.bid_amount_usd ?? a.bid_amount_cop ?? Infinity) - Number(b.bid_amount_usd ?? b.bid_amount_cop ?? Infinity));
 
   const providerIds = apps.map((a) => a.provider_id);
   const [companiesRes, independentsRes] = await Promise.all([
@@ -131,6 +115,32 @@ export async function fetchJobBids(jobRequestId: string): Promise<BidWithProvide
     ...a,
     provider_name: nameMap[a.provider_id] ?? 'Provider',
   }));
+}
+
+export interface PublicBid {
+  id: string;
+  provider_id: string;
+  provider_name: string;
+  provider_type: 'company' | 'independent';
+  bid_amount_usd: number | null;
+  bid_amount_cop: number | null;
+  message: string | null;
+  status: string;
+  applied_at: string;
+  is_mine: boolean;
+}
+
+/** Current offers on a job, cheapest first. Open bidding: every approved provider can see them. */
+export async function fetchPublicBids(jobId: string): Promise<PublicBid[]> {
+  const { data, error } = await supabase.rpc('job_bids_public', { p_job: jobId });
+  if (error) { console.warn('[fetchPublicBids]', error.message); return []; }
+  return (data ?? []) as PublicBid[];
+}
+
+/** A provider improves (or changes) their own pending offer while the job is still open. */
+export async function updateMyBid(jobId: string, amount: number, message?: string): Promise<void> {
+  const { error } = await supabase.rpc('update_my_bid', { p_job: jobId, p_amount: amount, p_message: message ?? null });
+  if (error) throw new Error(error.message);
 }
 
 export async function acceptBid(applicationId: string, jobRequestId: string): Promise<void> {

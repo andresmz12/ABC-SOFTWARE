@@ -11,11 +11,13 @@ import { supabase } from '@/lib/supabase';
 import { useLang } from '@/context/LanguageContext';
 import { C } from '@/constants/theme';
 import { adminAssignJob, logAdminAction } from '@/lib/jobService';
+import { createManagedClient } from '@/lib/managedClients';
 
 interface ClientOption {
   id: string;
   name: string;
   email: string;
+  managed?: boolean;
 }
 
 interface ProviderOption {
@@ -104,8 +106,7 @@ export default function AdminNewJobScreen() {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [hours, setHours] = useState('');
-  const [budgetMin, setBudgetMin] = useState('');
-  const [budgetMax, setBudgetMax] = useState('');
+  const [budget, setBudget] = useState('');
   const [description, setDescription] = useState('');
 
   // Native picker state (mobile only)
@@ -126,6 +127,16 @@ export default function AdminNewJobScreen() {
   const [clientSearch, setClientSearch] = useState('');
   const [allClients, setAllClients] = useState<ClientOption[]>([]);
   const [clientLoading, setClientLoading] = useState(false);
+
+  // New managed client (no login; run by the admin)
+  const [showNewClient, setShowNewClient] = useState(false);
+  const [ncName, setNcName] = useState('');
+  const [ncEmail, setNcEmail] = useState('');
+  const [ncPhone, setNcPhone] = useState('');
+  const [ncAddress, setNcAddress] = useState('');
+  const [ncCity, setNcCity] = useState('');
+  const [ncSaving, setNcSaving] = useState(false);
+  const [ncError, setNcError] = useState('');
 
   // Provider picker (after job creation)
   const [showProviderPicker, setShowProviderPicker] = useState(false);
@@ -189,15 +200,40 @@ export default function AdminNewJobScreen() {
     setClientSearch('');
     setClientLoading(true);
     try {
-      const { data } = await supabase
+      let { data, error }: { data: any[] | null; error: any } = await supabase
         .from('clients')
-        .select('user_id, full_name, email')
+        .select('user_id, full_name, email, managed')
         .order('full_name', { ascending: true });
-      setAllClients((data ?? []).map((c: any) => ({ id: c.user_id, name: c.full_name ?? '', email: c.email ?? '' })));
+      if (error) {
+        // `managed` arrives with migration 039; keep working until it is applied.
+        ({ data } = await supabase.from('clients').select('user_id, full_name, email').order('full_name', { ascending: true }));
+      }
+      setAllClients((data ?? []).map((c: any) => ({ id: c.user_id, name: c.full_name ?? '', email: c.email ?? '', managed: !!c.managed })));
     } finally {
       setClientLoading(false);
     }
   }, []);
+
+  const handleCreateManagedClient = async () => {
+    setNcError('');
+    if (ncName.trim().length < 2) { setNcError(es ? 'Escribe el nombre del cliente.' : 'Enter the client name.'); return; }
+    setNcSaving(true);
+    try {
+      const c = await createManagedClient({
+        full_name: ncName.trim(), country, email: ncEmail.trim(), phone: ncPhone.trim(),
+        address: ncAddress.trim(), city: ncCity.trim(), language: es ? 'es' : 'en',
+      });
+      setClient({ id: c.user_id, name: c.full_name, email: c.email ?? '', managed: true });
+      logAdminAction('create_managed_client', 'client', c.user_id, { name: c.full_name });
+      setNcName(''); setNcEmail(''); setNcPhone(''); setNcAddress(''); setNcCity('');
+      setShowNewClient(false);
+      setShowClientPicker(false);
+    } catch (e: any) {
+      setNcError(e.message ?? 'Unknown error');
+    } finally {
+      setNcSaving(false);
+    }
+  };
 
   const openProviderPicker = useCallback(async () => {
     setShowProviderPicker(true);
@@ -248,10 +284,8 @@ export default function AdminNewJobScreen() {
           scheduled_date:  date.trim(),
           scheduled_time:  time.trim().length === 5 ? time.trim() + ':00' : time.trim(),
           estimated_hours: Number(hours),
-          budget_usd:      !isCop && budgetMin ? Number(budgetMin) : null,
-          budget_max_usd:  !isCop && budgetMax ? Number(budgetMax) : null,
-          budget_cop:       isCop && budgetMin ? Number(budgetMin) : null,
-          budget_max_cop:   isCop && budgetMax ? Number(budgetMax) : null,
+          budget_usd:      !isCop && budget ? Number(budget) : null,
+          budget_cop:       isCop && budget ? Number(budget) : null,
           description:     description.trim() || null,
           status:          'open',
         })
@@ -618,33 +652,16 @@ export default function AdminNewJobScreen() {
           />
         </Field>
 
-        {/* Budget */}
-        <View style={{ flexDirection: 'row', gap: 12 }}>
-          <View style={{ flex: 1 }}>
-            <Field label={country === 'colombia' ? (es ? 'Presupuesto COP (min)' : 'Budget COP (min)') : (es ? 'Presupuesto USD (min)' : 'Budget USD (min)')}>
-              <TextInput
-                value={budgetMin}
-                onChangeText={setBudgetMin}
-
-                placeholderTextColor={C.textMuted}
-                keyboardType="decimal-pad"
-                style={inputStyle()}
-              />
-            </Field>
-          </View>
-          <View style={{ flex: 1 }}>
-            <Field label={es ? 'Máximo (opcional)' : 'Max (optional)'}>
-              <TextInput
-                value={budgetMax}
-                onChangeText={setBudgetMax}
-
-                placeholderTextColor={C.textMuted}
-                keyboardType="decimal-pad"
-                style={inputStyle()}
-              />
-            </Field>
-          </View>
-        </View>
+        {/* Budget: one reference price; providers bid on it */}
+        <Field label={country === 'colombia' ? (es ? 'Presupuesto COP' : 'Budget COP') : (es ? 'Presupuesto USD' : 'Budget USD')}>
+          <TextInput
+            value={budget}
+            onChangeText={setBudget}
+            placeholderTextColor={C.textMuted}
+            keyboardType="decimal-pad"
+            style={inputStyle()}
+          />
+        </Field>
 
         {/* Description */}
         <Field label={es ? 'Descripción (opcional)' : 'Description (optional)'}>
@@ -695,6 +712,14 @@ export default function AdminNewJobScreen() {
             <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
               {es ? 'Seleccionar Cliente' : 'Select Client'}
             </Text>
+            <TouchableOpacity
+              onPress={() => { setNcError(''); setShowNewClient(true); }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.accent2, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9 }}
+              activeOpacity={0.85}
+            >
+              <Feather name="plus" size={15} color="#FFF" />
+              <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Cliente administrado' : 'Managed client'}</Text>
+            </TouchableOpacity>
           </View>
           <View style={{ paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: C.line }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.surface, borderRadius: 10, borderWidth: 1, borderColor: C.line, paddingHorizontal: 12, height: 44 }}>
@@ -731,7 +756,9 @@ export default function AdminNewJobScreen() {
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>{item.name || '—'}</Text>
-                    <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }} numberOfLines={1}>{item.email}</Text>
+                    <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }} numberOfLines={1}>
+                      {item.managed ? (es ? 'Administrado por ti' : 'Managed by you') : item.email}
+                    </Text>
                   </View>
                   <Feather name="chevron-right" size={16} color={C.textMuted} />
                 </TouchableOpacity>
@@ -746,6 +773,60 @@ export default function AdminNewJobScreen() {
               }
             />
           )}
+        </View>
+      </Modal>
+
+      {/* New managed client modal */}
+      <Modal visible={showNewClient} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setShowNewClient(false)}>
+        <View style={{ flex: 1, backgroundColor: C.background }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', padding: 20, paddingTop: 32, borderBottomWidth: 1, borderBottomColor: C.line }}>
+            <TouchableOpacity onPress={() => setShowNewClient(false)} style={{ marginRight: 12, width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
+              <Feather name="x" size={18} color={C.textPrimary} />
+            </TouchableOpacity>
+            <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+              {es ? 'Nuevo cliente administrado' : 'New managed client'}
+            </Text>
+          </View>
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 20 }}>
+            <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', lineHeight: 19, marginBottom: 16 }}>
+              {es
+                ? 'Un cliente que manejas tú (por ejemplo una cadena). No tiene usuario ni contraseña: tú recibes las ofertas y las aceptas por él.'
+                : 'A client you run yourself (e.g. a retail chain). It has no login: you receive the offers and accept them for it.'}
+            </Text>
+            <Field label={es ? 'Nombre *' : 'Name *'}>
+              <TextInput value={ncName} onChangeText={setNcName} style={inputStyle()} placeholderTextColor={C.textMuted} />
+            </Field>
+            <Field label={es ? 'Correo de facturación' : 'Billing email'}>
+              <TextInput value={ncEmail} onChangeText={setNcEmail} style={inputStyle()} placeholderTextColor={C.textMuted} autoCapitalize="none" keyboardType="email-address" />
+            </Field>
+            <Field label={es ? 'Teléfono' : 'Phone'}>
+              <TextInput value={ncPhone} onChangeText={setNcPhone} style={inputStyle()} placeholderTextColor={C.textMuted} keyboardType="phone-pad" />
+            </Field>
+            <Field label={es ? 'Dirección' : 'Address'}>
+              <TextInput value={ncAddress} onChangeText={setNcAddress} style={inputStyle()} placeholderTextColor={C.textMuted} />
+            </Field>
+            <Field label={es ? 'Ciudad' : 'City'}>
+              <TextInput value={ncCity} onChangeText={setNcCity} style={inputStyle()} placeholderTextColor={C.textMuted} />
+            </Field>
+            <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginBottom: 14 }}>
+              {es ? `País: ${country === 'colombia' ? 'Colombia' : 'USA'} (el que elegiste en el trabajo)` : `Country: ${country === 'colombia' ? 'Colombia' : 'USA'} (the one chosen on the job)`}
+            </Text>
+            {ncError ? (
+              <View style={{ backgroundColor: `${C.danger}15`, borderRadius: 10, padding: 12, marginBottom: 14 }}>
+                <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Inter_400Regular' }}>{ncError}</Text>
+              </View>
+            ) : null}
+            <TouchableOpacity
+              onPress={handleCreateManagedClient}
+              disabled={ncSaving}
+              style={{ height: 50, borderRadius: 12, backgroundColor: C.accent2, alignItems: 'center', justifyContent: 'center', opacity: ncSaving ? 0.7 : 1 }}
+              activeOpacity={0.85}
+            >
+              {ncSaving ? <ActivityIndicator color="#FFF" /> : (
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_700Bold' }}>{es ? 'Crear y seleccionar' : 'Create and select'}</Text>
+              )}
+            </TouchableOpacity>
+          </ScrollView>
         </View>
       </Modal>
 
