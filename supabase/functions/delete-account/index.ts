@@ -64,6 +64,14 @@ serve(async (req) => {
     }
   }
 
+  // A company's field employees lose access with it (their logins hang off the company).
+  const { data: crew } = await admin.from('employees').select('user_id').eq('company_id', uid);
+  if (crew?.length) {
+    await Promise.all(crew.map((e: { user_id: string }) =>
+      admin.auth.admin.updateUserById(e.user_id, { ban_duration: '876000h' })));
+    await admin.from('employees').update({ status: 'inactive' }).eq('company_id', uid);
+  }
+
   // 1) Hard delete
   const del = await admin.auth.admin.deleteUser(uid);
   if (!del.error) return json({ ok: true, mode: 'deleted' });
