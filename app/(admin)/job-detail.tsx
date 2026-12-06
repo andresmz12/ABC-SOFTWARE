@@ -27,6 +27,8 @@ interface AdminJobFull {
   budget_cop: number | null;
   budget_max_cop: number | null;
   description: string | null;
+  frequency?: string | null;
+  recurrence_cancelled?: boolean;
   client_id: string;
   client_name: string;
   client_managed?: boolean;
@@ -333,6 +335,34 @@ export default function AdminJobDetail() {
               <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_500Medium', flex: 1 }}>{value}</Text>
             </View>
           ))}
+          {job.frequency && job.frequency !== 'one_time' ? (
+            <>
+              <View style={{ height: 1, backgroundColor: C.line, marginVertical: 12 }} />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Feather name="repeat" size={14} color={job.recurrence_cancelled ? C.textMuted : C.accent2} />
+                <Text style={{ flex: 1, color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_500Medium' }}>
+                  {job.recurrence_cancelled
+                    ? (es ? 'Recurrencia cancelada' : 'Recurrence cancelled')
+                    : `${es ? 'Recurrente' : 'Recurring'} · ${({ weekly: es ? 'Semanal' : 'Weekly', biweekly: es ? 'Quincenal' : 'Bi-weekly', monthly: es ? 'Mensual' : 'Monthly' } as Record<string, string>)[job.frequency] ?? (es ? 'Días personalizados' : 'Custom days')}`}
+                </Text>
+                {!job.recurrence_cancelled && (
+                  <TouchableOpacity
+                    onPress={() => confirmAction(
+                      es ? 'Cancelar recurrencia' : 'Cancel recurrence',
+                      es ? 'Se cancelará el próximo servicio programado y no se crearán más.' : 'The next scheduled service will be cancelled and no more will be created.',
+                      es ? 'Cancelar recurrencia' : 'Cancel recurrence', es ? 'Volver' : 'Back',
+                      async () => {
+                        const { error } = await supabase.rpc('cancel_recurring_series', { p_job: job.id });
+                        if (!error) load();
+                      },
+                    )}
+                  >
+                    <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Cancelar recurrencia' : 'Cancel recurrence'}</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            </>
+          ) : null}
           {job.description ? (
             <>
               <View style={{ height: 1, backgroundColor: C.line, marginVertical: 12 }} />

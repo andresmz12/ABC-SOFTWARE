@@ -381,6 +381,7 @@ const RequestCard = React.memo(function RequestCard({
   onRate,
   onDispute,
   onSignWO,
+  onCancelRecurrence,
 }: {
   req: JobRequest;
   isColombia: boolean;
@@ -391,7 +392,13 @@ const RequestCard = React.memo(function RequestCard({
   onRate?: () => void;
   onDispute?: () => void;
   onSignWO?: () => void;
+  onCancelRecurrence?: () => void;
 }) {
+  const freq = req.frequency ?? 'one_time';
+  const recurring = freq !== 'one_time' && !!freq && req.status !== 'cancelled' && !(req as any).recurrence_cancelled;
+  const freqLabel = freq.startsWith('custom:')
+    ? (es ? 'Días personalizados' : 'Custom days')
+    : ({ weekly: es ? 'Semanal' : 'Weekly', biweekly: es ? 'Quincenal' : 'Bi-weekly', monthly: es ? 'Mensual' : 'Monthly' } as Record<string, string>)[freq] ?? freq;
   const isCommercial = req.service_type === 'commercial';
   const accentColor = isCommercial ? C.accent2 : C.accent;
   const budgetText = req.budget_usd
@@ -617,6 +624,23 @@ const RequestCard = React.memo(function RequestCard({
             </View>
           </View>
         )}
+        {recurring && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.line }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+              <Feather name="repeat" size={13} color={C.accent} style={{ marginRight: 6 }} />
+              <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_500Medium' }}>
+                {es ? 'Servicio recurrente' : 'Recurring service'} · {freqLabel}
+              </Text>
+            </View>
+            {onCancelRecurrence && (
+              <TouchableOpacity onPress={onCancelRecurrence}>
+                <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                  {es ? 'Cancelar recurrencia' : 'Cancel recurrence'}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
       </View>
     </View>
   );
@@ -750,6 +774,27 @@ export default function MyRequests() {
     );
   };
 
+  const handleCancelRecurrence = (job: JobRequest) => {
+    Alert.alert(
+      es ? '¿Cancelar la recurrencia?' : 'Cancel the recurrence?',
+      es
+        ? 'Se cancelará el próximo servicio programado y no se crearán más. El servicio en curso no se afecta. Podrás publicar un trabajo nuevo con otro proveedor cuando quieras.'
+        : 'The next scheduled service will be cancelled and no more will be created. A service in progress is not affected. You can post a new job with another provider anytime.',
+      [
+        { text: es ? 'No' : 'No', style: 'cancel' },
+        {
+          text: es ? 'Sí, cancelar' : 'Yes, cancel',
+          style: 'destructive',
+          onPress: async () => {
+            const { error } = await supabase.rpc('cancel_recurring_series', { p_job: job.id });
+            if (error) Alert.alert('Error', error.message);
+            else loadJobs();
+          },
+        },
+      ],
+    );
+  };
+
   const current = jobs[activeTab];
 
   const renderItem = useCallback(({ item }: { item: JobRequest }) => (
@@ -760,6 +805,7 @@ export default function MyRequests() {
       onViewBids={() => router.push({ pathname: '/(client)/job-offers', params: { jobId: item.id } } as any)}
       onEdit={() => setEditJob(item)}
       onCancel={() => handleCancel(item)}
+      onCancelRecurrence={() => handleCancelRecurrence(item)}
       onRate={item.status === 'completed' ? async () => {
         const { data: app } = await supabase
           .from('job_applications')

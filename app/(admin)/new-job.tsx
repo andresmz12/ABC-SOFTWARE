@@ -98,6 +98,7 @@ export default function AdminNewJobScreen() {
 
   // Form state
   const [client, setClient] = useState<ClientOption | null>(null);
+  const [frequency, setFrequency] = useState<'one_time' | 'weekly' | 'biweekly' | 'monthly'>('one_time');
   const [mode, setMode] = useState<'nearby' | 'direct'>('nearby');
   const [serviceType, setServiceType] = useState<'commercial' | 'residential'>('commercial');
   const [country, setCountry] = useState<'usa' | 'colombia'>('usa');
@@ -289,6 +290,7 @@ export default function AdminNewJobScreen() {
           budget_cop:       isCop && budget ? Number(budget) : null,
           description:     description.trim() || null,
           status:          'open',
+          frequency,
           ...(mode === 'direct' ? { broadcast: false } : {}),
         })
         .select('id')
@@ -686,6 +688,19 @@ export default function AdminNewJobScreen() {
         </Field>
 
         {/* Description */}
+        <Field label={es ? 'Frecuencia' : 'Frequency'}>
+          <ToggleGroup
+            options={[
+              { key: 'one_time',  label: es ? 'Única vez' : 'One-time' },
+              { key: 'weekly',    label: es ? 'Semanal'   : 'Weekly' },
+              { key: 'biweekly',  label: es ? 'Quincenal' : 'Bi-weekly' },
+              { key: 'monthly',   label: es ? 'Mensual'   : 'Monthly' },
+            ]}
+            value={frequency}
+            onChange={setFrequency}
+          />
+        </Field>
+
         <Field label={es ? 'Descripción (opcional)' : 'Description (optional)'}>
           <TextInput
             value={description}

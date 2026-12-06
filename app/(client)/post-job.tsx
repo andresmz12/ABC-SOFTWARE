@@ -232,10 +232,16 @@ function PostJobForm() {
         insertData.budget_usd = budgetNum;
       }
 
+      // Recurrence (any service type)
+      {
+        const freqValue = frequency === 'custom'
+          ? (customDays.length ? `custom:${customDays.join(',')}` : 'one_time')
+          : frequency;
+        insertData.frequency = freqValue;
+      }
+
       // Commercial-only fields
       if (data.serviceType === 'commercial') {
-        const freqValue = frequency === 'custom' ? `custom:${customDays.join(',')}` : frequency;
-        insertData.frequency = freqValue;
         const staffNum = parseInt(minStaff, 10);
         if (!isNaN(staffNum) && staffNum > 0) insertData.min_staff = staffNum;
       }
@@ -453,8 +459,8 @@ function PostJobForm() {
             </>
           )}
 
-          {/* Commercial-only fields */}
-          {serviceType === 'commercial' && (
+          {/* Recurrence (all service types) */}
+          {(
             <>
               <SectionLabel text={es ? 'Frecuencia del Servicio' : 'Service Frequency'} />
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
@@ -516,6 +522,12 @@ function PostJobForm() {
                 </>
               )}
 
+            </>
+          )}
+
+          {/* Commercial-only fields */}
+          {serviceType === 'commercial' && (
+            <>
               <SectionLabel text={es ? 'Personal mínimo requerido' : 'Minimum staff required'} />
               <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
                 {['1', '2', '3', '4', '5+'].map((n) => {

@@ -69,7 +69,7 @@ create trigger create_wo_on_accept
 create or replace function guard_work_order()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if auth.uid() is null or is_admin() then return NEW; end if;
+  if auth.uid() is null or is_admin() or coalesce(current_setting('app.wo_system', true), '') = '1' then return NEW; end if;
 
   NEW.wo_number := OLD.wo_number;
   NEW.job_request_id := OLD.job_request_id;
