@@ -488,7 +488,7 @@ export default function AdminNewJobScreen() {
           <TextInput
             value={city}
             onChangeText={setCity}
-            placeholder={es ? 'Ej: Chicago' : 'E.g. Chicago'}
+            placeholder={es ? 'Ciudad' : 'City'}
             placeholderTextColor={C.textMuted}
             style={inputStyle()}
           />
@@ -500,7 +500,7 @@ export default function AdminNewJobScreen() {
               <TextInput
                 value={state}
                 onChangeText={setState}
-                placeholder={country === 'colombia' ? 'Antioquia' : 'Illinois'}
+                placeholder={es ? (country === 'colombia' ? 'Departamento' : 'Estado') : (country === 'colombia' ? 'Department' : 'State')}
                 placeholderTextColor={C.textMuted}
                 style={inputStyle()}
               />
@@ -511,7 +511,7 @@ export default function AdminNewJobScreen() {
               <TextInput
                 value={zip}
                 onChangeText={setZip}
-                placeholder="60601"
+                placeholder={es ? 'Código postal' : 'ZIP code'}
                 placeholderTextColor={C.textMuted}
                 keyboardType="number-pad"
                 style={inputStyle()}
@@ -611,7 +611,7 @@ export default function AdminNewJobScreen() {
           <TextInput
             value={hours}
             onChangeText={setHours}
-            placeholder="4"
+            placeholder={es ? 'Horas' : 'Hours'}
             placeholderTextColor={C.textMuted}
             keyboardType="decimal-pad"
             style={inputStyle()}
@@ -625,7 +625,7 @@ export default function AdminNewJobScreen() {
               <TextInput
                 value={budgetMin}
                 onChangeText={setBudgetMin}
-                placeholder={country === 'colombia' ? '500000' : '120'}
+                placeholder={es ? 'Mínimo' : 'Minimum'}
                 placeholderTextColor={C.textMuted}
                 keyboardType="decimal-pad"
                 style={inputStyle()}
@@ -637,7 +637,7 @@ export default function AdminNewJobScreen() {
               <TextInput
                 value={budgetMax}
                 onChangeText={setBudgetMax}
-                placeholder={country === 'colombia' ? '800000' : '200'}
+                placeholder={es ? 'Máximo' : 'Maximum'}
                 placeholderTextColor={C.textMuted}
                 keyboardType="decimal-pad"
                 style={inputStyle()}

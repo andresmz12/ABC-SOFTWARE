@@ -117,7 +117,7 @@ export default function IndependentStep1() {
 
           <Controller control={control} name="fullName" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Nombre Completo' : 'Full Name'} value={value} onChangeText={onChange} iconName="user"
-              placeholder={isColombia ? 'Juan García' : 'John Smith'} error={errors.fullName?.message} />
+ error={errors.fullName?.message} />
           )} />
 
           <Controller control={control} name="dateOfBirth" render={({ field: { onChange, value } }) => (
@@ -135,11 +135,11 @@ export default function IndependentStep1() {
 
           <Controller control={control} name="phone" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange} iconName="phone" keyboardType="phone-pad"
-              placeholder={isColombia ? '(601) 555-0000' : '(305) 555-0000'} error={errors.phone?.message} />
+ error={errors.phone?.message} />
           )} />
           <Controller control={control} name="email" render={({ field: { onChange, value } }) => (
             <Input label="Email" value={value} onChangeText={onChange} iconName="mail" keyboardType="email-address" autoCapitalize="none"
-              placeholder="you@email.com" error={errors.email?.message} />
+ error={errors.email?.message} />
           )} />
           <Controller control={control} name="password" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange} iconName="lock" secureTextEntry
@@ -151,7 +151,7 @@ export default function IndependentStep1() {
           </Text>
           <Controller control={control} name="address" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Dirección' : 'Street Address'} value={value} onChangeText={onChange} iconName="map-pin"
-              placeholder={isColombia ? 'Calle 50 #45-30' : '123 Main St'} error={errors.address?.message} />
+ error={errors.address?.message} />
           )} />
 
           <LocationSelector
@@ -167,7 +167,7 @@ export default function IndependentStep1() {
 
           <Controller control={control} name="zip" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Código Postal' : 'ZIP Code'} value={value} onChangeText={onChange} iconName="hash" keyboardType="number-pad"
-              placeholder={isColombia ? '050001' : '33101'} error={errors.zip?.message} />
+ error={errors.zip?.message} />
           )} />
 
           <View style={{ marginTop: 8, marginBottom: 40 }}>

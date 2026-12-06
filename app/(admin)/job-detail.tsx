@@ -701,7 +701,7 @@ export default function AdminJobDetail() {
             <TextInput
               value={caseReason}
               onChangeText={setCaseReason}
-              placeholder={es ? 'Ej: Incumplimiento de contrato, no presentación...' : 'E.g. Contract breach, no-show...'}
+
               placeholderTextColor={C.textMuted}
               style={{ backgroundColor: C.surface2, borderRadius: 10, padding: 12, color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_400Regular', marginBottom: 12, borderWidth: 1, borderColor: C.line }}
             />

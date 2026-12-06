@@ -680,7 +680,7 @@ export default function ProviderProfile() {
                 onChangeText={setEditPhone}
                 keyboardType="phone-pad"
                 iconName="phone"
-                placeholder="(305) 555-0000"
+
               />
               <LocationSelector
                 country={country}
@@ -696,7 +696,7 @@ export default function ProviderProfile() {
                 onChangeText={setEditZip}
                 keyboardType={country === 'colombia' ? 'default' : 'number-pad'}
                 iconName="hash"
-                placeholder={country === 'colombia' ? '110111' : '33101'}
+
               />
 
               <View style={{ flexDirection: 'row', gap: 12, marginTop: 8 }}>

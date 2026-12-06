@@ -48,14 +48,14 @@ export default function COAddressBlock({ values, onChange, errors }: Props) {
         options={viaOptions}
         value={values.viaType}
         onChange={set('viaType')}
-        placeholder="Ej: Calle, Carrera..."
+
         error={errors?.viaType}
       />
       <View className="flex-row gap-3">
         <View className="flex-1">
           <Input
             label="Número principal"
-            placeholder="Ej: 45"
+
             value={values.numeroPrincipal}
             onChangeText={set('numeroPrincipal')}
             keyboardType="default"
@@ -65,7 +65,7 @@ export default function COAddressBlock({ values, onChange, errors }: Props) {
         <View className="flex-1">
           <Input
             label="Número secundario"
-            placeholder="Ej: 23-10"
+
             value={values.numeroSecundario}
             onChangeText={set('numeroSecundario')}
             error={errors?.numeroSecundario}
@@ -74,14 +74,14 @@ export default function COAddressBlock({ values, onChange, errors }: Props) {
       </View>
       <Input
         label="Complemento (opcional)"
-        placeholder="Apto 301, Torre B, Casa 2..."
+
         value={values.complemento ?? ''}
         onChangeText={set('complemento')}
         error={errors?.complemento}
       />
       <Input
         label="Barrio"
-        placeholder="Ej: El Poblado"
+
         value={values.barrio}
         onChangeText={set('barrio')}
         error={errors?.barrio}

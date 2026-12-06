@@ -380,7 +380,7 @@ export default function JobDetail() {
 
                 <Input
                   label={`${es ? 'Tu oferta' : 'Your bid'} (${isColombia ? 'COP' : 'USD'})`}
-                  placeholder={isColombia ? 'Ej: 350.000' : 'e.g. 1,500'}
+
                   value={bidAmount}
                   onChangeText={(v) => setBidAmount(formatBidInput(v, isColombia))}
                   keyboardType="decimal-pad"

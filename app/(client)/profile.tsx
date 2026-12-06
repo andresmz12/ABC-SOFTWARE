@@ -350,7 +350,7 @@ export default function ClientProfile() {
                 onChangeText={setEditPhone}
                 keyboardType="phone-pad"
                 iconName="phone"
-                placeholder="(305) 555-0000"
+
               />
               <LocationSelector
                 country={country}
@@ -366,7 +366,7 @@ export default function ClientProfile() {
                 onChangeText={setEditZip}
                 keyboardType={country === 'colombia' ? 'default' : 'number-pad'}
                 iconName="hash"
-                placeholder={country === 'colombia' ? '110111' : '33101'}
+
               />
 
               {/* Service preference chips */}

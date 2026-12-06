@@ -189,16 +189,16 @@ export default function ClientRegister() {
           {step === 1 && (
             <>
               <Controller control={control} name="fullName" render={({ field: { onChange, value } }) => (
-                <Input label={es ? 'Nombre Completo' : 'Full Name'} value={value} onChangeText={onChange} iconName="user" placeholder={es ? 'Maria García' : 'Maria Garcia'} error={errors.fullName?.message} />
+                <Input label={es ? 'Nombre Completo' : 'Full Name'} value={value} onChangeText={onChange} iconName="user" error={errors.fullName?.message} />
               )} />
               <Controller control={control} name="email" render={({ field: { onChange, value } }) => (
-                <Input label={es ? 'Correo' : 'Email'} value={value} onChangeText={onChange} keyboardType="email-address" autoCapitalize="none" iconName="mail" placeholder="you@example.com" error={errors.email?.message} />
+                <Input label={es ? 'Correo' : 'Email'} value={value} onChangeText={onChange} keyboardType="email-address" autoCapitalize="none" iconName="mail" error={errors.email?.message} />
               )} />
               <Controller control={control} name="password" render={({ field: { onChange, value } }) => (
                 <Input label={es ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange} secureTextEntry iconName="lock" placeholder={es ? 'Mínimo 8 caracteres' : 'Min 8 characters'} error={errors.password?.message} />
               )} />
               <Controller control={control} name="phone" render={({ field: { onChange, value } }) => (
-                <Input label={es ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange} keyboardType="phone-pad" iconName="phone" placeholder="(305) 555-0000" error={errors.phone?.message} />
+                <Input label={es ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange} keyboardType="phone-pad" iconName="phone" error={errors.phone?.message} />
               )} />
               <View style={{ marginTop: 8, marginBottom: 16 }}>
                 <Button label={es ? 'Continuar' : 'Continue'} onPress={async () => {
@@ -214,7 +214,7 @@ export default function ClientRegister() {
             <>
               <Controller control={control} name="address" render={({ field: { onChange, value } }) => (
                 <Input label={es ? 'Dirección' : 'Street Address'} value={value} onChangeText={onChange} iconName="map-pin"
-                  placeholder={es ? 'Calle 50 #45-30' : '123 Main St'} error={errors.address?.message} />
+ error={errors.address?.message} />
               )} />
               {/* Read-only country badge */}
               <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: `${C.accent}15`, borderWidth: 1, borderColor: `${C.accent}40`, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 20 }}>
@@ -233,7 +233,7 @@ export default function ClientRegister() {
                 es={es}
               />
               <Controller control={control} name="zip" render={({ field: { onChange, value } }) => (
-                <Input label={country === 'colombia' ? (es ? 'Código Postal' : 'Postal Code') : (es ? 'Código ZIP' : 'ZIP Code')} value={value} onChangeText={onChange} keyboardType="number-pad" iconName="hash" placeholder={country === 'colombia' ? '110111' : '33101'} error={errors.zip?.message} />
+                <Input label={country === 'colombia' ? (es ? 'Código Postal' : 'Postal Code') : (es ? 'Código ZIP' : 'ZIP Code')} value={value} onChangeText={onChange} keyboardType="number-pad" iconName="hash" error={errors.zip?.message} />
               )} />
               <View style={{ marginTop: 8, marginBottom: 16 }}>
                 <Button label={es ? 'Continuar' : 'Continue'} onPress={async () => {

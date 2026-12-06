@@ -444,7 +444,7 @@ function PostJobForm() {
               {/* Square meters */}
               <Input
                 label={es ? 'Metros cuadrados (m²)' : 'Square meters (m²)'}
-                placeholder={es ? 'Ej: 85' : 'e.g. 85'}
+
                 value={squareMeters}
                 onChangeText={setSquareMeters}
                 keyboardType="decimal-pad"
@@ -546,7 +546,7 @@ function PostJobForm() {
               {/* Commercial square meters */}
               <Input
                 label={es ? 'Metros cuadrados (m²) — opcional' : 'Square meters (m²) — optional'}
-                placeholder={es ? 'Ej: 500' : 'e.g. 500'}
+
                 value={squareMeters}
                 onChangeText={setSquareMeters}
                 keyboardType="decimal-pad"
@@ -581,7 +581,7 @@ function PostJobForm() {
               label={es ? 'Barrio / Vereda (opcional)' : 'Neighborhood / County (optional)'}
               value={county}
               onChangeText={setCounty}
-              placeholder={es ? 'Ej: Chapinero, Kennedy...' : 'e.g. El Poblado...'}
+
               iconName="map"
             />
           )}
@@ -590,7 +590,7 @@ function PostJobForm() {
           <Controller control={control} name="address" render={({ field: { onChange, value } }) => (
             <Input
               label={es ? 'Dirección exacta *' : 'Exact Address *'}
-              placeholder={es ? 'Ej: 123 Main St, Apt 4B' : 'e.g. 123 Main St, Apt 4B'}
+
               value={value}
               onChangeText={onChange}
               iconName="home"
@@ -662,7 +662,7 @@ function PostJobForm() {
           <Controller control={control} name="budget" render={({ field: { onChange, value } }) => (
             <Input
               label={isColombia ? `${t('jobs.budget')} (COP)` : `${t('jobs.budget')} (USD)`}
-              placeholder={isColombia ? 'Ej: 350.000' : 'e.g. 1,500'}
+
               value={value}
               onChangeText={(v) => onChange(formatBudget(v, isColombia))}
               keyboardType="decimal-pad"

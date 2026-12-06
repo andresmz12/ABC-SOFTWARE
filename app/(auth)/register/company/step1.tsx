@@ -92,13 +92,13 @@ export default function CompanyStep1() {
           <Controller control={control} name="phone" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange}
               keyboardType="phone-pad" iconName="phone"
-              placeholder={isColombia ? '(601) 555-0123' : '(305) 555-0123'}
+
               error={errors.phone?.message} />
           )} />
           <Controller control={control} name="email" render={({ field: { onChange, value } }) => (
             <Input label="Email" value={value} onChangeText={onChange}
               keyboardType="email-address" autoCapitalize="none" iconName="mail"
-              placeholder="admin@empresa.com" error={errors.email?.message} />
+ error={errors.email?.message} />
           )} />
           <Controller control={control} name="password" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange}
@@ -112,7 +112,7 @@ export default function CompanyStep1() {
           </Text>
           <Controller control={control} name="address" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Dirección' : 'Street Address'} value={value} onChangeText={onChange}
-              iconName="map-pin" placeholder={isColombia ? 'Calle 50 #45-30' : '123 Main St'}
+              iconName="map-pin"
               error={errors.address?.message} />
           )} />
 
@@ -130,7 +130,7 @@ export default function CompanyStep1() {
           <Controller control={control} name="zip" render={({ field: { onChange, value } }) => (
             <Input label={isColombia ? 'Código Postal' : 'ZIP Code'} value={value} onChangeText={onChange}
               keyboardType="number-pad" iconName="hash"
-              placeholder={isColombia ? '050001' : '33101'}
+
               error={errors.zip?.message} />
           )} />
 

@@ -331,7 +331,7 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
             )}
             <Input
               label={es ? 'Metros cuadrados m² (opcional)' : 'Square meters m² (optional)'}
-              placeholder={es ? 'Ej: 85' : 'e.g. 85'}
+
               value={editSquareMeters}
               onChangeText={setEditSquareMeters}
               keyboardType="decimal-pad"

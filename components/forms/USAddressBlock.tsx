@@ -27,7 +27,7 @@ export default function USAddressBlock({ values, onChange, errors }: Props) {
     <View>
       <Input
         label="Street Address"
-        placeholder="123 Main St, Apt 4B"
+
         value={values.street}
         onChangeText={set('street')}
         error={errors?.street}
@@ -49,7 +49,7 @@ export default function USAddressBlock({ values, onChange, errors }: Props) {
       />
       <Input
         label="ZIP Code"
-        placeholder="12345"
+
         value={values.zip}
         onChangeText={set('zip')}
         keyboardType="number-pad"
@@ -57,7 +57,7 @@ export default function USAddressBlock({ values, onChange, errors }: Props) {
       />
       <Input
         label="County (optional)"
-        placeholder="e.g. Orange County"
+
         value={values.county ?? ''}
         onChangeText={set('county')}
         error={errors?.county}

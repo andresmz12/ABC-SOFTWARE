@@ -320,7 +320,7 @@ export default function AdminTeam() {
               <TextInput
                 value={formName}
                 onChangeText={setFormName}
-                placeholder={es ? 'Ej: María García' : 'E.g. John Smith'}
+
                 placeholderTextColor={C.textMuted}
                 style={{ flex: 1, color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_400Regular' }}
                 autoCapitalize="words"
@@ -336,7 +336,7 @@ export default function AdminTeam() {
               <TextInput
                 value={formEmail}
                 onChangeText={setFormEmail}
-                placeholder="empleado@empresa.com"
+
                 placeholderTextColor={C.textMuted}
                 keyboardType="email-address"
                 autoCapitalize="none"
