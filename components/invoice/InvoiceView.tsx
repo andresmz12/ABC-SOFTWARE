@@ -1,10 +1,10 @@
 // Read-only invoice rendering shared by provider, admin and client screens.
 import { View, Text } from 'react-native';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { formatMoney, INVOICE_STATUS_META } from '@/lib/invoiceService';
 import type { Invoice } from '@/types';
 
-const F = { r: 'Inter_400Regular', m: 'Inter_500Medium', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', m: 'Inter_500Medium', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 export function InvoiceStatusPill({ status, es }: { status: Invoice['status']; es: boolean }) {
   const m = INVOICE_STATUS_META[status];
@@ -46,7 +46,7 @@ export function TotalsBlock({
 export default function InvoiceView({ invoice, es }: { invoice: Invoice; es: boolean }) {
   const date = (d?: string | null) => (d ? new Date(d).toLocaleDateString(es ? 'es-CO' : 'en-US') : '—');
   return (
-    <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 16 }}>
+    <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 16 }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
         <View>
           <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: F.b }}>{es ? 'FACTURA' : 'INVOICE'}</Text>

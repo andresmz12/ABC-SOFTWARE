@@ -17,7 +17,7 @@ export default function AdminProfile() {
   return (
     <View style={{ flex: 1, backgroundColor: C.background }}>
       <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 64 }} showsVerticalScrollIndicator={false}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', marginBottom: 24, marginTop: 12 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', marginBottom: 24, marginTop: 12 }}>
           {es ? 'Perfil Admin' : 'Admin Profile'}
         </Text>
 
@@ -43,10 +43,10 @@ export default function AdminProfile() {
             borderWidth: 1,
             borderColor: C.accent2,
           }}>
-            <Text style={{ color: C.accent2, fontSize: 20, fontFamily: 'Inter_700Bold' }}>{initials}</Text>
+            <Text style={{ color: C.accent2, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>{initials}</Text>
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>
+            <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>
               {user?.email}
             </Text>
             <Text style={{ color: C.accent2, fontSize: 12, fontFamily: 'Inter_500Medium', marginTop: 3, textTransform: 'uppercase', letterSpacing: 0.5 }}>
@@ -64,7 +64,7 @@ export default function AdminProfile() {
           padding: 16,
           marginBottom: 28,
         }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
             {es ? 'Idioma de la App' : 'App Language'}
           </Text>
           <LanguageToggle />
@@ -102,7 +102,7 @@ export default function AdminProfile() {
           activeOpacity={0.85}
         >
           <Feather name="log-out" size={16} color={C.danger} style={{ marginRight: 8 }} />
-          <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Cerrar Sesión' : 'Sign Out'}
           </Text>
         </TouchableOpacity>

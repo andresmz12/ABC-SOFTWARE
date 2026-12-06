@@ -12,7 +12,7 @@ import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import InvoiceView, { InvoiceStatusPill } from '@/components/invoice/InvoiceView';
 import { confirmAction, notify } from '@/lib/dialog';
 import {
@@ -30,7 +30,7 @@ const FILTERS: { key: Filter; en: string; es: string }[] = [
   { key: 'all',              en: 'All',        es: 'Todas' },
 ];
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 export default function AdminInvoices() {
   const { user } = useAuthStore();
@@ -162,7 +162,7 @@ export default function AdminInvoices() {
           renderItem={({ item }) => (
             <TouchableOpacity
               onPress={() => open(item)}
-              style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center' }}
+              style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center' }}
             >
               <View style={{ flex: 1, paddingRight: 8 }}>
                 <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: F.s }}>{item.inv_number}</Text>

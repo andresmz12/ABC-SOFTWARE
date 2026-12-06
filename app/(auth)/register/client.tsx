@@ -15,7 +15,7 @@ import { useLang } from '@/context/LanguageContext';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 type DocType = 'Passport' | 'Driver License' | 'Government ID';
 
@@ -179,7 +179,7 @@ export default function ClientRegister() {
 
           <View style={{ paddingTop: 8, paddingBottom: 24 }}>
             <StepProgressBar current={step} total={4} />
-            <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>{STEP_TITLES[step - 1]}</Text>
+            <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>{STEP_TITLES[step - 1]}</Text>
             <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
               {es ? 'Crea tu cuenta de cliente ProVendor' : 'Create your ProVendor client account'}
             </Text>
@@ -219,7 +219,7 @@ export default function ClientRegister() {
               {/* Read-only country badge */}
               <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: `${C.accent}15`, borderWidth: 1, borderColor: `${C.accent}40`, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 20 }}>
                 <Text style={{ fontSize: 20, marginRight: 10 }}>{country === 'colombia' ? '🇨🇴' : '🇺🇸'}</Text>
-                <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                   {country === 'colombia' ? 'Colombia' : (es ? 'Estados Unidos' : 'United States')}
                 </Text>
               </View>
@@ -254,10 +254,10 @@ export default function ClientRegister() {
           {/* Step 3 — Identity Document */}
           {step === 3 && (
             <>
-              <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 16, marginBottom: 20 }}>
+              <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 16, marginBottom: 20 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10 }}>
                   <Feather name="shield" size={16} color={C.accent} style={{ marginRight: 8 }} />
-                  <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Verificación de Identidad' : 'Identity Verification'}
                   </Text>
                 </View>
@@ -269,7 +269,7 @@ export default function ClientRegister() {
               </View>
 
               {/* Document type selector */}
-              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
+              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
                 {es ? 'Tipo de documento' : 'Document type'}
               </Text>
               <View style={{ gap: 10, marginBottom: 20 }}>
@@ -293,7 +293,7 @@ export default function ClientRegister() {
                       <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: active ? `${C.accent}25` : C.surface2, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
                         <Feather name={dt.icon} size={18} color={active ? C.accent : C.textMuted} />
                       </View>
-                      <Text style={{ color: active ? C.textPrimary : C.textSecondary, fontSize: 14, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular', flex: 1 }}>
+                      <Text style={{ color: active ? C.textPrimary : C.textSecondary, fontSize: 14, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular', flex: 1 }}>
                         {es ? dt.labelEs : dt.labelEn}
                       </Text>
                       {active && <Feather name="check-circle" size={16} color={C.accent} />}
@@ -303,7 +303,7 @@ export default function ClientRegister() {
               </View>
 
               {/* Photo picker */}
-              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
+              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
                 {es ? 'Foto del documento' : 'Document photo'}
               </Text>
               {docLocalUri ? (
@@ -367,10 +367,10 @@ export default function ClientRegister() {
           {/* Step 4 — Review */}
           {step === 4 && (
             <>
-              <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 20, marginBottom: 16 }}>
+              <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 20, marginBottom: 16 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
                   <Feather name="clock" size={16} color={C.warning} style={{ marginRight: 8 }} />
-                  <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Cuenta pendiente de verificación' : 'Account pending verification'}
                   </Text>
                 </View>

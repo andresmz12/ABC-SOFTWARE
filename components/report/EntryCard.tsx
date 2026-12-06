@@ -1,10 +1,10 @@
 import { View, Text, Image, TouchableOpacity, Switch } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { ENTRY_KINDS } from '@/lib/reportService';
 import type { ReportEntry } from '@/types';
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold' };
 
 interface Props {
   entry: ReportEntry;
@@ -21,7 +21,7 @@ export default function EntryCard({ entry, es, onDelete, onToggleIncluded, onOpe
   });
   return (
     <View style={{
-      backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line,
+      backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line,
       padding: 12, marginBottom: 10, opacity: entry.included ? 1 : 0.55,
     }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>

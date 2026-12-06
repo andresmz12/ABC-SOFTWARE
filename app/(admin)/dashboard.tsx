@@ -100,7 +100,7 @@ function StatusBadge({ status, es }: { status: string; es: boolean }) {
   const color = STATUS_COLOR[status] ?? C.textMuted;
   return (
     <View style={{ backgroundColor: `${color}20`, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 3 }}>
-      <Text style={{ color, fontSize: 10, fontFamily: 'Inter_700Bold' }}>
+      <Text style={{ color, fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>
         {statusLabel(status, es).toUpperCase()}
       </Text>
     </View>
@@ -136,7 +136,7 @@ function StatCard({
       {loading ? (
         <ActivityIndicator color={color} style={{ alignSelf: 'flex-start', marginBottom: 4 }} />
       ) : (
-        <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5, marginBottom: 2 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5, marginBottom: 2 }}>
           {value}
         </Text>
       )}
@@ -161,15 +161,15 @@ function SectionHeader({
       <View style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: `${C.accent}15`, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
         <Feather name={icon} size={13} color={C.accent} />
       </View>
-      <Text style={{ flex: 1, color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_700Bold' }}>{title}</Text>
+      <Text style={{ flex: 1, color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_700Bold' }}>{title}</Text>
       {badge != null && badge > 0 && (
         <View style={{ backgroundColor: C.danger, borderRadius: 10, minWidth: 20, height: 20, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 5, marginRight: 10 }}>
-          <Text style={{ color: '#FFF', fontSize: 11, fontFamily: 'Inter_700Bold' }}>{badge}</Text>
+          <Text style={{ color: '#FFF', fontSize: 11, fontFamily: 'Jakarta_700Bold' }}>{badge}</Text>
         </View>
       )}
       {onSeeAll && (
         <TouchableOpacity onPress={onSeeAll} style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }} activeOpacity={0.75}>
-          <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Ver todos' : 'See all'}</Text>
+          <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Ver todos' : 'See all'}</Text>
           <Feather name="chevron-right" size={13} color={C.accent} />
         </TouchableOpacity>
       )}
@@ -207,7 +207,7 @@ function FilterChips<T extends string>({
             }}
             activeOpacity={0.8}
           >
-            <Text style={{ color: isActive ? '#000' : C.textMuted, fontSize: 12, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+            <Text style={{ color: isActive ? '#FFFFFF' : C.textMuted, fontSize: 12, fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
               {o.label}
             </Text>
           </TouchableOpacity>
@@ -246,7 +246,7 @@ function JobRow({ job, es, onPress }: { job: DashJob; es: boolean; onPress: () =
         <Feather name={isCommercial ? 'briefcase' : 'home'} size={15} color={isCommercial ? C.accent2 : C.accent} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
+        <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
           {isCommercial ? (es ? 'Comercial' : 'Commercial') : (es ? 'Residencial' : 'Residential')}
           {budget ? `  ·  ${budget}` : ''}
         </Text>
@@ -291,7 +291,7 @@ function ProviderRow({
           <Feather name={isCompany ? 'briefcase' : 'user'} size={15} color={C.accent} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
             {provider.name || (es ? 'Sin nombre' : 'No name')}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -303,7 +303,7 @@ function ProviderRow({
             {provider.reviewCount ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
                 <Feather name="star" size={10} color="#F59E0B" />
-                <Text style={{ color: '#F59E0B', fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#F59E0B', fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
                   {provider.avgRating?.toFixed(1)}
                 </Text>
               </View>
@@ -321,7 +321,7 @@ function ProviderRow({
             activeOpacity={0.8}
           >
             <Feather name="check" size={13} color={C.success} style={{ marginRight: 5 }} />
-            <Text style={{ color: C.success, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Aprobar' : 'Approve'}</Text>
+            <Text style={{ color: C.success, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Aprobar' : 'Approve'}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={onReject}
@@ -329,7 +329,7 @@ function ProviderRow({
             activeOpacity={0.8}
           >
             <Feather name="x" size={13} color={C.danger} style={{ marginRight: 5 }} />
-            <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
+            <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -355,7 +355,7 @@ function ClientRow({ client, es, onPress }: { client: DashClient; es: boolean; o
         <Feather name="user" size={15} color={C.accent} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>
+        <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>
           {client.name || (es ? 'Sin nombre' : 'No name')}
         </Text>
         <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 1 }}>
@@ -632,11 +632,11 @@ export default function AdminDashboard() {
     >
       {/* ── Header ── */}
       <View style={{ paddingHorizontal: 20, paddingTop: insets.top + 18, paddingBottom: 4 }}>
-        <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1.2 }}>
+        <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1.2 }}>
           Panel ProVendor
         </Text>
-        <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', marginTop: 3, letterSpacing: -0.5 }}>
-          {greet(es)}, {user?.email?.split('@')[0] ?? 'Admin'} 👋
+        <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', marginTop: 3, letterSpacing: -0.5 }}>
+          {greet(es)}, {user?.email?.split('@')[0] ?? 'Admin'}
         </Text>
       </View>
 
@@ -656,7 +656,7 @@ export default function AdminDashboard() {
               activeOpacity={0.85}
             >
               <Text style={{ fontSize: 18 }}>{tab.flag}</Text>
-              <Text style={{ color: isActive ? '#000' : C.textMuted, fontSize: 11, fontFamily: isActive ? 'Inter_700Bold' : 'Inter_400Regular', marginTop: 3 }}>
+              <Text style={{ color: isActive ? '#FFFFFF' : C.textMuted, fontSize: 11, fontFamily: isActive ? 'Jakarta_700Bold' : 'Inter_400Regular', marginTop: 3 }}>
                 {tab.label}
               </Text>
             </TouchableOpacity>
@@ -760,7 +760,7 @@ export default function AdminDashboard() {
                   style={{ marginHorizontal: 20, marginTop: 4, marginBottom: 4, alignItems: 'center', paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface }}
                   activeOpacity={0.8}
                 >
-                  <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? `Ver ${filteredJobs.length - 8} más →` : `See ${filteredJobs.length - 8} more →`}
                   </Text>
                 </TouchableOpacity>
@@ -798,7 +798,7 @@ export default function AdminDashboard() {
                   style={{ marginHorizontal: 20, marginTop: 4, marginBottom: 4, alignItems: 'center', paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.surface }}
                   activeOpacity={0.8}
                 >
-                  <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? `Ver ${filteredProviders.length - 8} más →` : `See ${filteredProviders.length - 8} more →`}
                   </Text>
                 </TouchableOpacity>
@@ -833,7 +833,7 @@ export default function AdminDashboard() {
 
           {/* ── Quick actions ── */}
           <View style={{ marginHorizontal: 20, marginTop: 28, marginBottom: 8 }}>
-            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: 12 }}>
+            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: 12 }}>
               {es ? 'Acciones Rápidas' : 'Quick Actions'}
             </Text>
             <View style={{ flexDirection: 'row', gap: 10 }}>

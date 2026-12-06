@@ -143,7 +143,7 @@ export default function IndependentStep4() {
 
         <StepProgressBar current={4} total={4} />
 
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', marginBottom: 24 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', marginBottom: 24 }}>
           {isUSA ? 'Review & Submit' : 'Revisar y Enviar'}
         </Text>
 
@@ -155,7 +155,7 @@ export default function IndependentStep4() {
           borderWidth: 1,
           borderColor: C.accent2,
         }}>
-          <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 8 }}>
+          <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 8 }}>
             {isUSA ? 'Identity Verification' : 'Verificación de Identidad'}
           </Text>
           <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', lineHeight: 20 }}>
@@ -174,7 +174,7 @@ export default function IndependentStep4() {
             borderWidth: 1,
             borderColor: C.line,
           }}>
-            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
               {isUSA ? 'Personal Details' : 'Datos Personales'}
             </Text>
             {([
@@ -204,7 +204,7 @@ export default function IndependentStep4() {
           borderWidth: 1,
           borderColor: C.line,
         }}>
-          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
             {isUSA ? 'Documents Checklist' : 'Lista de Documentos'}
           </Text>
           {docs.map((doc, idx) => {
@@ -247,7 +247,7 @@ export default function IndependentStep4() {
           {loading ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
-            <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
               {isUSA ? 'Submit for Review' : 'Enviar para Revisión'}
             </Text>
           )}

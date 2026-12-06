@@ -299,7 +299,7 @@ function PostJobForm() {
   };
 
   const SectionLabel = ({ text }: { text: string }) => (
-    <Text style={{ color: C.textSecondary, fontSize: 11, letterSpacing: 1, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', marginBottom: 10, marginTop: 4 }}>
+    <Text style={{ color: C.textSecondary, fontSize: 11, letterSpacing: 1, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', marginBottom: 10, marginTop: 4 }}>
       {text}
     </Text>
   );
@@ -312,7 +312,7 @@ function PostJobForm() {
             <TouchableOpacity onPress={() => router.back()} style={{ marginRight: 12 }}>
               <Feather name="arrow-left" size={22} color={C.textSecondary} />
             </TouchableOpacity>
-            <Text style={{ color: C.textPrimary, fontSize: 24, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 24, fontFamily: 'Jakarta_700Bold' }}>
               {t('client.postJob')}
             </Text>
           </View>
@@ -333,12 +333,12 @@ function PostJobForm() {
                     borderRadius: 12,
                     paddingVertical: 12,
                     alignItems: 'center',
-                    backgroundColor: isActive ? '#E0F7FA' : C.surface,
+                    backgroundColor: isActive ? '#E8F0FB' : C.surface,
                   }}
                   activeOpacity={0.75}
                 >
                   <Feather name={type === 'commercial' ? 'briefcase' : 'home'} size={18} color={isActive ? C.accent : C.textSecondary} style={{ marginBottom: 4 }} />
-                  <Text style={{ fontSize: 13, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
+                  <Text style={{ fontSize: 13, fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
                     {t(`jobs.${type}`)}
                   </Text>
                 </TouchableOpacity>
@@ -363,8 +363,8 @@ function PostJobForm() {
             activeOpacity={0.85}
           >
             <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={{ color: isEmergency ? '#DC2626' : C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
-                🚨 {es ? 'Trabajo de Emergencia' : 'Emergency Job'}
+              <Text style={{ color: isEmergency ? '#DC2626' : C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
+                {es ? 'Trabajo de Emergencia' : 'Emergency Job'}
               </Text>
               <Text style={{ color: isEmergency ? '#DC2626' : C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
                 {es
@@ -406,12 +406,12 @@ function PostJobForm() {
                         flex: 1, paddingVertical: 10, borderRadius: 10,
                         borderWidth: 1.5,
                         borderColor: isActive ? C.accent : C.line,
-                        backgroundColor: isActive ? '#E0F7FA' : C.surface,
+                        backgroundColor: isActive ? '#E8F0FB' : C.surface,
                         alignItems: 'center',
                       }}
                       activeOpacity={0.75}
                     >
-                      <Text style={{ fontSize: 13, fontFamily: isActive ? 'Inter_700Bold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
+                      <Text style={{ fontSize: 13, fontFamily: isActive ? 'Jakarta_700Bold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
                         {n}
                       </Text>
                     </TouchableOpacity>
@@ -434,12 +434,12 @@ function PostJobForm() {
                         flex: 1, paddingVertical: 10, borderRadius: 10,
                         borderWidth: 1.5,
                         borderColor: isActive ? C.accent : C.line,
-                        backgroundColor: isActive ? '#E0F7FA' : C.surface,
+                        backgroundColor: isActive ? '#E8F0FB' : C.surface,
                         alignItems: 'center',
                       }}
                       activeOpacity={0.75}
                     >
-                      <Text style={{ fontSize: 13, fontFamily: isActive ? 'Inter_700Bold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
+                      <Text style={{ fontSize: 13, fontFamily: isActive ? 'Jakarta_700Bold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
                         {n}
                       </Text>
                     </TouchableOpacity>
@@ -476,11 +476,11 @@ function PostJobForm() {
                         borderRadius: 20,
                         borderWidth: 1.5,
                         borderColor: isActive ? C.accent : C.line,
-                        backgroundColor: isActive ? '#E0F7FA' : C.surface,
+                        backgroundColor: isActive ? '#E8F0FB' : C.surface,
                       }}
                       activeOpacity={0.75}
                     >
-                      <Text style={{ fontSize: 13, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
+                      <Text style={{ fontSize: 13, fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
                         {opt.label}
                       </Text>
                     </TouchableOpacity>
@@ -507,12 +507,12 @@ function PostJobForm() {
                             borderRadius: 8,
                             borderWidth: 1.5,
                             borderColor: isActive ? C.accent : C.line,
-                            backgroundColor: isActive ? '#E0F7FA' : C.surface,
+                            backgroundColor: isActive ? '#E8F0FB' : C.surface,
                             alignItems: 'center',
                           }}
                           activeOpacity={0.75}
                         >
-                          <Text style={{ fontSize: 11, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
+                          <Text style={{ fontSize: 11, fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
                             {day}
                           </Text>
                         </TouchableOpacity>
@@ -542,12 +542,12 @@ function PostJobForm() {
                         borderRadius: 10,
                         borderWidth: 1.5,
                         borderColor: isActive ? C.accent : C.line,
-                        backgroundColor: isActive ? '#E0F7FA' : C.surface,
+                        backgroundColor: isActive ? '#E8F0FB' : C.surface,
                         alignItems: 'center',
                       }}
                       activeOpacity={0.75}
                     >
-                      <Text style={{ fontSize: 14, fontFamily: isActive ? 'Inter_700Bold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
+                      <Text style={{ fontSize: 14, fontFamily: isActive ? 'Jakarta_700Bold' : 'Inter_400Regular', color: isActive ? C.accent : C.textSecondary }}>
                         {n}
                       </Text>
                     </TouchableOpacity>
@@ -648,7 +648,7 @@ function PostJobForm() {
                       onPress={() => setAmpm(period)}
                       style={{ paddingHorizontal: 10, paddingVertical: 6, backgroundColor: ampm === period ? C.accent : 'transparent' }}
                     >
-                      <Text style={{ color: ampm === period ? '#000' : C.textSecondary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: ampm === period ? '#000' : C.textSecondary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                         {period}
                       </Text>
                     </TouchableOpacity>
@@ -752,7 +752,7 @@ function PostJobForm() {
             {submitting ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
                 {t('common.submit')}
               </Text>
             )}
@@ -774,7 +774,7 @@ export default function PostJob() {
     return (
       <View style={{ flex: 1, backgroundColor: C.background, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
         <Feather name="clock" size={44} color={C.warning} />
-        <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold', marginTop: 20, textAlign: 'center' }}>
+        <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold', marginTop: 20, textAlign: 'center' }}>
           {es ? 'Verificación Pendiente' : 'Verification Pending'}
         </Text>
         <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 10, textAlign: 'center', lineHeight: 22 }}>

@@ -25,7 +25,7 @@ export default function Input({ label, error, iconName, rightElement, style, ...
             fontSize: 11,
             letterSpacing: 1,
             marginBottom: 8,
-            fontFamily: 'Inter_600SemiBold',
+            fontFamily: 'Jakarta_600SemiBold',
             textTransform: 'uppercase',
           }}
         >

@@ -11,7 +11,7 @@ import {
 import { useLocalSearchParams, useRouter, useFocusEffect } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useLang } from '@/context/LanguageContext';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import InvoiceView, { InvoiceStatusPill, TotalsBlock } from '@/components/invoice/InvoiceView';
 import { confirmAction, notify } from '@/lib/dialog';
 import {
@@ -21,7 +21,7 @@ import type { Invoice } from '@/types';
 
 interface Line { description: string; quantity: string; unit_price: string }
 
-const F = { r: 'Inter_400Regular', m: 'Inter_500Medium', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', m: 'Inter_500Medium', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 const num = (s: string) => {
   const n = parseFloat(s.replace(/,/g, '.'));
@@ -176,7 +176,7 @@ export default function ProviderInvoice() {
             </>
           ) : (
             <>
-              <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 12 }}>
+              <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 12 }}>
                 <Text style={{ color: C.accent2, fontFamily: F.s, fontSize: 13 }}>{invoice.inv_number}</Text>
                 <Text style={{ color: C.textMuted, fontFamily: F.s, fontSize: 11, marginTop: 10 }}>{es ? 'CLIENTE' : 'BILL TO'}</Text>
                 <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 14 }}>{invoice.client_name || '—'}</Text>
@@ -187,7 +187,7 @@ export default function ProviderInvoice() {
                 {es ? 'Conceptos' : 'Line items'}
               </Text>
               {lines.map((l, i) => (
-                <View key={i} style={{ backgroundColor: C.surface, borderRadius: 12, borderWidth: 1, borderColor: C.line, padding: 12, marginBottom: 10 }}>
+                <View key={i} style={{ backgroundColor: C.surface, borderRadius: 12, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 12, marginBottom: 10 }}>
                   <TextInput
                     style={input} value={l.description} onChangeText={(t) => setLine(i, { description: t })}
  placeholderTextColor={C.textMuted} multiline
@@ -231,7 +231,7 @@ export default function ProviderInvoice() {
                 multiline placeholderTextColor={C.textMuted}
               />
 
-              <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginTop: 16 }}>
+              <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginTop: 16 }}>
                 <TotalsBlock subtotal={totals.subtotal} taxRate={rate} tax={totals.tax} total={totals.total} currency={invoice.currency} es={es} />
               </View>
 

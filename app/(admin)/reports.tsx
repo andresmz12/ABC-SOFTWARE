@@ -9,7 +9,7 @@ import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { REPORT_STATUS_META, generateReportPdf, listEntries, reviewReport } from '@/lib/reportService';
 import { openPdfFrom } from '@/lib/openPdf';
 import { notify, confirmAction } from '@/lib/dialog';
@@ -24,7 +24,7 @@ const FILTERS: { key: Filter; en: string; es: string }[] = [
   { key: 'changes_requested', en: 'Changes',    es: 'Con cambios' },
   { key: 'all',               en: 'All',        es: 'Todos' },
 ];
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 interface Row extends JobReport { job?: any; provider_name?: string }
 
@@ -136,7 +136,7 @@ export default function AdminReports() {
           renderItem={({ item }) => {
             const m = REPORT_STATUS_META[item.status];
             return (
-              <TouchableOpacity onPress={() => open(item)} style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10 }}>
+              <TouchableOpacity onPress={() => open(item)} style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: F.s, flex: 1 }} numberOfLines={1}>{item.provider_name || '—'}</Text>
                   <View style={{ backgroundColor: `${m.color}22`, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 }}>
@@ -174,7 +174,7 @@ export default function AdminReports() {
                 <TextInput
                   value={notes} onChangeText={setNotes} multiline
  placeholderTextColor={C.textMuted}
-                  style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, minHeight: 80, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r, marginTop: 6 }}
+                  style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, minHeight: 80, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r, marginTop: 6 }}
                 />
               )}
 

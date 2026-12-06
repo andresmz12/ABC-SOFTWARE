@@ -8,7 +8,7 @@ import { Feather } from '@expo/vector-icons';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
 import { updateProviderStatus } from '@/lib/userUtils';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 type ClientStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
 type DocStatus    = 'pending' | 'approved' | 'rejected';
@@ -222,7 +222,7 @@ export default function ClientDetail() {
           <Feather name="arrow-left" size={18} color={C.textSecondary} />
         </TouchableOpacity>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }} numberOfLines={1}>
             {client.full_name || (es ? 'Sin nombre' : 'No name')}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 1 }}>
@@ -231,7 +231,7 @@ export default function ClientDetail() {
         </View>
         {pendingDocs > 0 && (
           <View style={{ backgroundColor: `${C.warning}20`, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 }}>
-            <Text style={{ color: C.warning, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.warning, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
               {pendingDocs} {es ? 'pendiente(s)' : 'pending'}
             </Text>
           </View>
@@ -251,7 +251,7 @@ export default function ClientDetail() {
           padding: 14, flexDirection: 'row', alignItems: 'center',
         }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: statusMeta.color, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: statusMeta.color, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? statusMeta.labelEs : statusMeta.label}
             </Text>
             <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -274,7 +274,7 @@ export default function ClientDetail() {
               activeOpacity={0.85}
             >
               <Feather name="check" size={14} color={C.success} />
-              <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Aprobar' : 'Approve'}
               </Text>
             </TouchableOpacity>
@@ -287,7 +287,7 @@ export default function ClientDetail() {
               activeOpacity={0.85}
             >
               <Feather name="x" size={14} color={C.danger} />
-              <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Rechazar' : 'Reject'}
               </Text>
             </TouchableOpacity>
@@ -300,7 +300,7 @@ export default function ClientDetail() {
               activeOpacity={0.85}
             >
               <Feather name="slash" size={14} color={C.textSecondary} />
-              <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Suspender' : 'Suspend'}
               </Text>
             </TouchableOpacity>
@@ -317,7 +317,7 @@ export default function ClientDetail() {
               <View style={{ width: 30, height: 30, borderRadius: 8, backgroundColor: `${s.color}18`, alignItems: 'center', justifyContent: 'center', marginBottom: 6 }}>
                 <Feather name={s.icon} size={13} color={s.color} />
               </View>
-              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>{s.value}</Text>
+              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>{s.value}</Text>
               <Text style={{ color: C.textMuted, fontSize: 10, fontFamily: 'Inter_400Regular', marginTop: 2, textAlign: 'center' }}>{s.label}</Text>
             </View>
           ))}
@@ -328,7 +328,7 @@ export default function ClientDetail() {
           <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_500Medium', marginBottom: 10, letterSpacing: 0.5 }}>
             {es ? 'INFORMACIÓN' : 'INFORMATION'}
           </Text>
-          <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, overflow: 'hidden' }}>
+          <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, overflow: 'hidden' }}>
             {[
               { icon: 'globe' as const,    label: es ? 'País' : 'Country',               value: isColombia ? '🇨🇴 Colombia' : '🇺🇸 USA' },
               { icon: 'globe' as const,    label: es ? 'Idioma' : 'Language',             value: client.preferred_language === 'es' ? 'Español' : 'English' },
@@ -353,7 +353,7 @@ export default function ClientDetail() {
           </Text>
 
           {docs.length === 0 ? (
-            <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 24, alignItems: 'center' }}>
+            <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 24, alignItems: 'center' }}>
               <Feather name="file-text" size={24} color={C.textMuted} />
               <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 10 }}>
                 {es ? 'Sin documentos subidos' : 'No documents uploaded'}
@@ -376,7 +376,7 @@ export default function ClientDetail() {
                       <Feather name="file-text" size={16} color={C.accent} />
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>
+                      <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>
                         {doc.doc_type}
                       </Text>
                       <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -384,7 +384,7 @@ export default function ClientDetail() {
                       </Text>
                     </View>
                     <View style={{ backgroundColor: docStatusMeta.bg, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 }}>
-                      <Text style={{ color: docStatusMeta.color, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: docStatusMeta.color, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
                         {docStatusMeta.label}
                       </Text>
                     </View>
@@ -397,7 +397,7 @@ export default function ClientDetail() {
                       activeOpacity={0.85}
                     >
                       <Feather name="eye" size={13} color={C.textSecondary} />
-                      <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                         {es ? 'Ver' : 'View'}
                       </Text>
                     </TouchableOpacity>
@@ -408,7 +408,7 @@ export default function ClientDetail() {
                         activeOpacity={0.85}
                       >
                         <Feather name="check" size={13} color={C.success} />
-                        <Text style={{ color: C.success, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                        <Text style={{ color: C.success, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                           {es ? 'Aprobar' : 'Approve'}
                         </Text>
                       </TouchableOpacity>
@@ -420,7 +420,7 @@ export default function ClientDetail() {
                         activeOpacity={0.85}
                       >
                         <Feather name="x" size={13} color={C.danger} />
-                        <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                        <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                           {es ? 'Rechazar' : 'Reject'}
                         </Text>
                       </TouchableOpacity>
@@ -439,7 +439,7 @@ export default function ClientDetail() {
           </Text>
 
           {jobs.length === 0 ? (
-            <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 24, alignItems: 'center' }}>
+            <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 24, alignItems: 'center' }}>
               <Feather name="briefcase" size={24} color={C.textMuted} />
               <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 10 }}>
                 {es ? 'Sin trabajos aún' : 'No jobs yet'}
@@ -457,11 +457,11 @@ export default function ClientDetail() {
                   padding: 14, marginBottom: 10,
                 }}>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                       {isCommercial ? (es ? 'Limpieza Comercial' : 'Commercial Cleaning') : (es ? 'Limpieza Residencial' : 'Residential Cleaning')}
                     </Text>
                     <View style={{ backgroundColor: `${statusColor}18`, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 }}>
-                      <Text style={{ color: statusColor, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: statusColor, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
                         {jobStatusLabel(job.status, es).toUpperCase()}
                       </Text>
                     </View>

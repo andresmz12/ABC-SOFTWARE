@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import { useState, useMemo } from 'react';
 import { useLang } from '@/context/LanguageContext';
 import {
@@ -67,7 +68,7 @@ export default function SelectDropdown({
                   {label && <Text className="text-text-main font-body-bold text-base mb-2">{label}</Text>}
                   {searchable && (
                     <View className="flex-row items-center bg-gray-100 rounded-xl px-3 h-10 mb-1">
-                      <Text className="text-gray-400 mr-2">🔍</Text>
+                      <Feather name="search" size={15} color="#8A97AB" style={{ marginRight: 8 }} />
                       <TextInput
                         value={query}
                         onChangeText={setQuery}

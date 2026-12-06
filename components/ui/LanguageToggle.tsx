@@ -28,7 +28,7 @@ export default function LanguageToggle() {
             activeOpacity={0.8}
           >
             <Text style={{
-              fontFamily: 'Inter_600SemiBold',
+              fontFamily: 'Jakarta_600SemiBold',
               fontSize: 13,
               color: active ? '#000' : C.textMuted,
             }}>

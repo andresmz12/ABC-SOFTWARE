@@ -156,7 +156,7 @@ export default function AdminTeam() {
       {/* Header */}
       <View style={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 8, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         <View>
-          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
             {es ? 'Equipo Admin' : 'Admin Team'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -169,7 +169,7 @@ export default function AdminTeam() {
           activeOpacity={0.85}
         >
           <Feather name="user-plus" size={15} color="#FFF" />
-          <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Agregar' : 'Add Admin'}
           </Text>
         </TouchableOpacity>
@@ -229,7 +229,7 @@ export default function AdminTeam() {
                   justifyContent: 'center',
                   marginRight: 14,
                 }}>
-                  <Text style={{ color: item.is_super_admin ? C.accent2 : C.textMuted, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+                  <Text style={{ color: item.is_super_admin ? C.accent2 : C.textMuted, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
                     {(item.display_name ?? item.email).slice(0, 1).toUpperCase()}
                   </Text>
                 </View>
@@ -237,17 +237,17 @@ export default function AdminTeam() {
                 {/* Info */}
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                    <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                       {item.display_name ?? item.email}
                     </Text>
                     {item.is_super_admin && (
                       <View style={{ backgroundColor: `${C.accent2}20`, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2 }}>
-                        <Text style={{ color: C.accent2, fontSize: 10, fontFamily: 'Inter_700Bold' }}>SUPER</Text>
+                        <Text style={{ color: C.accent2, fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>SUPER</Text>
                       </View>
                     )}
                     {isSelf && (
                       <View style={{ backgroundColor: `${C.success}20`, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2 }}>
-                        <Text style={{ color: C.success, fontSize: 10, fontFamily: 'Inter_700Bold' }}>{es ? 'TÚ' : 'YOU'}</Text>
+                        <Text style={{ color: C.success, fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>{es ? 'TÚ' : 'YOU'}</Text>
                       </View>
                     )}
                   </View>
@@ -289,7 +289,7 @@ export default function AdminTeam() {
           <View style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 48, borderTopWidth: 1, borderTopColor: C.line }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
               <View>
-                <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+                <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
                   {es ? 'Nuevo Admin' : 'New Admin'}
                 </Text>
                 <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -389,7 +389,7 @@ export default function AdminTeam() {
                 ) : (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Feather name="user-plus" size={16} color="#FFF" />
-                    <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                       {es ? 'Crear Admin' : 'Create Admin'}
                     </Text>
                   </View>
@@ -407,7 +407,7 @@ export default function AdminTeam() {
             <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: `${C.success}15`, alignItems: 'center', justifyContent: 'center', alignSelf: 'center', marginBottom: 16 }}>
               <Feather name="check-circle" size={26} color={C.success} />
             </View>
-            <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', textAlign: 'center', marginBottom: 6 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold', textAlign: 'center', marginBottom: 6 }}>
               {es ? 'Admin creado' : 'Admin created'}
             </Text>
             <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', textAlign: 'center', marginBottom: 18, lineHeight: 19 }}>
@@ -415,16 +415,16 @@ export default function AdminTeam() {
             </Text>
             <View style={{ backgroundColor: C.surface2, borderRadius: 12, padding: 14, marginBottom: 20, borderWidth: 1, borderColor: C.line }}>
               <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_500Medium', marginBottom: 2 }}>Email</Text>
-              <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }} selectable>{createdCreds?.email}</Text>
+              <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }} selectable>{createdCreds?.email}</Text>
               <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_500Medium', marginBottom: 2 }}>{es ? 'Contraseña temporal' : 'Temporary password'}</Text>
-              <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }} selectable>{createdCreds?.password}</Text>
+              <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }} selectable>{createdCreds?.password}</Text>
             </View>
             <TouchableOpacity
               onPress={() => setCreatedCreds(null)}
               style={{ height: 48, borderRadius: 12, backgroundColor: C.accent2, alignItems: 'center', justifyContent: 'center' }}
               activeOpacity={0.85}
             >
-              <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
+              <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -437,7 +437,7 @@ export default function AdminTeam() {
             <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: `${C.danger}15`, alignItems: 'center', justifyContent: 'center', alignSelf: 'center', marginBottom: 16 }}>
               <Feather name="user-x" size={24} color={C.danger} />
             </View>
-            <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', textAlign: 'center', marginBottom: 8 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold', textAlign: 'center', marginBottom: 8 }}>
               {es ? `¿Eliminar a ${removeTarget?.display_name ?? removeTarget?.email}?` : `Remove ${removeTarget?.display_name ?? removeTarget?.email}?`}
             </Text>
             <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', textAlign: 'center', marginBottom: 20, lineHeight: 19 }}>
@@ -466,7 +466,7 @@ export default function AdminTeam() {
                 activeOpacity={0.85}
               >
                 {removing ? <ActivityIndicator color="#FFF" size="small" /> : (
-                  <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Eliminar' : 'Remove'}</Text>
+                  <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Eliminar' : 'Remove'}</Text>
                 )}
               </TouchableOpacity>
             </View>

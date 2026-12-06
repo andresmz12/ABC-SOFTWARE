@@ -12,14 +12,14 @@ function Fallback({ message, onRetry }: { message?: string; onRetry: () => void 
       <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: `${C.danger}15`, alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
         <Feather name="alert-triangle" size={30} color={C.danger} />
       </View>
-      <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold', marginBottom: 8, textAlign: 'center' }}>
+      <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold', marginBottom: 8, textAlign: 'center' }}>
         {es ? 'Algo salió mal' : 'Something went wrong'}
       </Text>
       <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', textAlign: 'center', marginBottom: 28, lineHeight: 20 }}>
         {message ?? (es ? 'Ocurrió un error inesperado. Inténtalo de nuevo.' : 'An unexpected error occurred. Please try again.')}
       </Text>
       <TouchableOpacity onPress={onRetry} style={{ backgroundColor: C.accent, borderRadius: 12, paddingHorizontal: 28, paddingVertical: 14 }} activeOpacity={0.85}>
-        <Text style={{ color: '#FFF', fontFamily: 'Inter_600SemiBold', fontSize: 15 }}>{es ? 'Intentar de nuevo' : 'Try Again'}</Text>
+        <Text style={{ color: '#FFF', fontFamily: 'Jakarta_600SemiBold', fontSize: 15 }}>{es ? 'Intentar de nuevo' : 'Try Again'}</Text>
       </TouchableOpacity>
     </View>
   );

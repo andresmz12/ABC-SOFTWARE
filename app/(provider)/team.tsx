@@ -7,14 +7,14 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import {
   createEmployee, generatePassword, listEmployees, resetEmployeePassword, setEmployeeStatus,
 } from '@/lib/reportService';
 import { confirmAction, notify } from '@/lib/dialog';
 import type { Employee } from '@/types';
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 export default function Team() {
   const { user } = useAuthStore();
@@ -137,7 +137,7 @@ export default function Team() {
             </View>
           }
           renderItem={({ item }) => (
-            <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10, opacity: item.status === 'active' ? 1 : 0.6 }}>
+            <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10, opacity: item.status === 'active' ? 1 : 0.6 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: F.s }}>{item.full_name}</Text>
@@ -223,7 +223,7 @@ export default function Team() {
             <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: F.r, marginVertical: 8 }}>
               {es ? 'Compártelo con el empleado. Esta contraseña no se vuelve a mostrar.' : 'Share it with the employee. This password is not shown again.'}
             </Text>
-            <View style={{ backgroundColor: C.surface, borderRadius: 12, borderWidth: 1, borderColor: C.line, padding: 12, marginBottom: 14 }}>
+            <View style={{ backgroundColor: C.surface, borderRadius: 12, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 12, marginBottom: 14 }}>
               <Text style={{ color: C.textPrimary, fontFamily: F.s }}>{creds?.name}</Text>
               <Text style={{ color: C.textSecondary, fontFamily: F.r, marginTop: 4 }}>{creds?.email}</Text>
               <Text selectable style={{ color: C.textPrimary, fontFamily: F.b, fontSize: 16, marginTop: 4, letterSpacing: 0.5 }}>{creds?.password}</Text>

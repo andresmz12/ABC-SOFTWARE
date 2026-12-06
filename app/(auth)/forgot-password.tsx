@@ -63,7 +63,7 @@ export default function ForgotPassword() {
           </Text>
         </TouchableOpacity>
 
-        <Text style={{ color: C.textPrimary, fontSize: 32, fontFamily: 'Inter_700Bold', marginBottom: 4 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 32, fontFamily: 'Jakarta_700Bold', marginBottom: 4 }}>
           {es ? 'Restablecer Contraseña' : 'Reset Password'}
         </Text>
         <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_400Regular', marginBottom: 32 }}>
@@ -92,7 +92,7 @@ export default function ForgotPassword() {
             }}>
               <Feather name="mail" size={32} color={C.success} />
             </View>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold', marginBottom: 8 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold', marginBottom: 8 }}>
               {es ? 'Revisa tu correo' : 'Check your email'}
             </Text>
             <Text style={{
@@ -108,7 +108,7 @@ export default function ForgotPassword() {
                 : 'We sent a password reset link to your email address.'}
             </Text>
             <TouchableOpacity onPress={() => router.replace('/(auth)/login' as any)}>
-              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Volver a Iniciar Sesión' : 'Back to Sign In'}
               </Text>
             </TouchableOpacity>
@@ -161,7 +161,7 @@ export default function ForgotPassword() {
               {loading ? (
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
-                <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Enviar Enlace' : 'Send Reset Link'}
                 </Text>
               )}

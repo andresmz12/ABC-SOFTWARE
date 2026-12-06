@@ -56,7 +56,7 @@ export default function ConfirmEmail() {
         <Text style={{
           color: C.textPrimary,
           fontSize: 28,
-          fontFamily: 'Inter_700Bold',
+          fontFamily: 'Jakarta_700Bold',
           textAlign: 'center',
           marginBottom: 12,
           letterSpacing: -0.5,
@@ -81,7 +81,7 @@ export default function ConfirmEmail() {
           <Text style={{
             color: C.textPrimary,
             fontSize: 15,
-            fontFamily: 'Inter_600SemiBold',
+            fontFamily: 'Jakarta_600SemiBold',
             textAlign: 'center',
             marginBottom: 28,
           }}>
@@ -103,7 +103,7 @@ export default function ConfirmEmail() {
         }}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: 14 }}>
             <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: `${C.accent}18`, alignItems: 'center', justifyContent: 'center', marginRight: 12, marginTop: 1 }}>
-              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Inter_700Bold' }}>1</Text>
+              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Jakarta_700Bold' }}>1</Text>
             </View>
             <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', flex: 1, lineHeight: 21 }}>
               {es
@@ -113,7 +113,7 @@ export default function ConfirmEmail() {
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: 14 }}>
             <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: `${C.accent}18`, alignItems: 'center', justifyContent: 'center', marginRight: 12, marginTop: 1 }}>
-              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Inter_700Bold' }}>2</Text>
+              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Jakarta_700Bold' }}>2</Text>
             </View>
             <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', flex: 1, lineHeight: 21 }}>
               {es
@@ -123,7 +123,7 @@ export default function ConfirmEmail() {
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
             <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: `${C.accent}18`, alignItems: 'center', justifyContent: 'center', marginRight: 12, marginTop: 1 }}>
-              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Inter_700Bold' }}>3</Text>
+              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Jakarta_700Bold' }}>3</Text>
             </View>
             <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', flex: 1, lineHeight: 21 }}>
               {es
@@ -147,7 +147,7 @@ export default function ConfirmEmail() {
           }}
           activeOpacity={0.85}
         >
-          <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Ir a Iniciar Sesión' : 'Go to Sign In'}
           </Text>
         </TouchableOpacity>
@@ -172,7 +172,7 @@ export default function ConfirmEmail() {
             ) : (
               <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular' }}>
                 {es ? '¿No llegó? ' : "Didn't receive it? "}
-                <Text style={{ color: C.accent, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.accent, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Reenviar correo' : 'Resend email'}
                 </Text>
               </Text>

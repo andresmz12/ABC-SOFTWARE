@@ -97,7 +97,7 @@ export default function ClientNotifications() {
         justifyContent: 'space-between',
       }}>
         <View>
-          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold' }}>
             {lang === 'es' ? 'Notificaciones' : 'Notifications'}
           </Text>
           <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -158,7 +158,7 @@ export default function ClientNotifications() {
               <View style={{ flex: 1 }}>
                 <Text style={{
                   fontSize: 14,
-                  fontFamily: n.read ? 'Inter_400Regular' : 'Inter_600SemiBold',
+                  fontFamily: n.read ? 'Inter_400Regular' : 'Jakarta_600SemiBold',
                   color: n.read ? C.textSecondary : C.textPrimary,
                   marginBottom: 3,
                 }}>
@@ -184,7 +184,7 @@ export default function ClientNotifications() {
               }}>
                 <Feather name="bell" size={28} color={C.textMuted} />
               </View>
-              <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold', marginBottom: 6 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold', marginBottom: 6 }}>
                 {lang === 'es' ? 'Sin notificaciones' : 'No notifications'}
               </Text>
               <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular' }}>

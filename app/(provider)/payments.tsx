@@ -6,7 +6,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
 import { formatUSD, formatCOP } from '@/lib/countryData';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 interface Payment {
   id: string;
@@ -75,12 +75,12 @@ export default function ProviderPayments() {
       : '—';
 
     return (
-      <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center' }}>
+      <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 10, flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: `${C.success}18`, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
           <Feather name="trending-up" size={18} color={C.success} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>
             {serviceLabel}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -88,9 +88,9 @@ export default function ProviderPayments() {
           </Text>
         </View>
         <View style={{ alignItems: 'flex-end', gap: 4 }}>
-          <Text style={{ color: C.success, fontSize: 15, fontFamily: 'Inter_700Bold' }}>{amountText}</Text>
+          <Text style={{ color: C.success, fontSize: 15, fontFamily: 'Jakarta_700Bold' }}>{amountText}</Text>
           <View style={{ backgroundColor: meta.bg, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 }}>
-            <Text style={{ color: meta.color, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: meta.color, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? meta.es : meta.en}
             </Text>
           </View>
@@ -106,13 +106,13 @@ export default function ProviderPayments() {
           <TouchableOpacity onPress={() => router.back()} style={{ marginRight: 12 }}>
             <Feather name="arrow-left" size={20} color={C.textPrimary} />
           </TouchableOpacity>
-          <Text style={{ flex: 1, color: C.textPrimary, fontSize: 22, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ flex: 1, color: C.textPrimary, fontSize: 22, fontFamily: 'Jakarta_700Bold' }}>
             {es ? 'Mis Ganancias' : 'My Earnings'}
           </Text>
         </View>
         {payments.filter((p) => p.status === 'paid').length > 0 && (
           <View style={{ marginLeft: 32, backgroundColor: `${C.success}15`, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 6, alignSelf: 'flex-start', borderWidth: 1, borderColor: `${C.success}30` }}>
-            <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Total ganado' : 'Total earned'}: {isColombia ? formatCOP(totalEarned) : formatUSD(totalEarned)}
             </Text>
           </View>

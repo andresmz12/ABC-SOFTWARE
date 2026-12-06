@@ -219,7 +219,7 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
           borderTopColor: C.line,
         }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, marginBottom: 20 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Editar Solicitud' : 'Edit Request'}
             </Text>
             <TouchableOpacity onPress={onClose} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -255,7 +255,7 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
                       onPress={() => setAmpm(period)}
                       style={{ paddingHorizontal: 10, paddingVertical: 6, backgroundColor: ampm === period ? C.accent : 'transparent' }}
                     >
-                      <Text style={{ color: ampm === period ? '#000' : C.textSecondary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: ampm === period ? '#000' : C.textSecondary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                         {period}
                       </Text>
                     </TouchableOpacity>
@@ -296,7 +296,7 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
             {/* Property details */}
             {job?.service_type === 'residential' && (
               <>
-                <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginTop: 12, marginBottom: 8 }}>
+                <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginTop: 12, marginBottom: 8 }}>
                   {es ? 'Detalles (opcional)' : 'Details (optional)'}
                 </Text>
                 <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_500Medium', marginBottom: 6 }}>
@@ -307,8 +307,8 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
                     const active = editBedrooms === n;
                     return (
                       <TouchableOpacity key={n} onPress={() => setEditBedrooms(active ? '' : n)}
-                        style={{ flex: 1, paddingVertical: 8, borderRadius: 10, borderWidth: 1.5, borderColor: active ? C.accent : C.line, backgroundColor: active ? '#E0F7FA' : C.surface, alignItems: 'center' }}>
-                        <Text style={{ fontSize: 13, fontFamily: active ? 'Inter_700Bold' : 'Inter_400Regular', color: active ? C.accent : C.textSecondary }}>{n}</Text>
+                        style={{ flex: 1, paddingVertical: 8, borderRadius: 10, borderWidth: 1.5, borderColor: active ? C.accent : C.line, backgroundColor: active ? '#E8F0FB' : C.surface, alignItems: 'center' }}>
+                        <Text style={{ fontSize: 13, fontFamily: active ? 'Jakarta_700Bold' : 'Inter_400Regular', color: active ? C.accent : C.textSecondary }}>{n}</Text>
                       </TouchableOpacity>
                     );
                   })}
@@ -321,8 +321,8 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
                     const active = editBathrooms === n;
                     return (
                       <TouchableOpacity key={n} onPress={() => setEditBathrooms(active ? '' : n)}
-                        style={{ flex: 1, paddingVertical: 8, borderRadius: 10, borderWidth: 1.5, borderColor: active ? C.accent : C.line, backgroundColor: active ? '#E0F7FA' : C.surface, alignItems: 'center' }}>
-                        <Text style={{ fontSize: 13, fontFamily: active ? 'Inter_700Bold' : 'Inter_400Regular', color: active ? C.accent : C.textSecondary }}>{n}</Text>
+                        style={{ flex: 1, paddingVertical: 8, borderRadius: 10, borderWidth: 1.5, borderColor: active ? C.accent : C.line, backgroundColor: active ? '#E8F0FB' : C.surface, alignItems: 'center' }}>
+                        <Text style={{ fontSize: 13, fontFamily: active ? 'Jakarta_700Bold' : 'Inter_400Regular', color: active ? C.accent : C.textSecondary }}>{n}</Text>
                       </TouchableOpacity>
                     );
                   })}
@@ -356,7 +356,7 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
                 {saving ? (
                   <ActivityIndicator color="#FFFFFF" />
                 ) : (
-                  <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Guardar Cambios' : 'Save Changes'}
                   </Text>
                 )}
@@ -426,18 +426,18 @@ const RequestCard = React.memo(function RequestCard({
     }}>
       <View style={{ padding: 16 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold', flex: 1, marginRight: 8 }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', flex: 1, marginRight: 8 }} numberOfLines={1}>
             {serviceLabel}
           </Text>
           <View style={{
-            backgroundColor: '#E0F7FA',
+            backgroundColor: '#E8F0FB',
             paddingHorizontal: 8,
             paddingVertical: 3,
             borderRadius: 8,
             borderWidth: 1,
             borderColor: accentColor,
           }}>
-            <Text style={{ color: accentColor, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>{serviceTag}</Text>
+            <Text style={{ color: accentColor, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>{serviceTag}</Text>
           </View>
         </View>
 
@@ -455,7 +455,7 @@ const RequestCard = React.memo(function RequestCard({
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           {budgetText && (
             <View style={{ backgroundColor: C.surface2, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 20, borderWidth: 1, borderColor: C.accent }}>
-              <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{budgetText}</Text>
+              <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{budgetText}</Text>
             </View>
           )}
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginLeft: 'auto' }}>
@@ -487,12 +487,12 @@ const RequestCard = React.memo(function RequestCard({
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <Feather name="alert-triangle" size={13} color="#D97706" />
-            <Text style={{ color: '#92400E', fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
-              {es ? '⚠️ Firma requerida' : '⚠️ Signature Required'}
+            <Text style={{ color: '#92400E', fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
+              {es ? 'Firma requerida' : 'Signature Required'}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
-            <Text style={{ color: '#D97706', fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: '#D97706', fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Firmar' : 'Sign Now'}
             </Text>
             <Feather name="chevron-right" size={13} color="#D97706" />
@@ -508,7 +508,7 @@ const RequestCard = React.memo(function RequestCard({
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10 }}>
               <TouchableOpacity onPress={onViewBids} style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Feather name="tag" size={13} color={C.accent} style={{ marginRight: 4 }} />
-                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Ver Ofertas' : 'View Bids'}
                 </Text>
               </TouchableOpacity>
@@ -557,12 +557,12 @@ const RequestCard = React.memo(function RequestCard({
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                   <Feather name="alert-triangle" size={14} color="#F97316" />
-                  <Text style={{ color: '#C2410C', fontSize: 13, fontFamily: 'Inter_700Bold' }}>
-                    {es ? '⚠️ Firma requerida' : '⚠️ Signature required'}
+                  <Text style={{ color: '#C2410C', fontSize: 13, fontFamily: 'Jakarta_700Bold' }}>
+                    {es ? 'Firma requerida' : 'Signature required'}
                   </Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                  <Text style={{ color: '#F97316', fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: '#F97316', fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Firmar WO' : 'Sign WO'}
                   </Text>
                   <Feather name="chevron-right" size={13} color="#F97316" />
@@ -572,13 +572,13 @@ const RequestCard = React.memo(function RequestCard({
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Feather name="user-check" size={13} color={C.success} style={{ marginRight: 4 }} />
-                <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Proveedor Asignado' : 'Provider Assigned'}
                 </Text>
               </View>
               <TouchableOpacity onPress={onViewBids} style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <Feather name="tag" size={13} color={C.accent} style={{ marginRight: 4 }} />
-                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Ver' : 'View'}
                 </Text>
               </TouchableOpacity>
@@ -593,7 +593,7 @@ const RequestCard = React.memo(function RequestCard({
                 color={req.status === 'in_progress' ? '#3B82F6' : req.status === 'cancelled' ? C.danger : C.success}
                 style={{ marginRight: 4 }}
               />
-              <Text style={{ color: req.status === 'in_progress' ? '#3B82F6' : req.status === 'cancelled' ? C.danger : C.success, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: req.status === 'in_progress' ? '#3B82F6' : req.status === 'cancelled' ? C.danger : C.success, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {req.status === 'in_progress'
                   ? (es ? 'En Progreso' : 'In Progress')
                   : req.status === 'cancelled'
@@ -605,7 +605,7 @@ const RequestCard = React.memo(function RequestCard({
               {req.status === 'completed' && onRate && (
                 <TouchableOpacity onPress={onRate} style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
                   <Feather name="star" size={13} color="#F59E0B" />
-                  <Text style={{ color: '#F59E0B', fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: '#F59E0B', fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Calificar' : 'Rate'}
                   </Text>
                 </TouchableOpacity>
@@ -634,7 +634,7 @@ const RequestCard = React.memo(function RequestCard({
             </View>
             {onCancelRecurrence && (
               <TouchableOpacity onPress={onCancelRecurrence}>
-                <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Cancelar recurrencia' : 'Cancel recurrence'}
                 </Text>
               </TouchableOpacity>
@@ -825,7 +825,7 @@ export default function MyRequests() {
   return (
     <View style={{ flex: 1, backgroundColor: C.background }}>
       <View style={{ paddingHorizontal: 20, paddingTop: 32, paddingBottom: 20 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold' }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold' }}>
           {t('client.myRequests')}
         </Text>
         <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -864,7 +864,7 @@ export default function MyRequests() {
             >
               <Text style={{
                 fontSize: 12,
-                fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular',
+                fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular',
                 color: isActive ? '#FFFFFF' : C.textSecondary,
               }}>
                 {TAB_LABELS[tab]}
@@ -879,7 +879,7 @@ export default function MyRequests() {
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}>
-                  <Text style={{ fontSize: 9, color: isActive ? '#FFFFFF' : C.textSecondary, fontFamily: 'Inter_600SemiBold' }}>{count}</Text>
+                  <Text style={{ fontSize: 9, color: isActive ? '#FFFFFF' : C.textSecondary, fontFamily: 'Jakarta_600SemiBold' }}>{count}</Text>
                 </View>
               )}
             </TouchableOpacity>
@@ -902,7 +902,7 @@ export default function MyRequests() {
             style={{ marginTop: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.accent, borderRadius: 10, paddingHorizontal: 20, paddingVertical: 10 }}
             activeOpacity={0.8}
           >
-            <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Reintentar' : 'Retry'}
             </Text>
           </TouchableOpacity>
@@ -1014,7 +1014,7 @@ function ClientDisputeModal({ job, visible, es, userId, onClose, onSubmitted }: 
       <View style={{ flex: 1, backgroundColor: 'rgba(13,27,42,0.55)', justifyContent: 'flex-end' }}>
         <View style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 40, borderTopWidth: 1, borderTopColor: C.line }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Abrir Disputa' : 'Open Dispute'}
             </Text>
             <TouchableOpacity onPress={onClose} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -1053,7 +1053,7 @@ function ClientDisputeModal({ job, visible, es, userId, onClose, onSubmitted }: 
               activeOpacity={0.85}
             >
               {saving ? <ActivityIndicator color="#FFF" /> : (
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Enviar Disputa' : 'Submit Dispute'}</Text>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Enviar Disputa' : 'Submit Dispute'}</Text>
               )}
             </TouchableOpacity>
           </View>

@@ -10,7 +10,7 @@ import { applyToJob, fetchPublicBids, updateMyBid, type PublicBid } from '@/lib/
 import { formatUSD, formatCOP } from '@/lib/countryData';
 import { supabase } from '@/lib/supabase';
 import Input from '@/components/ui/Input';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import type { JobRequest } from '@/types';
 
 /** Format a bid amount as the user types, using the same thousand-separator
@@ -190,21 +190,21 @@ export default function JobDetail() {
         }}>
           <View style={{ padding: 20 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold', flex: 1, marginRight: 8 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold', flex: 1, marginRight: 8 }}>
                 {(job as any).title ?? (isCommercial ? (es ? 'Limpieza Comercial' : 'Commercial Cleaning') : (es ? 'Limpieza Residencial' : 'Residential Cleaning'))}
               </Text>
             </View>
 
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 }}>
               <View style={{
-                backgroundColor: '#E0F7FA',
+                backgroundColor: '#E8F0FB',
                 paddingHorizontal: 10,
                 paddingVertical: 4,
                 borderRadius: 20,
                 borderWidth: 1,
                 borderColor: accentColor,
               }}>
-                <Text style={{ color: accentColor, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: accentColor, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                   {isCommercial ? (es ? 'Comercial' : 'Commercial') : (es ? 'Residencial' : 'Residential')}
                 </Text>
               </View>
@@ -224,7 +224,7 @@ export default function JobDetail() {
                   borderWidth: 1,
                   borderColor: C.accent,
                 }}>
-                  <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_700Bold' }}>{budgetText}</Text>
+                  <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Jakarta_700Bold' }}>{budgetText}</Text>
                 </View>
               )}
               {job.estimated_hours != null && (
@@ -246,7 +246,7 @@ export default function JobDetail() {
           borderWidth: 1,
           borderColor: C.line,
         }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
             {es ? 'Detalles del Trabajo' : 'Job Details'}
           </Text>
           {([
@@ -273,8 +273,8 @@ export default function JobDetail() {
         </View>
 
         {/* Open bidding: everyone can see the current offers */}
-        <View style={{ marginHorizontal: 20, marginBottom: 16, backgroundColor: C.surface, borderRadius: 16, padding: 16, borderWidth: 1, borderColor: C.line }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 10 }}>
+        <View style={{ marginHorizontal: 20, marginBottom: 16, backgroundColor: C.surface, borderRadius: 16, padding: 16, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 10 }}>
             {es ? `Ofertas actuales (${bids.length})` : `Current offers (${bids.length})`}
           </Text>
           {bids.length === 0 ? (
@@ -284,13 +284,13 @@ export default function JobDetail() {
           ) : bids.map((b, idx) => (
             <View key={b.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: idx === 0 ? 0 : 1, borderTopColor: C.line }}>
               <Feather name={b.provider_type === 'company' ? 'briefcase' : 'user'} size={14} color={b.is_mine ? C.accent : C.textMuted} style={{ marginRight: 10 }} />
-              <Text style={{ flex: 1, color: b.is_mine ? C.accent : C.textSecondary, fontSize: 13, fontFamily: b.is_mine ? 'Inter_600SemiBold' : 'Inter_400Regular' }} numberOfLines={1}>
+              <Text style={{ flex: 1, color: b.is_mine ? C.accent : C.textSecondary, fontSize: 13, fontFamily: b.is_mine ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }} numberOfLines={1}>
                 {b.is_mine ? (es ? 'Tu oferta' : 'Your offer') : b.provider_name}
               </Text>
               {idx === 0 && bids.length > 1 ? (
-                <Text style={{ color: C.success, fontSize: 10, fontFamily: 'Inter_600SemiBold', marginRight: 8 }}>{es ? 'MÁS BAJA' : 'LOWEST'}</Text>
+                <Text style={{ color: C.success, fontSize: 10, fontFamily: 'Jakarta_600SemiBold', marginRight: 8 }}>{es ? 'MÁS BAJA' : 'LOWEST'}</Text>
               ) : null}
-              <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_700Bold' }}>{fmtBid(b)}</Text>
+              <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_700Bold' }}>{fmtBid(b)}</Text>
             </View>
           ))}
         </View>
@@ -304,7 +304,7 @@ export default function JobDetail() {
             borderWidth: 1,
             borderColor: C.line,
           }}>
-            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 8 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 8 }}>
               {es ? 'Descripción' : 'Description'}
             </Text>
             <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', lineHeight: 20 }}>
@@ -338,7 +338,7 @@ export default function JobDetail() {
           }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Feather name="lock" size={16} color={C.textMuted} style={{ marginRight: 8 }} />
-              <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Este trabajo ya no está disponible' : 'This job is no longer available'}
               </Text>
             </View>
@@ -354,7 +354,7 @@ export default function JobDetail() {
           }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Feather name="slash" size={16} color={C.danger} style={{ marginRight: 8 }} />
-              <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Solo empresas pueden aplicar a trabajos comerciales' : 'Only companies can apply to commercial jobs'}
               </Text>
             </View>
@@ -370,13 +370,13 @@ export default function JobDetail() {
           }}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Feather name="check-circle" size={16} color={C.success} style={{ marginRight: 8 }} />
-              <Text style={{ color: C.success, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.success, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                 {myBid ? `${es ? 'Tu oferta' : 'Your offer'}: ${fmtBid(myBid)}` : (es ? 'Oferta enviada' : 'Offer submitted')}
               </Text>
             </View>
             {canEditMyBid ? (
               <TouchableOpacity onPress={() => openBidModal(true)} style={{ marginTop: 8 }} activeOpacity={0.7}>
-                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Cambiar mi oferta' : 'Change my offer'}
                 </Text>
               </TouchableOpacity>
@@ -393,7 +393,7 @@ export default function JobDetail() {
             }}
             activeOpacity={0.85}
           >
-            <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Aplicar Ahora' : 'Apply Now'}
             </Text>
           </TouchableOpacity>
@@ -416,7 +416,7 @@ export default function JobDetail() {
                 borderTopColor: C.line,
               }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-                  <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+                  <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
                     {editingBid ? (es ? 'Cambiar Oferta' : 'Change Your Offer') : (es ? 'Enviar Oferta' : 'Submit Your Bid')}
                   </Text>
                   <TouchableOpacity onPress={() => setModalVisible(false)}>
@@ -439,7 +439,7 @@ export default function JobDetail() {
                     style={{ alignSelf: 'flex-start', marginBottom: 14, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: C.surface2, borderWidth: 1, borderColor: C.line }}
                     activeOpacity={0.8}
                   >
-                    <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                       {es ? `Aceptar el presupuesto (${budgetText})` : `Accept the budget (${budgetText})`}
                     </Text>
                   </TouchableOpacity>
@@ -466,7 +466,7 @@ export default function JobDetail() {
                       borderColor: C.line,
                     }}
                   >
-                    <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                       {es ? 'Cancelar' : 'Cancel'}
                     </Text>
                   </TouchableOpacity>
@@ -486,7 +486,7 @@ export default function JobDetail() {
                     {submitting ? (
                       <ActivityIndicator color="#FFFFFF" />
                     ) : (
-                      <Text style={{ color: '#FFFFFF', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: '#FFFFFF', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                         {es ? 'Enviar' : 'Submit'}
                       </Text>
                     )}

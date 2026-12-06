@@ -93,7 +93,7 @@ export default function ProviderDocuments() {
     <View style={{ flex: 1, backgroundColor: C.background }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} showsVerticalScrollIndicator={false}>
         <View style={{ marginBottom: 24 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold' }}>
             {lang === 'es' ? 'Documentos' : 'Documents'}
           </Text>
           <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -111,10 +111,10 @@ export default function ProviderDocuments() {
           borderColor: C.line,
         }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
               {lang === 'es' ? 'Progreso de verificación' : 'Verification progress'}
             </Text>
-            <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
               {approved}/{total}
             </Text>
           </View>
@@ -150,7 +150,7 @@ export default function ProviderDocuments() {
               style={{ marginTop: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.accent, borderRadius: 10, paddingHorizontal: 20, paddingVertical: 10 }}
               activeOpacity={0.8}
             >
-              <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {lang === 'es' ? 'Reintentar' : 'Retry'}
               </Text>
             </TouchableOpacity>
@@ -171,7 +171,7 @@ export default function ProviderDocuments() {
                 borderColor: C.line,
               }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                  <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', flex: 1, marginRight: 8 }}>
+                  <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', flex: 1, marginRight: 8 }}>
                     {item.label}
                   </Text>
                   {item.doc && (
@@ -183,7 +183,7 @@ export default function ProviderDocuments() {
                       borderWidth: 1,
                       borderColor: sc.color,
                     }}>
-                      <Text style={{ color: sc.color, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: sc.color, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
                         {lang === 'es'
                           ? (item.doc.status === 'approved' ? 'Aprobado' : item.doc.status === 'rejected' ? 'Rechazado' : 'Pendiente')
                           : (item.doc.status === 'approved' ? 'Approved' : item.doc.status === 'rejected' ? 'Rejected' : 'Pending')}
@@ -210,7 +210,7 @@ export default function ProviderDocuments() {
                     borderWidth: 1,
                     borderColor: C.danger,
                   }}>
-                    <Text style={{ color: C.danger, fontSize: 11, fontFamily: 'Inter_600SemiBold', marginBottom: 3 }}>
+                    <Text style={{ color: C.danger, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', marginBottom: 3 }}>
                       {lang === 'es' ? 'Nota del Admin' : 'Admin Note'}
                     </Text>
                     <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_400Regular', lineHeight: 17 }}>

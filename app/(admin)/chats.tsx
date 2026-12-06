@@ -212,7 +212,7 @@ export default function AdminChats() {
 
       <View style={{ flex: 1 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', flex: 1, marginRight: 8 }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', flex: 1, marginRight: 8 }} numberOfLines={1}>
             {item.user_name}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>
@@ -221,7 +221,7 @@ export default function AdminChats() {
         </View>
 
         {/* Role badge */}
-        <Text style={{ color: C.accent, fontSize: 11, fontFamily: 'Inter_600SemiBold', marginBottom: 4 }}>
+        <Text style={{ color: C.accent, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', marginBottom: 4 }}>
           {roleLabel(item.user_role)}
         </Text>
 
@@ -236,7 +236,7 @@ export default function AdminChats() {
               alignItems: 'center', justifyContent: 'center',
               paddingHorizontal: 5,
             }}>
-              <Text style={{ color: '#FFF', fontSize: 11, fontFamily: 'Inter_700Bold' }}>{item.unread_count}</Text>
+              <Text style={{ color: '#FFF', fontSize: 11, fontFamily: 'Jakarta_700Bold' }}>{item.unread_count}</Text>
             </View>
           )}
         </View>
@@ -280,17 +280,17 @@ export default function AdminChats() {
       <View style={{ paddingHorizontal: 20, paddingTop: insets.top + 16, paddingBottom: 16 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View>
-            <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1 }}>
+            <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1 }}>
               Admin
             </Text>
-            <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', marginTop: 2 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', marginTop: 2 }}>
               {es ? 'Mensajes' : 'Messages'}
             </Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
             {totalUnread > 0 && (
               <View style={{ backgroundColor: C.danger, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 }}>
-                <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Inter_700Bold' }}>
+                <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Jakarta_700Bold' }}>
                   {totalUnread} {es ? 'nuevos' : 'new'}
                 </Text>
               </View>
@@ -324,7 +324,7 @@ export default function AdminChats() {
               style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 9999, backgroundColor: active ? C.accent2 : C.surface, borderWidth: 1, borderColor: active ? C.accent2 : C.line }}
               activeOpacity={0.8}
             >
-              <Text style={{ color: active ? '#FFF' : C.textSecondary, fontSize: 12, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: active ? '#FFF' : C.textSecondary, fontSize: 12, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {es ? f.labelEs : f.labelEn}{count > 0 ? ` (${count})` : ''}
               </Text>
             </TouchableOpacity>
@@ -343,7 +343,7 @@ export default function AdminChats() {
               style={{ paddingHorizontal: 12, paddingVertical: 5, borderRadius: 9999, backgroundColor: active ? C.surface2 : 'transparent', borderWidth: 1, borderColor: active ? C.accent : C.line }}
               activeOpacity={0.8}
             >
-              <Text style={{ color: active ? C.accent : C.textMuted, fontSize: 12, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: active ? C.accent : C.textMuted, fontSize: 12, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {f.label}
               </Text>
             </TouchableOpacity>
@@ -360,7 +360,7 @@ export default function AdminChats() {
           <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: `${C.accent}12`, alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
             <Feather name="message-square" size={30} color={C.accent} />
           </View>
-          <Text style={{ color: C.textSecondary, fontSize: 16, fontFamily: 'Inter_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
+          <Text style={{ color: C.textSecondary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
             {chats.length === 0
               ? (es ? 'Sin conversaciones aún' : 'No conversations yet')
               : (es ? 'Sin resultados para este filtro' : 'No results for this filter')}

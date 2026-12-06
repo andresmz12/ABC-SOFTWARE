@@ -46,7 +46,7 @@ export const registerForPushNotifications = async (): Promise<string | null> => 
         name: 'default',
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
-        lightColor: '#00B4D8',
+        lightColor: '#1F5FBF',
       });
     }
 

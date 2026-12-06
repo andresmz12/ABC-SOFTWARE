@@ -53,9 +53,9 @@ export default function ScrollPicker({
             <TouchableOpacity onPress={onClose}>
               <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_400Regular' }}>{es ? 'Cancelar' : 'Cancel'}</Text>
             </TouchableOpacity>
-            <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>{title}</Text>
+            <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>{title}</Text>
             <TouchableOpacity onPress={() => { onConfirm(currentRef.current); onClose(); }}>
-              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
+              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
             </TouchableOpacity>
           </View>
 
@@ -96,7 +96,7 @@ export default function ScrollPicker({
                   <Text style={{
                     color: index === current ? C.accent : C.textSecondary,
                     fontSize: index === current ? 17 : 15,
-                    fontFamily: index === current ? 'Inter_600SemiBold' : 'Inter_400Regular',
+                    fontFamily: index === current ? 'Jakarta_600SemiBold' : 'Inter_400Regular',
                   }}>
                     {item}
                   </Text>

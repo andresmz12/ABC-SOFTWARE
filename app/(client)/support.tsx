@@ -252,7 +252,7 @@ export default function ClientSupport() {
           <Feather name="shield" size={20} color="#FFF" />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Jakarta_700Bold' }}>
             {es ? 'Soporte ProVendor' : 'ProVendor Support'}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2 }}>
@@ -286,7 +286,7 @@ export default function ClientSupport() {
                 <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: `${C.accent}15`, alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
                   <Feather name="message-circle" size={32} color={C.accent} />
                 </View>
-                <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', textAlign: 'center', marginBottom: 10 }}>
+                <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold', textAlign: 'center', marginBottom: 10 }}>
                   {es ? '¿Tienes alguna pregunta?' : 'Have a question?'}
                 </Text>
                 <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', textAlign: 'center', lineHeight: 22 }}>

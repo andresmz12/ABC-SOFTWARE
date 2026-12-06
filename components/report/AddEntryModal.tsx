@@ -9,7 +9,7 @@ import { ENTRY_KINDS, addEntry, pickPhotos, type PickedPhoto } from '@/lib/repor
 import { notify } from '@/lib/dialog';
 import type { EntryKind } from '@/types';
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 interface Props {
   visible: boolean;

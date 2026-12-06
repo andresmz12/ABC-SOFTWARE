@@ -11,7 +11,7 @@ import LocationSelector from '@/components/ui/LocationSelector';
 import Input from '@/components/ui/Input';
 import { Feather } from '@expo/vector-icons';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 interface ClientData {
   full_name: string;
@@ -144,7 +144,7 @@ export default function ClientProfile() {
 
         {/* Header */}
         <View style={{ paddingTop: 8, paddingBottom: 24, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
             {es ? 'Perfil' : 'Profile'}
           </Text>
           {!loadingProfile && (
@@ -162,15 +162,15 @@ export default function ClientProfile() {
         </View>
 
         {/* Avatar card */}
-        <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 20, padding: 24, marginBottom: 16, alignItems: 'center' }}>
+        <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 20, padding: 24, marginBottom: 16, alignItems: 'center' }}>
           {loadingProfile ? (
             <ActivityIndicator color={C.accent} style={{ marginVertical: 16 }} />
           ) : (
             <>
               <View style={{ width: 72, height: 72, backgroundColor: C.accent, borderRadius: 36, alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
-                <Text style={{ color: '#FFFFFF', fontSize: 26, fontFamily: 'Inter_700Bold' }}>{initials}</Text>
+                <Text style={{ color: '#FFFFFF', fontSize: 26, fontFamily: 'Jakarta_700Bold' }}>{initials}</Text>
               </View>
-              <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
                 {clientData?.full_name || user?.email || '—'}
               </Text>
               <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -182,7 +182,7 @@ export default function ClientProfile() {
 
         {/* Info rows */}
         {!loadingProfile && (
-          <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 20, paddingHorizontal: 20, marginBottom: 16 }}>
+          <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 20, paddingHorizontal: 20, marginBottom: 16 }}>
             <Row icon="user"     label={es ? 'Nombre' : 'Full Name'}
                                  value={clientData?.full_name ?? '—'} />
             <Row icon="mail"     label={es ? 'Correo' : 'Email'}
@@ -218,8 +218,8 @@ export default function ClientProfile() {
         )}
 
         {/* Language */}
-        <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 20, padding: 20, marginBottom: 16 }}>
-          <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 16 }}>
+        <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 20, padding: 20, marginBottom: 16 }}>
+          <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 16 }}>
             {es ? 'Idioma de la App' : 'App Language'}
           </Text>
           <LanguageToggle />
@@ -229,13 +229,13 @@ export default function ClientProfile() {
         <TouchableOpacity
           onPress={() => router.push('/(client)/invoices' as any)}
           style={{
-            backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16,
+            backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 16,
             height: 56, alignItems: 'center', justifyContent: 'center', marginBottom: 12, flexDirection: 'row',
           }}
           activeOpacity={0.85}
         >
           <Feather name="file-text" size={16} color={C.accent2} style={{ marginRight: 8 }} />
-          <Text style={{ color: C.accent2, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.accent2, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Mis Facturas' : 'My Invoices'}
           </Text>
           <Feather name="chevron-right" size={16} color={C.textMuted} style={{ position: 'absolute', right: 16 }} />
@@ -258,7 +258,7 @@ export default function ClientProfile() {
           activeOpacity={0.85}
         >
           <Feather name="credit-card" size={16} color={C.accent} style={{ marginRight: 8 }} />
-          <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Historial de Pagos' : 'Payment History'}
           </Text>
           <Feather name="chevron-right" size={16} color={C.textMuted} style={{ position: 'absolute', right: 16 }} />
@@ -300,7 +300,7 @@ export default function ClientProfile() {
           activeOpacity={0.85}
         >
           <Feather name="log-out" size={16} color={C.danger} style={{ marginRight: 8 }} />
-          <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Cerrar Sesión' : 'Sign Out'}
           </Text>
         </TouchableOpacity>
@@ -321,7 +321,7 @@ export default function ClientProfile() {
             borderTopColor: C.line,
           }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, marginBottom: 20 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
                 {es ? 'Editar Perfil' : 'Edit Profile'}
               </Text>
               <TouchableOpacity
@@ -370,7 +370,7 @@ export default function ClientProfile() {
               />
 
               {/* Service preference chips */}
-              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, marginTop: 4 }}>
+              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, marginTop: 4 }}>
                 {es ? 'Tipo de servicio' : 'Service preference'}
               </Text>
               <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
@@ -384,14 +384,14 @@ export default function ClientProfile() {
                       style={{ flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center', borderWidth: 1.5, borderColor: active ? C.accent : C.line, backgroundColor: active ? `${C.accent}15` : C.surface2 }}
                       activeOpacity={0.75}
                     >
-                      <Text style={{ color: active ? C.accent : C.textSecondary, fontSize: 12, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>{label}</Text>
+                      <Text style={{ color: active ? C.accent : C.textSecondary, fontSize: 12, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>{label}</Text>
                     </TouchableOpacity>
                   );
                 })}
               </View>
 
               {/* Frequency chips */}
-              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
+              <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8 }}>
                 {es ? 'Frecuencia' : 'Frequency'}
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
@@ -409,7 +409,7 @@ export default function ClientProfile() {
                       style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1.5, borderColor: active ? C.accent : C.line, backgroundColor: active ? `${C.accent}15` : C.surface2 }}
                       activeOpacity={0.75}
                     >
-                      <Text style={{ color: active ? C.accent : C.textSecondary, fontSize: 12, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>{es ? esLabel : en}</Text>
+                      <Text style={{ color: active ? C.accent : C.textSecondary, fontSize: 12, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>{es ? esLabel : en}</Text>
                     </TouchableOpacity>
                   );
                 })}
@@ -433,7 +433,7 @@ export default function ClientProfile() {
                   {saving ? (
                     <ActivityIndicator color="#FFFFFF" />
                   ) : (
-                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                       {es ? 'Guardar Cambios' : 'Save Changes'}
                     </Text>
                   )}

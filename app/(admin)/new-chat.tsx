@@ -15,7 +15,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import type { UnifiedUser } from '@/lib/userUtils';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 type UserItem = UnifiedUser;
 
@@ -150,16 +150,16 @@ export default function NewChat() {
 
         <View style={{ flex: 1 }}>
           {item.name && (
-            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
+            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
               {item.name}
             </Text>
           )}
-          <Text style={{ color: item.name ? C.textMuted : C.textPrimary, fontSize: item.name ? 12 : 14, fontFamily: item.name ? 'Inter_400Regular' : 'Inter_600SemiBold' }} numberOfLines={1}>
+          <Text style={{ color: item.name ? C.textMuted : C.textPrimary, fontSize: item.name ? 12 : 14, fontFamily: item.name ? 'Inter_400Regular' : 'Jakarta_600SemiBold' }} numberOfLines={1}>
             {item.email || item.id.slice(0, 8)}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
             <View style={{ backgroundColor: `${meta.color}18`, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 }}>
-              <Text style={{ color: meta.color, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: meta.color, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? meta.labelEs : meta.labelEn}
               </Text>
             </View>
@@ -190,7 +190,7 @@ export default function NewChat() {
         <TouchableOpacity onPress={() => router.back()} style={{ marginRight: 12, padding: 4 }}>
           <Feather name="arrow-left" size={22} color={C.textPrimary} />
         </TouchableOpacity>
-        <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', flex: 1 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold', flex: 1 }}>
           {es ? 'Nuevo Chat' : 'New Chat'}
         </Text>
       </View>
@@ -199,7 +199,7 @@ export default function NewChat() {
       <View style={{ paddingHorizontal: 16, paddingVertical: 12 }}>
         <View style={{
           flexDirection: 'row', alignItems: 'center',
-          backgroundColor: C.surface, borderRadius: 12, borderWidth: 1, borderColor: C.line,
+          backgroundColor: C.surface, borderRadius: 12, ...cardShadow, borderWidth: 1, borderColor: C.line,
           paddingHorizontal: 12, paddingVertical: 10, gap: 8,
         }}>
           <Feather name="search" size={16} color={C.textMuted} />

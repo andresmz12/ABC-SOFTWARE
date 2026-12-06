@@ -116,7 +116,7 @@ export default function AdminClients() {
           <Feather name="user" size={18} color={C.accent} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>
             {item.name || (es ? 'Sin nombre' : 'No name')}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -125,7 +125,7 @@ export default function AdminClients() {
         </View>
         <View style={{ alignItems: 'flex-end', gap: 6 }}>
           <View style={{ backgroundColor: meta.bg, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 }}>
-            <Text style={{ color: meta.color, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: meta.color, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? meta.labelEs : meta.labelEn}
             </Text>
           </View>
@@ -144,12 +144,12 @@ export default function AdminClients() {
         backgroundColor: C.surface,
       }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
-          <Text style={{ flex: 1, color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ flex: 1, color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold' }}>
             {es ? 'Clientes' : 'Clients'}
           </Text>
           {pendingCount > 0 && (
             <View style={{ backgroundColor: `${C.warning}20`, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 }}>
-              <Text style={{ color: C.warning, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.warning, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                 {pendingCount} {es ? 'pendiente(s)' : 'pending'}
               </Text>
             </View>
@@ -195,12 +195,12 @@ export default function AdminClients() {
               }}
               activeOpacity={0.8}
             >
-              <Text style={{ color: isActive ? '#FFF' : C.textSecondary, fontSize: 12, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: isActive ? '#FFF' : C.textSecondary, fontSize: 12, fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {es ? f.labelEs : f.labelEn}
               </Text>
               {count > 0 && (
                 <View style={{ backgroundColor: isActive ? 'rgba(255,255,255,0.3)' : C.surface2, borderRadius: 8, minWidth: 18, height: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
-                  <Text style={{ color: isActive ? '#FFF' : C.textMuted, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>{count}</Text>
+                  <Text style={{ color: isActive ? '#FFF' : C.textMuted, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>{count}</Text>
                 </View>
               )}
             </TouchableOpacity>

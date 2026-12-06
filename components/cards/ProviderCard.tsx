@@ -1,3 +1,4 @@
+import { Feather } from '@expo/vector-icons';
 import { View, Text, TouchableOpacity } from 'react-native';
 import type { DemoProvider } from '@/constants/demoData';
 
@@ -7,10 +8,10 @@ interface Props {
 }
 
 const BADGE_META: Record<string, { label: string; icon: string; bg: string; text: string }> = {
-  identity_verified: { label: 'Verified',    icon: '✅', bg: 'bg-green-50',  text: 'text-green-700' },
-  insured:           { label: 'Insured',      icon: '🛡️', bg: 'bg-blue-50',   text: 'text-blue-700'  },
-  background_checked:{ label: 'BG Checked',  icon: '✔️', bg: 'bg-indigo-50', text: 'text-indigo-700'},
-  top_rated:         { label: 'Top Rated',    icon: '⭐', bg: 'bg-amber-50',  text: 'text-amber-700' },
+  identity_verified: { label: 'Verified',    icon: 'check-circle', bg: 'bg-green-50',  text: 'text-green-700' },
+  insured:           { label: 'Insured',      icon: 'shield', bg: 'bg-blue-50',   text: 'text-blue-700'  },
+  background_checked:{ label: 'BG Checked',  icon: 'check', bg: 'bg-indigo-50', text: 'text-indigo-700'},
+  top_rated:         { label: 'Top Rated',    icon: 'star', bg: 'bg-amber-50',  text: 'text-amber-700' },
 };
 
 function initials(name: string) {
@@ -62,7 +63,7 @@ export default function ProviderCard({ provider, onPress }: Props) {
           if (!m) return null;
           return (
             <View key={b} className={`${m.bg} px-2 py-0.5 rounded-full flex-row items-center`}>
-              <Text className="text-xs mr-0.5">{m.icon}</Text>
+              <Feather name={m.icon as any} size={11} color="#51607A" style={{ marginRight: 3 }} />
               <Text className={`${m.text} text-xs font-body-medium`}>{m.label}</Text>
             </View>
           );

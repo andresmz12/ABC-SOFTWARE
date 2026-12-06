@@ -86,7 +86,7 @@ export default function ProviderJobs() {
     <View style={{ flex: 1, backgroundColor: C.background }}>
       {/* Header */}
       <View style={{ paddingHorizontal: 20, paddingTop: 32, paddingBottom: 8 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold' }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold' }}>
           {es ? 'Trabajos' : 'Jobs'}
         </Text>
         <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -107,7 +107,7 @@ export default function ProviderJobs() {
         }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
             <Feather name="clock" size={14} color={C.warning} style={{ marginRight: 6 }} />
-            <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Pendiente de Aprobación' : 'Pending Approval'}
             </Text>
           </View>
@@ -139,9 +139,9 @@ export default function ProviderJobs() {
                   activeOpacity={0.85}
                 >
                   <Text style={{
-                    color: active ? '#000' : C.textMuted,
+                    color: active ? '#FFFFFF' : C.textMuted,
                     fontSize: 13,
-                    fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular',
+                    fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular',
                   }}>
                     {FILTER_LABELS[f]}{count > 0 ? ` (${count})` : ''}
                   </Text>

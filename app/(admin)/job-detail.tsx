@@ -8,7 +8,7 @@ import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { supabase } from '@/lib/supabase';
 import { useLang } from '@/context/LanguageContext';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { adminAssignJob, adminReassignJob, adminCreateWorkOrder } from '@/lib/jobService';
 import { confirmAction } from '@/lib/dialog';
 
@@ -292,7 +292,7 @@ export default function AdminJobDetail() {
           <Feather name="arrow-left" size={20} color={C.textPrimary} />
         </TouchableOpacity>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
             {es ? 'Detalle del Trabajo' : 'Job Detail'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>
@@ -301,7 +301,7 @@ export default function AdminJobDetail() {
         </View>
         {statusMeta && (
           <View style={{ backgroundColor: statusMeta.bg, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5 }}>
-            <Text style={{ color: statusMeta.color, fontSize: 11, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: statusMeta.color, fontSize: 11, fontFamily: 'Jakarta_700Bold' }}>
               {es ? statusMeta.labelEs : statusMeta.label}
             </Text>
           </View>
@@ -311,8 +311,8 @@ export default function AdminJobDetail() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 60 }}>
 
         {/* ── Job Info ── */}
-        <View style={{ margin: 16, backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 16 }}>
-          <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 14 }}>
+        <View style={{ margin: 16, backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 16, padding: 16 }}>
+          <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 14 }}>
             {es ? 'Información del Trabajo' : 'Job Information'}
           </Text>
           {([
@@ -357,7 +357,7 @@ export default function AdminJobDetail() {
                       },
                     )}
                   >
-                    <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Cancelar recurrencia' : 'Cancel recurrence'}</Text>
+                    <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Cancelar recurrencia' : 'Cancel recurrence'}</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -366,7 +366,7 @@ export default function AdminJobDetail() {
           {job.description ? (
             <>
               <View style={{ height: 1, backgroundColor: C.line, marginVertical: 12 }} />
-              <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
+              <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
                 {es ? 'Descripción' : 'Description'}
               </Text>
               <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', lineHeight: 20 }}>{job.description}</Text>
@@ -377,7 +377,7 @@ export default function AdminJobDetail() {
         {/* ── Assigned Provider ── */}
         {acceptedBid && (
           <View style={{ marginHorizontal: 16, marginBottom: 16, backgroundColor: C.surface, borderWidth: 1.5, borderColor: `${C.success}50`, borderRadius: 16, padding: 16 }}>
-            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 12 }}>
+            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 12 }}>
               {es ? 'Proveedor Asignado' : 'Assigned Provider'}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: isActive ? 14 : 0 }}>
@@ -385,7 +385,7 @@ export default function AdminJobDetail() {
                 <Feather name={acceptedBid.provider_type === 'company' ? 'briefcase' : 'user'} size={18} color={C.success} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{acceptedBid.provider_name}</Text>
+                <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{acceptedBid.provider_name}</Text>
                 <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
                   {acceptedBid.provider_type === 'company' ? (es ? 'Empresa' : 'Company') : (es ? 'Independiente' : 'Independent')}
                   {acceptedBid.assigned_by_admin ? (es ? ' · Asignado por admin' : ' · Admin-assigned') : ''}
@@ -402,7 +402,7 @@ export default function AdminJobDetail() {
                   activeOpacity={0.85}
                 >
                   <Feather name="repeat" size={14} color={C.warning} />
-                  <Text style={{ color: C.warning, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Reasignar' : 'Reassign'}</Text>
+                  <Text style={{ color: C.warning, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Reasignar' : 'Reassign'}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => { setCaseReason(''); setCaseDesc(''); setCaseError(''); setShowCaseModal(true); }}
@@ -410,7 +410,7 @@ export default function AdminJobDetail() {
                   activeOpacity={0.85}
                 >
                   <Feather name="alert-octagon" size={14} color={C.danger} />
-                  <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Abrir Caso' : 'Open Case'}</Text>
+                  <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Abrir Caso' : 'Open Case'}</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -420,7 +420,7 @@ export default function AdminJobDetail() {
         {/* ── Work Orders ── */}
         <View style={{ marginHorizontal: 16, marginBottom: 16 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1, textTransform: 'uppercase' }}>
+            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', letterSpacing: 1, textTransform: 'uppercase' }}>
               {es ? `Órdenes de Trabajo (${wos.length})` : `Work Orders (${wos.length})`}
             </Text>
             {acceptedBid && isActive && (
@@ -431,12 +431,12 @@ export default function AdminJobDetail() {
                 activeOpacity={0.85}
               >
                 <Feather name="plus" size={13} color="#FFF" />
-                <Text style={{ color: '#FFF', fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Nuevo WO' : 'New WO'}</Text>
+                <Text style={{ color: '#FFF', fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Nuevo WO' : 'New WO'}</Text>
               </TouchableOpacity>
             )}
           </View>
           {wos.length === 0 ? (
-            <View style={{ backgroundColor: C.surface, borderRadius: 12, borderWidth: 1, borderColor: C.line, padding: 20, alignItems: 'center' }}>
+            <View style={{ backgroundColor: C.surface, borderRadius: 12, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 20, alignItems: 'center' }}>
               <Feather name="file-text" size={24} color={C.textMuted} />
               <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 8 }}>
                 {es ? 'Sin órdenes de trabajo' : 'No work orders yet'}
@@ -455,14 +455,14 @@ export default function AdminJobDetail() {
                 >
                   <Feather name="file-text" size={16} color={cancelled ? C.textMuted : C.accent2} style={{ marginRight: 10 }} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: cancelled ? C.textMuted : C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{wo.wo_number}</Text>
+                    <Text style={{ color: cancelled ? C.textMuted : C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{wo.wo_number}</Text>
                     <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>
                       {new Date(wo.created_at).toLocaleDateString()}
                       {wo.created_by_admin ? (es ? ' · Creado por admin' : ' · Admin-created') : ''}
                     </Text>
                   </View>
                   <View style={{ backgroundColor: cancelled ? C.surface2 : signed ? `${C.success}20` : `${C.warning}20`, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, marginRight: 6 }}>
-                    <Text style={{ color: cancelled ? C.textMuted : signed ? C.success : C.warning, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: cancelled ? C.textMuted : signed ? C.success : C.warning, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
                       {cancelled ? (es ? 'CANCELADO' : 'CANCELLED') : signed ? (es ? 'FIRMADO' : 'SIGNED') : (es ? 'PENDIENTE' : 'PENDING')}
                     </Text>
                   </View>
@@ -475,11 +475,11 @@ export default function AdminJobDetail() {
 
         {/* ── All Bids ── */}
         <View style={{ marginHorizontal: 16, marginBottom: 16 }}>
-          <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 10 }}>
+          <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 10 }}>
             {es ? `Ofertas / Aplicaciones (${bids.length})` : `Bids / Applications (${bids.length})`}
           </Text>
           {bids.length === 0 ? (
-            <View style={{ backgroundColor: C.surface, borderRadius: 12, borderWidth: 1, borderColor: C.line, padding: 20, alignItems: 'center' }}>
+            <View style={{ backgroundColor: C.surface, borderRadius: 12, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 20, alignItems: 'center' }}>
               <Feather name="inbox" size={24} color={C.textMuted} />
               <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 8 }}>
                 {es ? 'Sin ofertas todavía' : 'No bids yet'}
@@ -496,18 +496,18 @@ export default function AdminJobDetail() {
                       <Feather name={bid.provider_type === 'company' ? 'briefcase' : 'user'} size={15} color={isAccepted ? C.success : C.textMuted} />
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{bid.provider_name}</Text>
+                      <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{bid.provider_name}</Text>
                       <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>
                         {bid.provider_type === 'company' ? (es ? 'Empresa' : 'Company') : (es ? 'Independiente' : 'Independent')}
                         {bid.assigned_by_admin ? (es ? ' · Admin' : ' · Admin') : ''}
                       </Text>
                     </View>
                     <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                      <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                         {bid.bid_amount_usd ? `$${bid.bid_amount_usd.toLocaleString('en-US')}` : bid.bid_amount_cop ? `$${bid.bid_amount_cop.toLocaleString('es-CO')} COP` : '—'}
                       </Text>
                       <View style={{ backgroundColor: `${bidMeta.color}20`, borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 }}>
-                        <Text style={{ color: bidMeta.color, fontSize: 9, fontFamily: 'Inter_600SemiBold' }}>
+                        <Text style={{ color: bidMeta.color, fontSize: 9, fontFamily: 'Jakarta_600SemiBold' }}>
                           {es ? bidMeta.labelEs : bidMeta.label}
                         </Text>
                       </View>
@@ -543,7 +543,7 @@ export default function AdminJobDetail() {
                       style={{ marginTop: 10, height: 38, borderRadius: 10, backgroundColor: C.accent2, alignItems: 'center', justifyContent: 'center', opacity: saving ? 0.6 : 1 }}
                       activeOpacity={0.85}
                     >
-                      <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                         {job.client_managed ? (es ? 'Aceptar por el cliente' : 'Accept for the client') : (es ? 'Aceptar oferta' : 'Accept offer')}
                       </Text>
                     </TouchableOpacity>
@@ -557,7 +557,7 @@ export default function AdminJobDetail() {
         {/* ── Admin Actions ── */}
         {isActive && (
           <View style={{ marginHorizontal: 16, gap: 10, marginBottom: 24 }}>
-            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 2 }}>
+            <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 2 }}>
               {es ? 'Acciones Admin' : 'Admin Actions'}
             </Text>
             {job.status === 'open' && !acceptedBid && (
@@ -567,7 +567,7 @@ export default function AdminJobDetail() {
                 activeOpacity={0.85}
               >
                 <Feather name="user-plus" size={17} color="#FFF" />
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Asignar Proveedor' : 'Assign Provider'}</Text>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Asignar Proveedor' : 'Assign Provider'}</Text>
               </TouchableOpacity>
             )}
             <TouchableOpacity
@@ -577,7 +577,7 @@ export default function AdminJobDetail() {
               activeOpacity={0.85}
             >
               <Feather name="x-circle" size={17} color={C.danger} />
-              <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Cancelar Trabajo' : 'Cancel Job'}</Text>
+              <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Cancelar Trabajo' : 'Cancel Job'}</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -590,7 +590,7 @@ export default function AdminJobDetail() {
             <TouchableOpacity onPress={() => setShowPicker(false)} style={{ marginRight: 12, width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
               <Feather name="x" size={18} color={C.textPrimary} />
             </TouchableOpacity>
-            <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
               {pickerMode === 'assign' ? (es ? 'Asignar Proveedor' : 'Assign Provider') : (es ? 'Reasignar Trabajo' : 'Reassign Job')}
             </Text>
           </View>
@@ -639,7 +639,7 @@ export default function AdminJobDetail() {
                       <Feather name={item.type === 'company' ? 'briefcase' : 'user'} size={17} color={isSelected ? C.accent2 : C.textMuted} />
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>{item.name}</Text>
+                      <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>{item.name}</Text>
                       <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
                         {item.type === 'company' ? (es ? 'Empresa' : 'Company') : (es ? 'Independiente' : 'Independent')}
                         {' · '}{item.country === 'colombia' ? '🇨🇴' : '🇺🇸'}{item.state ? ` ${item.state}` : ''}
@@ -676,7 +676,7 @@ export default function AdminJobDetail() {
               ) : null}
               <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: `${C.accent2}10`, borderRadius: 10, padding: 12, marginBottom: 12 }}>
                 <Feather name={pickerSelected.type === 'company' ? 'briefcase' : 'user'} size={14} color={C.accent2} style={{ marginRight: 8 }} />
-                <Text style={{ color: C.accent2, fontSize: 13, fontFamily: 'Inter_600SemiBold', flex: 1 }} numberOfLines={1}>{pickerSelected.name}</Text>
+                <Text style={{ color: C.accent2, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', flex: 1 }} numberOfLines={1}>{pickerSelected.name}</Text>
                 <TouchableOpacity onPress={() => { setPickerSelected(null); setPickerError(''); }}>
                   <Feather name="x" size={14} color={C.accent2} />
                 </TouchableOpacity>
@@ -688,7 +688,7 @@ export default function AdminJobDetail() {
                 activeOpacity={0.85}
               >
                 {saving ? <ActivityIndicator color="#FFF" /> : (
-                  <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                     {pickerMode === 'assign' ? (es ? 'Confirmar Asignación' : 'Confirm Assignment') : (es ? 'Confirmar Reasignación' : 'Confirm Reassignment')}
                   </Text>
                 )}
@@ -705,7 +705,7 @@ export default function AdminJobDetail() {
             <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: `${C.danger}15`, alignItems: 'center', justifyContent: 'center', alignSelf: 'center', marginBottom: 16 }}>
               <Feather name="alert-triangle" size={24} color={C.danger} />
             </View>
-            <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', textAlign: 'center', marginBottom: 8 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold', textAlign: 'center', marginBottom: 8 }}>
               {es ? '¿Cancelar trabajo?' : 'Cancel job?'}
             </Text>
             <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', textAlign: 'center', marginBottom: 24, lineHeight: 20 }}>
@@ -725,7 +725,7 @@ export default function AdminJobDetail() {
                 activeOpacity={0.85}
               >
                 {saving ? <ActivityIndicator color="#FFF" size="small" /> : (
-                  <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Sí, cancelar' : 'Yes, cancel'}</Text>
+                  <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Sí, cancelar' : 'Yes, cancel'}</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -738,7 +738,7 @@ export default function AdminJobDetail() {
         <View style={{ flex: 1, backgroundColor: 'rgba(13,27,42,0.75)', justifyContent: 'flex-end' }}>
           <View style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 40, borderTopWidth: 1, borderTopColor: C.line }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
                 {es ? 'Abrir Caso' : 'Open Case'}
               </Text>
               <TouchableOpacity onPress={() => setShowCaseModal(false)} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -751,7 +751,7 @@ export default function AdminJobDetail() {
                 <Feather name="alert-octagon" size={14} color={C.danger} />
                 <View>
                   <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>{es ? 'Caso contra:' : 'Case against:'}</Text>
-                  <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{acceptedBid.provider_name}</Text>
+                  <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{acceptedBid.provider_name}</Text>
                 </View>
               </View>
             )}
@@ -800,7 +800,7 @@ export default function AdminJobDetail() {
                 activeOpacity={0.85}
               >
                 {saving ? <ActivityIndicator color="#FFF" /> : (
-                  <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Abrir Caso' : 'Open Case'}</Text>
+                  <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Abrir Caso' : 'Open Case'}</Text>
                 )}
               </TouchableOpacity>
             </View>

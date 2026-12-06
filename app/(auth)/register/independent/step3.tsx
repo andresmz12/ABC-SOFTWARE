@@ -6,12 +6,12 @@ import { Feather } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { useLang } from '@/context/LanguageContext';
 import { useRegistrationStore } from '@/store/registrationStore';
 
 const US_DOCS = [
-  { key: 'identity_selfie',      label: '🤳 Selfie with Government ID',  desc: 'Photo of you holding your ID next to your face — required for identity verification', required: true },
+  { key: 'identity_selfie',      label: 'Selfie with Government ID',  desc: 'Photo of you holding your ID next to your face — required for identity verification', required: true },
   { key: 'w9',                   label: 'W-9 Tax Form',              desc: 'Required for US tax reporting' },
   { key: 'gov_id_front',         label: 'Government ID — Front',     desc: "Driver's license or passport front" },
   { key: 'gov_id_back',          label: 'Government ID — Back',      desc: "Driver's license or passport back" },
@@ -20,7 +20,7 @@ const US_DOCS = [
 ];
 
 const CO_DOCS = [
-  { key: 'identity_selfie',             label: '🤳 Selfie con Documento de Identidad',          desc: 'Foto sosteniendo tu cédula o ID junto a tu rostro — requerida para verificación de identidad', required: true },
+  { key: 'identity_selfie',             label: 'Selfie con Documento de Identidad',          desc: 'Foto sosteniendo tu cédula o ID junto a tu rostro — requerida para verificación de identidad', required: true },
   { key: 'cedula_front',                label: 'Cédula — Frente',                             desc: 'Documento de identidad (parte frontal)' },
   { key: 'cedula_back',                 label: 'Cédula — Reverso',                            desc: 'Documento de identidad (parte trasera)' },
   { key: 'rut_personal',                label: 'RUT personal',                                desc: 'Expedido por la DIAN' },
@@ -31,7 +31,7 @@ const CO_DOCS = [
 ];
 
 const ES_TEXT: Record<string, [string, string]> = {
-  identity_selfie: ['🤳 Selfie con documento de identidad', 'Foto sosteniendo tu documento junto a tu rostro — requerida para verificar tu identidad'],
+  identity_selfie: ['Selfie con documento de identidad', 'Foto sosteniendo tu documento junto a tu rostro — requerida para verificar tu identidad'],
   w9: ['Formulario W-9', 'Requerido para reportes de impuestos en EE. UU.'],
   gov_id_front: ['Identificación oficial — Frente', 'Frente de la licencia de conducir o pasaporte'],
   gov_id_back: ['Identificación oficial — Reverso', 'Reverso de la licencia de conducir o pasaporte'],
@@ -39,7 +39,7 @@ const ES_TEXT: Record<string, [string, string]> = {
   contractor_agreement: ['Contrato de contratista', 'Términos del contratista independiente'],
 };
 const EN_TEXT: Record<string, [string, string]> = {
-  identity_selfie: ['🤳 Selfie with ID', 'Photo holding your ID next to your face — required for identity verification'],
+  identity_selfie: ['Selfie with ID', 'Photo holding your ID next to your face — required for identity verification'],
   cedula_front: ['National ID (Cédula) — Front', 'Identity document (front)'],
   cedula_back: ['National ID (Cédula) — Back', 'Identity document (back)'],
   rut_personal: ['Personal RUT', 'Tax registry issued by the DIAN'],
@@ -118,7 +118,7 @@ export default function IndependentStep3() {
 
         <View style={{ paddingTop: 8, paddingBottom: 8 }}>
           <StepProgressBar current={3} total={4} />
-          <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
             {es ? 'Documentos' : 'Documents'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6, marginBottom: 20 }}>
@@ -128,12 +128,12 @@ export default function IndependentStep3() {
           </Text>
 
           {/* Progress bar */}
-          <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 20 }}>
+          <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 20 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 }}>
               <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular' }}>
                 {es ? 'Progreso de carga' : 'Upload progress'}
               </Text>
-              <Text style={{ color: uploadedCount === DOCS.length ? C.success : C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: uploadedCount === DOCS.length ? C.success : C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {uploadedCount}/{DOCS.length}
               </Text>
             </View>
@@ -182,12 +182,12 @@ export default function IndependentStep3() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 2 }}>
-                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                       {doc.label}
                     </Text>
                     {isRequired && (
                       <View style={{ backgroundColor: '#FFF7ED', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2, borderWidth: 1, borderColor: '#F97316' }}>
-                        <Text style={{ color: '#C2410C', fontSize: 10, fontFamily: 'Inter_700Bold' }}>
+                        <Text style={{ color: '#C2410C', fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>
                           {es ? 'REQUERIDO' : 'REQUIRED'}
                         </Text>
                       </View>
@@ -230,7 +230,7 @@ export default function IndependentStep3() {
                       color={isUploaded ? C.success : C.accent}
                       style={{ marginRight: 6 }}
                     />
-                    <Text style={{ color: isUploaded ? C.success : C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: isUploaded ? C.success : C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                       {isUploaded
                         ? (es ? 'Reemplazar' : 'Replace')
                         : (es ? 'Seleccionar Archivo' : 'Select File')}
@@ -261,8 +261,8 @@ export default function IndependentStep3() {
           {!uploaded['identity_selfie'] && (
             <Text style={{ color: '#C2410C', fontSize: 12, fontFamily: 'Inter_400Regular', textAlign: 'center', marginTop: 8 }}>
               {es
-                ? '📸 La selfie con tu documento de identidad es obligatoria para continuar'
-                : '📸 The selfie with your ID is required to continue'}
+                ? 'La selfie con tu documento de identidad es obligatoria para continuar'
+                : 'The selfie with your ID is required to continue'}
             </Text>
           )}
         </View>

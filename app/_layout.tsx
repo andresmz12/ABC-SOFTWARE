@@ -18,6 +18,7 @@ import {
   Inter_600SemiBold,
   Inter_700Bold,
 } from '@expo-google-fonts/inter';
+import { PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold } from '@expo-google-fonts/plus-jakarta-sans';
 import { initializeStripe } from '@/lib/stripe';
 import { useSettingsStore } from '@/store/settingsStore';
 import { LanguageProvider } from '@/context/LanguageContext';
@@ -81,7 +82,10 @@ export default function RootLayout() {
   useEffect(() => {
     initializeStripe().catch((e) => console.error('[stripe] initializeStripe failed:', e));
     Promise.all([
-      Font.loadAsync({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold }),
+      Font.loadAsync({
+        Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold,
+        Jakarta_600SemiBold: PlusJakartaSans_600SemiBold, Jakarta_700Bold: PlusJakartaSans_700Bold,
+      }),
       useSettingsStore.getState().loadSettings(),
     ])
       .catch(() => {})

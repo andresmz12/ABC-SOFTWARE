@@ -99,11 +99,11 @@ function WOCard({ wo, es, onPress }: { wo: WORow; es: boolean; onPress: () => vo
     >
       <View style={{ flex: 1 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_700Bold' }}>
             {wo.wo_number}
           </Text>
           <View style={{ backgroundColor: `${color}20`, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2 }}>
-            <Text style={{ color, fontSize: 10, fontFamily: 'Inter_700Bold' }}>{label.toUpperCase()}</Text>
+            <Text style={{ color, fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>{label.toUpperCase()}</Text>
           </View>
         </View>
         <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_500Medium' }} numberOfLines={1}>
@@ -116,7 +116,7 @@ function WOCard({ wo, es, onPress }: { wo: WORow; es: boolean; onPress: () => vo
         {overdue && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6, backgroundColor: `${C.danger}15`, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4, alignSelf: 'flex-start' }}>
             <Feather name="alert-triangle" size={12} color={C.danger} />
-            <Text style={{ color: C.danger, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.danger, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? `Sin firmar hace ${daysWaiting} d — falta: ${missing}` : `Unsigned for ${daysWaiting} d — missing: ${missing}`}
             </Text>
           </View>
@@ -163,17 +163,17 @@ function WODetailModal({ wo, es, onClose, onViewFull }: { wo: WORow | null; es: 
 
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, marginBottom: 16 }}>
             <View>
-              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
                 {wo.wo_number}
               </Text>
               <View style={{ backgroundColor: `${color}20`, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 3, alignSelf: 'flex-start', marginTop: 4 }}>
-                <Text style={{ color, fontSize: 11, fontFamily: 'Inter_700Bold' }}>{label.toUpperCase()}</Text>
+                <Text style={{ color, fontSize: 11, fontFamily: 'Jakarta_700Bold' }}>{label.toUpperCase()}</Text>
               </View>
             </View>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <TouchableOpacity onPress={() => { onClose(); onViewFull(wo.id); }} style={{ height: 36, paddingHorizontal: 14, backgroundColor: C.accent2, borderRadius: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 5 }}>
                 <Feather name="eye" size={13} color="#FFF" />
-                <Text style={{ color: '#FFF', fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Ver WO' : 'View WO'}</Text>
+                <Text style={{ color: '#FFF', fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Ver WO' : 'View WO'}</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={onClose} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
                 <Feather name="x" size={18} color={C.textSecondary} />
@@ -186,22 +186,22 @@ function WODetailModal({ wo, es, onClose, onViewFull }: { wo: WORow | null; es: 
             <View style={{ backgroundColor: C.surface2, borderRadius: 12, padding: 14, marginBottom: 14 }}>
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: C.textMuted, fontSize: 10, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 3 }}>
+                  <Text style={{ color: C.textMuted, fontSize: 10, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 3 }}>
                     {es ? 'Cliente' : 'Client'}
                   </Text>
-                  <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{wo.client_name}</Text>
+                  <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{wo.client_name}</Text>
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: C.textMuted, fontSize: 10, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 3 }}>
+                  <Text style={{ color: C.textMuted, fontSize: 10, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 3 }}>
                     {es ? 'Proveedor' : 'Provider'}
                   </Text>
-                  <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{wo.provider_name}</Text>
+                  <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{wo.provider_name}</Text>
                 </View>
               </View>
             </View>
 
             {/* Client Signature */}
-            <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_700Bold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
+            <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Jakarta_700Bold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
               {es ? 'Firma del Cliente' : "Client's Signature"}
             </Text>
             {wo.client_signature ? (
@@ -218,7 +218,7 @@ function WODetailModal({ wo, es, onClose, onViewFull }: { wo: WORow | null; es: 
             )}
 
             {/* Provider Signature */}
-            <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_700Bold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
+            <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Jakarta_700Bold', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 }}>
               {es ? 'Firma del Proveedor' : "Provider's Signature"}
             </Text>
             {wo.provider_signature ? (
@@ -309,7 +309,7 @@ export default function AdminWorkOrders() {
   return (
     <ScreenWrapper>
       <View style={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 8 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
           {es ? 'Órdenes de Trabajo' : 'Work Orders'}
         </Text>
         <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -344,7 +344,7 @@ export default function AdminWorkOrders() {
               <Text style={{
                 color: active ? '#FFF' : C.textMuted,
                 fontSize: 13,
-                fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular',
+                fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular',
               }}>
                 {es ? f.labelEs : f.labelEn}{count > 0 ? ` (${count})` : ''}
               </Text>

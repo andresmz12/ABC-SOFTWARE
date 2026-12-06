@@ -98,7 +98,7 @@ export default function Login() {
             </Text>
           </TouchableOpacity>
 
-          <Text style={{ color: C.textPrimary, fontSize: 32, fontFamily: 'Inter_700Bold', marginBottom: 4 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 32, fontFamily: 'Jakarta_700Bold', marginBottom: 4 }}>
             {t('auth.signIn')}
           </Text>
           <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_400Regular', marginBottom: 32 }}>
@@ -171,7 +171,7 @@ export default function Login() {
             }}
             activeOpacity={0.85}
           >
-            <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
               {loading ? t('common.loading') : t('auth.signIn')}
             </Text>
           </TouchableOpacity>
@@ -182,7 +182,7 @@ export default function Login() {
           >
             <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular' }}>
               {t('auth.dontHaveAccount')}{' '}
-              <Text style={{ color: C.accent, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.accent, fontFamily: 'Jakarta_600SemiBold' }}>
                 {t('auth.registerHere')}
               </Text>
             </Text>

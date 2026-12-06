@@ -236,20 +236,20 @@ export default function AdminChatDetail() {
         </View>
 
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>
             {userName || userId?.slice(0, 8) || (es ? 'Usuario' : 'User')}
           </Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 }}>
             {userRole ? (
               <View style={{ backgroundColor: `${meta.color}18`, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 }}>
-                <Text style={{ color: meta.color, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: meta.color, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? meta.labelEs : meta.labelEn}
                 </Text>
               </View>
             ) : null}
             {resolved && (
               <View style={{ backgroundColor: `${C.success}18`, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 }}>
-                <Text style={{ color: C.success, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.success, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Resuelto' : 'Resolved'}
                 </Text>
               </View>

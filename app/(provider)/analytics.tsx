@@ -111,7 +111,7 @@ function StatCard({ icon, label, value, sub, color }: {
       <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: `${color}15`, alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
         <Feather name={icon} size={16} color={color} />
       </View>
-      <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -1 }}>{value}</Text>
+      <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -1 }}>{value}</Text>
       <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>{label}</Text>
       {sub && (
         <Text style={{ color: color, fontSize: 11, fontFamily: 'Inter_500Medium', marginTop: 4 }}>{sub}</Text>
@@ -239,10 +239,10 @@ export default function AnalyticsScreen() {
     <ScrollView style={{ flex: 1, backgroundColor: C.background }} showsVerticalScrollIndicator={false}>
       {/* Header */}
       <View style={{ paddingHorizontal: 20, paddingTop: insets.top + 24, paddingBottom: 20 }}>
-        <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1 }}>
+        <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1 }}>
           {user?.role === 'company' ? (es ? 'Mi empresa' : 'My Company') : (es ? 'Mi perfil' : 'My Profile')}
         </Text>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', marginTop: 4 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', marginTop: 4 }}>
           Analytics
         </Text>
       </View>
@@ -292,7 +292,7 @@ export default function AnalyticsScreen() {
             borderColor: C.line,
             marginBottom: 24,
           }}>
-            <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_700Bold', marginBottom: 4 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_700Bold', marginBottom: 4 }}>
               {es ? 'Trabajos por semana' : 'Jobs per week'}
             </Text>
             <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginBottom: 16 }}>
@@ -302,7 +302,7 @@ export default function AnalyticsScreen() {
           </View>
 
           {/* Quick links */}
-          <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
+          <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
             {es ? 'Acciones rápidas' : 'Quick actions'}
           </Text>
           <View style={{ flexDirection: 'row', gap: 12 }}>

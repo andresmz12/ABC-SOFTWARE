@@ -5,10 +5,10 @@ import { useRouter, useFocusEffect } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { listAssignedJobs } from '@/lib/reportService';
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 const STATUS: Record<string, { en: string; es: string; color: string }> = {
   accepted:    { en: 'Scheduled',   es: 'Programado',  color: '#3B82F6' },
   in_progress: { en: 'In progress', es: 'En curso',    color: '#F59E0B' },
@@ -76,7 +76,7 @@ export default function EmployeeHome() {
               <TouchableOpacity
                 onPress={() => router.push({ pathname: '/(employee)/job', params: { jobId: item.id } } as any)}
                 activeOpacity={0.85}
-                style={{ backgroundColor: C.surface, borderRadius: 16, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 12 }}
+                style={{ backgroundColor: C.surface, borderRadius: 16, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 12 }}
               >
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                   <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: F.s }}>{item.title || svc}</Text>

@@ -29,7 +29,7 @@ function PickerModal({ visible, title, items, onSelect, onClose, es }: PickerMod
       <View style={{ flex: 1, backgroundColor: 'rgba(13,27,42,0.6)', justifyContent: 'flex-end' }}>
         <View style={{ backgroundColor: C.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '80%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, paddingBottom: 12 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>{title}</Text>
+            <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>{title}</Text>
             <TouchableOpacity onPress={handleClose} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
               <Feather name="x" size={20} color={C.textMuted} />
             </TouchableOpacity>
@@ -105,7 +105,7 @@ export default function LocationSelector({
   return (
     <View>
       {/* State selector */}
-      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
+      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
         {stateLabel}
       </Text>
       <TouchableOpacity
@@ -127,7 +127,7 @@ export default function LocationSelector({
       ) : <View style={{ marginBottom: 16 }} />}
 
       {/* City selector */}
-      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
+      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
         {cityLabel}
       </Text>
       <TouchableOpacity

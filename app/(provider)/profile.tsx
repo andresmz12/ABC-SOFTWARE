@@ -12,7 +12,7 @@ import LocationSelector from '@/components/ui/LocationSelector';
 import Input from '@/components/ui/Input';
 import { getStateList } from '@/lib/locations';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 interface ProviderData {
   name: string;       // company_name or full_name
@@ -248,7 +248,7 @@ export default function ProviderProfile() {
 
         {/* Header */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, marginTop: 12 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold' }}>
             {es ? 'Mi Perfil' : 'My Profile'}
           </Text>
           {!loadingProfile && (
@@ -291,10 +291,10 @@ export default function ProviderProfile() {
                 borderWidth: 1,
                 borderColor: C.accent,
               }}>
-                <Text style={{ color: C.accent, fontSize: 20, fontFamily: 'Inter_700Bold' }}>{initials}</Text>
+                <Text style={{ color: C.accent, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>{initials}</Text>
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>
+                <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>
                   {displayName || (es ? 'Sin nombre' : 'No name')}
                 </Text>
                 <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -324,7 +324,7 @@ export default function ProviderProfile() {
           }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
               <Feather name="clock" size={14} color={C.warning} style={{ marginRight: 6 }} />
-              <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Pendiente de Aprobación' : 'Pending Approval'}
               </Text>
             </View>
@@ -383,7 +383,7 @@ export default function ProviderProfile() {
           opacity: isPending ? 0.5 : 1,
         }}>
           <View style={{ flex: 1, marginRight: 12 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Disponible para trabajos' : 'Available for jobs'}
             </Text>
             <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 3 }}>
@@ -415,7 +415,7 @@ export default function ProviderProfile() {
           borderColor: C.line,
         }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Áreas de Servicio' : 'Service Areas'}
             </Text>
             {!isPending && (
@@ -430,7 +430,7 @@ export default function ProviderProfile() {
                 ) : (
                   <>
                     <Feather name="plus" size={13} color={C.accent} style={{ marginRight: 4 }} />
-                    <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                       {es ? 'Agregar' : 'Add'}
                     </Text>
                   </>
@@ -479,7 +479,7 @@ export default function ProviderProfile() {
           borderWidth: 1,
           borderColor: C.line,
         }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
             {es ? 'Idioma de la App' : 'App Language'}
           </Text>
           <LanguageToggle />
@@ -489,13 +489,13 @@ export default function ProviderProfile() {
           <TouchableOpacity
             onPress={() => router.push('/(provider)/team' as any)}
             style={{
-              backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16,
+              backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 16,
               height: 56, alignItems: 'center', justifyContent: 'center', marginBottom: 12, flexDirection: 'row',
             }}
             activeOpacity={0.85}
           >
             <Feather name="users" size={16} color={C.accent} style={{ marginRight: 8 }} />
-            <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Mi equipo (empleados)' : 'My Team (employees)'}
             </Text>
             <Feather name="chevron-right" size={16} color={C.textMuted} style={{ position: 'absolute', right: 16 }} />
@@ -506,13 +506,13 @@ export default function ProviderProfile() {
         <TouchableOpacity
           onPress={() => router.push('/(provider)/invoices' as any)}
           style={{
-            backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16,
+            backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 16,
             height: 56, alignItems: 'center', justifyContent: 'center', marginBottom: 12, flexDirection: 'row',
           }}
           activeOpacity={0.85}
         >
           <Feather name="file-text" size={16} color={C.accent2} style={{ marginRight: 8 }} />
-          <Text style={{ color: C.accent2, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.accent2, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Mis Facturas' : 'My Invoices'}
           </Text>
           <Feather name="chevron-right" size={16} color={C.textMuted} style={{ position: 'absolute', right: 16 }} />
@@ -535,7 +535,7 @@ export default function ProviderProfile() {
           activeOpacity={0.85}
         >
           <Feather name="trending-up" size={16} color={C.success} style={{ marginRight: 8 }} />
-          <Text style={{ color: C.success, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.success, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Mis Ganancias' : 'My Earnings'}
           </Text>
           <Feather name="chevron-right" size={16} color={C.textMuted} style={{ position: 'absolute', right: 16 }} />
@@ -576,7 +576,7 @@ export default function ProviderProfile() {
           activeOpacity={0.85}
         >
           <Feather name="log-out" size={16} color={C.danger} style={{ marginRight: 8 }} />
-          <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.danger, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Cerrar Sesión' : 'Sign Out'}
           </Text>
         </TouchableOpacity>
@@ -588,7 +588,7 @@ export default function ProviderProfile() {
           <View style={{ flex: 1, backgroundColor: 'rgba(13,27,42,0.6)', justifyContent: 'flex-end' }}>
             <View style={{ backgroundColor: C.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '80%' }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, paddingBottom: 12 }}>
-                <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Agregar Área de Servicio' : 'Add Service Area'}
                 </Text>
                 <TouchableOpacity onPress={() => { setShowAreaPicker(false); setAreaSearch(''); }} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
@@ -651,7 +651,7 @@ export default function ProviderProfile() {
             borderTopColor: C.line,
           }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, marginBottom: 20 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
                 {es ? 'Editar Perfil' : 'Edit Profile'}
               </Text>
               <TouchableOpacity
@@ -717,7 +717,7 @@ export default function ProviderProfile() {
                   {saving ? (
                     <ActivityIndicator color="#FFFFFF" />
                   ) : (
-                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                       {es ? 'Guardar Cambios' : 'Save Changes'}
                     </Text>
                   )}

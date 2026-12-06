@@ -72,7 +72,7 @@ function ToggleGroup<T extends string>({
             }}
             activeOpacity={0.8}
           >
-            <Text style={{ color: active ? '#FFF' : C.textMuted, fontSize: 13, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+            <Text style={{ color: active ? '#FFF' : C.textMuted, fontSize: 13, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
               {o.label}
             </Text>
           </TouchableOpacity>
@@ -337,7 +337,7 @@ export default function AdminNewJobScreen() {
     return (
       <View style={{ flex: 1, backgroundColor: C.background }}>
         <View style={{ paddingHorizontal: 20, paddingTop: insets.top + 18, paddingBottom: 16, backgroundColor: C.surface, borderBottomWidth: 1, borderBottomColor: C.line }}>
-          <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
             {es ? '¡Trabajo Creado!' : 'Job Created!'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -348,7 +348,7 @@ export default function AdminNewJobScreen() {
           <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: `${C.success}15`, alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
             <Feather name="check-circle" size={36} color={C.success} />
           </View>
-          <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', textAlign: 'center', marginBottom: 8 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold', textAlign: 'center', marginBottom: 8 }}>
             {mode === 'direct'
               ? (es ? 'Trabajo creado sin avisar a nadie' : 'Job created, nobody alerted')
               : (es ? 'Trabajo publicado como ABIERTO' : 'Job published as OPEN')}
@@ -362,7 +362,7 @@ export default function AdminNewJobScreen() {
             activeOpacity={0.85}
           >
             <Feather name="user-plus" size={17} color="#FFF" />
-            <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Asignar Proveedor' : 'Assign Provider'}
             </Text>
           </TouchableOpacity>
@@ -384,7 +384,7 @@ export default function AdminNewJobScreen() {
               <TouchableOpacity onPress={() => setShowProviderPicker(false)} style={{ marginRight: 12, width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
                 <Feather name="x" size={18} color={C.textPrimary} />
               </TouchableOpacity>
-              <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
                 {es ? 'Asignar Proveedor' : 'Assign Provider'}
               </Text>
             </View>
@@ -422,7 +422,7 @@ export default function AdminNewJobScreen() {
                         <Feather name={item.type === 'company' ? 'briefcase' : 'user'} size={17} color={isSelected ? C.accent2 : C.textMuted} />
                       </View>
                       <View style={{ flex: 1 }}>
-                        <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>{item.name}</Text>
+                        <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>{item.name}</Text>
                         <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
                           {item.type === 'company' ? (es ? 'Empresa' : 'Company') : (es ? 'Independiente' : 'Independent')}
                           {' · '}{item.country === 'colombia' ? '🇨🇴' : '🇺🇸'}{item.state ? ` ${item.state}` : ''}
@@ -446,7 +446,7 @@ export default function AdminNewJobScreen() {
                 ) : null}
                 <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: `${C.accent2}10`, borderRadius: 10, padding: 12, marginBottom: 12 }}>
                   <Feather name={selectedProvider.type === 'company' ? 'briefcase' : 'user'} size={14} color={C.accent2} style={{ marginRight: 8 }} />
-                  <Text style={{ color: C.accent2, fontSize: 13, fontFamily: 'Inter_600SemiBold', flex: 1 }} numberOfLines={1}>{selectedProvider.name}</Text>
+                  <Text style={{ color: C.accent2, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', flex: 1 }} numberOfLines={1}>{selectedProvider.name}</Text>
                   <TouchableOpacity onPress={() => setSelectedProvider(null)}>
                     <Feather name="x" size={14} color={C.accent2} />
                   </TouchableOpacity>
@@ -458,7 +458,7 @@ export default function AdminNewJobScreen() {
                   activeOpacity={0.85}
                 >
                   {assigning ? <ActivityIndicator color="#FFF" /> : (
-                    <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                       {es ? 'Confirmar Asignación' : 'Confirm Assignment'}
                     </Text>
                   )}
@@ -479,7 +479,7 @@ export default function AdminNewJobScreen() {
         <TouchableOpacity onPress={() => router.back()} style={{ marginRight: 12 }}>
           <Feather name="arrow-left" size={20} color={C.textPrimary} />
         </TouchableOpacity>
-        <Text style={{ flex: 1, color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+        <Text style={{ flex: 1, color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
           {es ? 'Nuevo Trabajo' : 'New Job'}
         </Text>
       </View>
@@ -731,7 +731,7 @@ export default function AdminNewJobScreen() {
           {saving ? <ActivityIndicator color="#FFF" /> : (
             <>
               <Feather name="plus-circle" size={18} color="#FFF" />
-              <Text style={{ color: '#FFF', fontSize: 16, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: '#FFF', fontSize: 16, fontFamily: 'Jakarta_700Bold' }}>
                 {es ? 'Crear Trabajo' : 'Create Job'}
               </Text>
             </>
@@ -746,7 +746,7 @@ export default function AdminNewJobScreen() {
             <TouchableOpacity onPress={() => setShowClientPicker(false)} style={{ marginRight: 12, width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
               <Feather name="x" size={18} color={C.textPrimary} />
             </TouchableOpacity>
-            <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Seleccionar Cliente' : 'Select Client'}
             </Text>
             <TouchableOpacity
@@ -755,7 +755,7 @@ export default function AdminNewJobScreen() {
               activeOpacity={0.85}
             >
               <Feather name="plus" size={15} color="#FFF" />
-              <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Cliente administrado' : 'Managed client'}</Text>
+              <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Cliente administrado' : 'Managed client'}</Text>
             </TouchableOpacity>
           </View>
           <View style={{ paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: C.line }}>
@@ -787,12 +787,12 @@ export default function AdminNewJobScreen() {
                   activeOpacity={0.8}
                 >
                   <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: `${C.accent2}15`, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
-                    <Text style={{ color: C.accent2, fontSize: 16, fontFamily: 'Inter_700Bold' }}>
+                    <Text style={{ color: C.accent2, fontSize: 16, fontFamily: 'Jakarta_700Bold' }}>
                       {(item.name || '?')[0].toUpperCase()}
                     </Text>
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>{item.name || '—'}</Text>
+                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>{item.name || '—'}</Text>
                     <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }} numberOfLines={1}>
                       {item.managed ? (es ? 'Administrado por ti' : 'Managed by you') : item.email}
                     </Text>
@@ -820,7 +820,7 @@ export default function AdminNewJobScreen() {
             <TouchableOpacity onPress={() => setShowNewClient(false)} style={{ marginRight: 12, width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
               <Feather name="x" size={18} color={C.textPrimary} />
             </TouchableOpacity>
-            <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ flex: 1, color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Nuevo cliente administrado' : 'New managed client'}
             </Text>
           </View>
@@ -860,7 +860,7 @@ export default function AdminNewJobScreen() {
               activeOpacity={0.85}
             >
               {ncSaving ? <ActivityIndicator color="#FFF" /> : (
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_700Bold' }}>{es ? 'Crear y seleccionar' : 'Create and select'}</Text>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_700Bold' }}>{es ? 'Crear y seleccionar' : 'Create and select'}</Text>
               )}
             </TouchableOpacity>
           </ScrollView>
@@ -880,9 +880,9 @@ export default function AdminNewJobScreen() {
               <TouchableOpacity onPress={() => setShowDatePicker(false)}>
                 <Text style={{ color: C.textMuted, fontSize: 16, fontFamily: 'Inter_500Medium' }}>{es ? 'Cancelar' : 'Cancel'}</Text>
               </TouchableOpacity>
-              <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Seleccionar fecha' : 'Select Date'}</Text>
+              <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Seleccionar fecha' : 'Select Date'}</Text>
               <TouchableOpacity onPress={confirmIosDate}>
-                <Text style={{ color: C.accent2, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
+                <Text style={{ color: C.accent2, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
               </TouchableOpacity>
             </View>
             <DateTimePicker
@@ -909,9 +909,9 @@ export default function AdminNewJobScreen() {
               <TouchableOpacity onPress={() => setShowTimePicker(false)}>
                 <Text style={{ color: C.textMuted, fontSize: 16, fontFamily: 'Inter_500Medium' }}>{es ? 'Cancelar' : 'Cancel'}</Text>
               </TouchableOpacity>
-              <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Seleccionar hora' : 'Select Time'}</Text>
+              <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Seleccionar hora' : 'Select Time'}</Text>
               <TouchableOpacity onPress={confirmIosTime}>
-                <Text style={{ color: C.accent2, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
+                <Text style={{ color: C.accent2, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
               </TouchableOpacity>
             </View>
             <DateTimePicker

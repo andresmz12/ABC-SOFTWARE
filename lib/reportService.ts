@@ -9,7 +9,7 @@ import type {
 
 export const ENTRY_KINDS: { key: EntryKind; en: string; es: string; icon: string; color: string }[] = [
   { key: 'before',   en: 'Before',   es: 'Antes',    icon: 'sunrise',       color: '#3B82F6' },
-  { key: 'progress', en: 'Progress', es: 'Durante',  icon: 'activity',      color: '#0077B6' },
+  { key: 'progress', en: 'Progress', es: 'Durante',  icon: 'activity',      color: '#0B3A75' },
   { key: 'after',    en: 'After',    es: 'Después',  icon: 'check-circle',  color: '#06D6A0' },
   { key: 'note',     en: 'Note',     es: 'Nota',     icon: 'file-text',     color: '#9AAAB8' },
   { key: 'issue',    en: 'Issue',    es: 'Problema', icon: 'alert-triangle', color: '#EF476F' },

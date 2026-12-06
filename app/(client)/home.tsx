@@ -8,7 +8,7 @@ import { supabase } from '@/lib/supabase';
 import { Feather } from '@expo/vector-icons';
 import { formatUSD, formatCOP } from '@/lib/countryData';
 import { SkeletonStatCard, SkeletonRow } from '@/components/ui/Skeleton';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import type { JobRequest } from '@/types';
 
 interface DashboardStats {
@@ -35,7 +35,7 @@ const StatCard = React.memo(function StatCard({ icon, value, label, color, onPre
       <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: `${color}20`, alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
         <Feather name={icon} size={16} color={color} />
       </View>
-      <Text style={{ color: C.textPrimary, fontSize: 24, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>{value}</Text>
+      <Text style={{ color: C.textPrimary, fontSize: 24, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>{value}</Text>
       <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 2, textAlign: 'center' }}>{label}</Text>
     </TouchableOpacity>
   );
@@ -72,7 +72,7 @@ const MiniJobCard = React.memo(function MiniJobCard({ job, isColombia, es, onPre
       activeOpacity={0.85}
     >
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 3 }} numberOfLines={1}>
+        <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 3 }} numberOfLines={1}>
           {isCommercial ? (es ? 'Limpieza Comercial' : 'Commercial Cleaning') : (es ? 'Limpieza Residencial' : 'Residential Cleaning')}
         </Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -81,13 +81,13 @@ const MiniJobCard = React.memo(function MiniJobCard({ job, isColombia, es, onPre
           {budgetText && (
             <>
               <Text style={{ color: C.textMuted, fontSize: 12 }}>·</Text>
-              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{budgetText}</Text>
+              <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{budgetText}</Text>
             </>
           )}
         </View>
       </View>
       <View style={{ backgroundColor: `${statusColor}20`, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, marginLeft: 10 }}>
-        <Text style={{ color: statusColor, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>{STATUS_LABELS[job.status] ?? job.status.toUpperCase()}</Text>
+        <Text style={{ color: statusColor, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>{STATUS_LABELS[job.status] ?? job.status.toUpperCase()}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -158,7 +158,7 @@ export default function ClientHome() {
       >
         <View style={{ paddingHorizontal: 20, paddingTop: 32, paddingBottom: 24 }}>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular' }}>{greeting()}</Text>
-          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', marginTop: 2, letterSpacing: -0.5 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', marginTop: 2, letterSpacing: -0.5 }}>
             {loading ? '...' : clientName || (es ? 'Mi Panel' : 'My Dashboard')}
           </Text>
         </View>
@@ -170,7 +170,7 @@ export default function ClientHome() {
               <SkeletonStatCard />
               <SkeletonStatCard />
             </View>
-            <View style={{ height: 100, backgroundColor: C.surface, borderRadius: 16, borderWidth: 1, borderColor: C.line, marginBottom: 24 }} />
+            <View style={{ height: 100, backgroundColor: C.surface, borderRadius: 16, ...cardShadow, borderWidth: 1, borderColor: C.line, marginBottom: 24 }} />
             <SkeletonRow />
             <SkeletonRow />
             <SkeletonRow />
@@ -197,10 +197,10 @@ export default function ClientHome() {
               activeOpacity={0.85}
             >
               <View style={{ flex: 1 }}>
-                <Text style={{ color: '#FFFFFF', fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4 }}>
+                <Text style={{ color: '#FFFFFF', fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4 }}>
                   {es ? 'Nueva Solicitud' : 'New Request'}
                 </Text>
-                <Text style={{ color: '#FFFFFF', fontSize: 20, fontFamily: 'Inter_700Bold', letterSpacing: -0.3 }}>
+                <Text style={{ color: '#FFFFFF', fontSize: 20, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.3 }}>
                   {es ? 'Publicar Trabajo' : 'Post a Job'}
                 </Text>
                 <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -215,7 +215,7 @@ export default function ClientHome() {
             {recentJobs.length > 0 && (
               <View style={{ paddingHorizontal: 20, marginBottom: 24 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                  <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1 }}>
+                  <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1 }}>
                     {es ? 'Solicitudes Recientes' : 'Recent Requests'}
                   </Text>
                   <TouchableOpacity onPress={() => router.push('/(client)/my-requests' as any)}>
@@ -254,7 +254,7 @@ export default function ClientHome() {
                 marginBottom: 24,
               }}>
                 <Feather name="clipboard" size={32} color={C.textMuted} />
-                <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_600SemiBold', marginTop: 12 }}>
+                <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', marginTop: 12 }}>
                   {es ? 'Aún no tienes solicitudes' : 'No requests yet'}
                 </Text>
                 <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 6, textAlign: 'center' }}>
@@ -282,7 +282,7 @@ export default function ClientHome() {
                 <Feather name="search" size={20} color={C.accent} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Buscar Proveedores' : 'Browse Providers'}
                 </Text>
                 <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -312,7 +312,7 @@ export default function ClientHome() {
                 <Feather name="message-circle" size={20} color={C.accent} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Contactar Soporte' : 'Contact Support'}
                 </Text>
                 <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 2 }}>

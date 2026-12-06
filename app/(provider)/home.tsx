@@ -111,7 +111,7 @@ export default function ProviderHome() {
           <View>
             <View style={{ paddingBottom: 20, paddingTop: 32 }}>
               <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular' }}>{greeting()}</Text>
-              <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', marginTop: 2, letterSpacing: -0.5 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', marginTop: 2, letterSpacing: -0.5 }}>
                 {es ? 'Alertas de Trabajo' : 'Job Alerts'}
               </Text>
             </View>
@@ -131,7 +131,7 @@ export default function ProviderHome() {
                     <View style={{ width: 32, height: 32, borderRadius: 9, backgroundColor: `${s.color}20`, alignItems: 'center', justifyContent: 'center', marginBottom: 6 }}>
                       <Feather name={s.icon} size={14} color={s.color} />
                     </View>
-                    <Text style={{ color: C.textPrimary, fontSize: 22, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>{s.value}</Text>
+                    <Text style={{ color: C.textPrimary, fontSize: 22, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>{s.value}</Text>
                     <Text style={{ color: C.textMuted, fontSize: 10, fontFamily: 'Inter_400Regular', marginTop: 2, textAlign: 'center' }}>{s.label}</Text>
                   </View>
                 ))}
@@ -149,7 +149,7 @@ export default function ProviderHome() {
               }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                   <Feather name="clock" size={14} color={C.warning} style={{ marginRight: 6 }} />
-                  <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Pendiente de Aprobación' : 'Pending Approval'}
                   </Text>
                 </View>
@@ -173,7 +173,7 @@ export default function ProviderHome() {
               }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                   <Feather name="map" size={16} color="#D97706" style={{ marginRight: 8 }} />
-                  <Text style={{ color: '#92400E', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: '#92400E', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Configura tu área de servicio' : 'Set up your service area'}
                   </Text>
                 </View>
@@ -187,7 +187,7 @@ export default function ProviderHome() {
                   style={{ backgroundColor: '#F59E0B', borderRadius: 10, paddingVertical: 10, alignItems: 'center' }}
                   activeOpacity={0.85}
                 >
-                  <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Ir a Perfil' : 'Go to Profile'}
                   </Text>
                 </TouchableOpacity>
@@ -242,7 +242,7 @@ export default function ProviderHome() {
                 {loadingMore ? (
                   <ActivityIndicator size="small" color={C.accent} />
                 ) : (
-                  <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Cargar más trabajos' : 'Load more jobs'}
                   </Text>
                 )}
@@ -266,7 +266,7 @@ export default function ProviderHome() {
                 <Feather name="message-circle" size={18} color={C.accent} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Contactar Soporte' : 'Contact Support'}
                 </Text>
                 <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 1 }}>

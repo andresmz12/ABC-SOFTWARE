@@ -47,11 +47,11 @@ export default function Button({
       activeOpacity={0.85}
     >
       {loading ? (
-        <ActivityIndicator color={variant === 'primary' ? '#FFFFFF' : '#00B4D8'} />
+        <ActivityIndicator color={variant === 'primary' ? '#FFFFFF' : '#1F5FBF'} />
       ) : (
         <Text
           className={`${s.text} text-base`}
-          style={{ fontFamily: 'Inter_600SemiBold' }}
+          style={{ fontFamily: 'Jakarta_600SemiBold' }}
         >
           {label}
         </Text>

@@ -35,7 +35,7 @@ function buildStatusMeta(es: boolean): Record<JobStatus, { bg: string; text: str
 }
 
 const COUNTRY_FILTERS: { key: CountryFilter; label: string }[] = [
-  { key: 'all',      label: '🌎 Todos' },
+  { key: 'all',      label: 'Todos' },
   { key: 'usa',      label: '🇺🇸 USA' },
   { key: 'colombia', label: '🇨🇴 Colombia' },
 ];
@@ -66,7 +66,7 @@ function JobRow({ job, es, onPress }: { job: AdminJob; es: boolean; onPress: () 
     >
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: 8 }}>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }}>
             {job.service_type === 'commercial' ? (es ? 'Limpieza Comercial' : 'Commercial Cleaning') : (es ? 'Limpieza Residencial' : 'Residential Cleaning')}
             {job.budget_usd ? `  ·  $${job.budget_usd.toLocaleString('en-US')}` : job.budget_cop ? `  ·  $${job.budget_cop.toLocaleString('es-CO')} COP` : ''}
           </Text>
@@ -76,13 +76,13 @@ function JobRow({ job, es, onPress }: { job: AdminJob; es: boolean; onPress: () 
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <View style={{ backgroundColor: meta.bg, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4 }}>
-            <Text style={{ color: meta.text, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>{meta.label}</Text>
+            <Text style={{ color: meta.text, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>{meta.label}</Text>
           </View>
           <Feather name="chevron-right" size={14} color={C.textMuted} />
         </View>
       </View>
       <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
-        📅 {job.scheduled_date}
+        {job.scheduled_date}
       </Text>
     </TouchableOpacity>
   );
@@ -142,7 +142,7 @@ export default function AdminJobs() {
     <ScreenWrapper>
       <View style={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 8, flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
             {es ? 'Todos los Trabajos' : 'All Jobs'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -159,7 +159,7 @@ export default function AdminJobs() {
           activeOpacity={0.85}
         >
           <Feather name="plus" size={16} color="#FFF" />
-          <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: '#FFF', fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Nuevo' : 'New Job'}
           </Text>
         </TouchableOpacity>
@@ -185,8 +185,8 @@ export default function AdminJobs() {
               }}
               activeOpacity={0.85}
             >
-              <Text style={{ color: active ? '#fff' : C.textMuted, fontSize: 13, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
-                {c.label}{count > 0 ? ` (${count})` : ''}
+              <Text style={{ color: active ? '#fff' : C.textMuted, fontSize: 13, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
+                {c.key === 'all' ? (es ? 'Todos' : 'All') : c.label}{count > 0 ? ` (${count})` : ''}
               </Text>
             </TouchableOpacity>
           );
@@ -213,7 +213,7 @@ export default function AdminJobs() {
               }}
               activeOpacity={0.85}
             >
-              <Text style={{ color: active ? '#000' : C.textMuted, fontSize: 13, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: active ? '#FFFFFF' : C.textMuted, fontSize: 13, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {es ? f.labelEs : f.labelEn}{count > 0 ? ` (${count})` : ''}
               </Text>
             </TouchableOpacity>

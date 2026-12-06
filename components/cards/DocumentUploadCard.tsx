@@ -31,7 +31,7 @@ export default function DocumentUploadCard({ docType, label, info, document, onU
         <Text className="text-text-muted text-xs mb-2 leading-4">ℹ️ {info}</Text>
       ) : null}
       {document?.file_name && (
-        <Text className="text-text-muted text-xs mb-2">📄 {document.file_name}</Text>
+        <Text className="text-text-muted text-xs mb-2">{document.file_name}</Text>
       )}
       {document?.admin_notes && document.status === 'rejected' && (
         <View className="bg-red-50 rounded-lg p-2 mb-2">

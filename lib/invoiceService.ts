@@ -13,7 +13,7 @@ export const INVOICE_STATUS_META: Record<
   draft:            { en: 'Draft',            es: 'Borrador',          color: '#9AAAB8' },
   pending_approval: { en: 'Pending approval', es: 'Pendiente de aprobación', color: '#F59E0B' },
   rejected:         { en: 'Rejected',         es: 'Rechazada',         color: '#EF476F' },
-  sent:             { en: 'Sent',             es: 'Enviada',           color: '#0077B6' },
+  sent:             { en: 'Sent',             es: 'Enviada',           color: '#0B3A75' },
   paid:             { en: 'Paid',             es: 'Pagada',            color: '#06D6A0' },
   void:             { en: 'Void',             es: 'Anulada',           color: '#9AAAB8' },
 };

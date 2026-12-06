@@ -235,7 +235,7 @@ export default function ChatScreen() {
           <Feather name="shield" size={18} color="#FFF" />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Soporte ProVendor' : 'ProVendor Support'}
           </Text>
           <Text style={{ color: C.success, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
@@ -275,7 +275,7 @@ export default function ChatScreen() {
                 }}>
                   <Feather name="message-circle" size={28} color={C.accent} />
                 </View>
-                <Text style={{ color: C.textSecondary, fontSize: 16, fontFamily: 'Inter_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
+                <Text style={{ color: C.textSecondary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
                   {es ? '¿Tienes alguna pregunta?' : 'Have a question?'}
                 </Text>
                 <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', textAlign: 'center', lineHeight: 20 }}>

@@ -110,7 +110,7 @@ export default function IndependentStep1() {
 
           <View style={{ paddingTop: 4, paddingBottom: 24 }}>
             <StepProgressBar current={1} total={4} />
-            <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
               {es ? 'Información Personal' : 'Personal Information'}
             </Text>
             <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
@@ -149,7 +149,7 @@ export default function IndependentStep1() {
  error={errors.password?.message} />
           )} />
 
-          <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12, marginTop: 8 }}>
+          <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12, marginTop: 8 }}>
             {es ? 'Dirección de Residencia' : 'Home Address'}
           </Text>
           <Controller control={control} name="address" render={({ field: { onChange, value } }) => (

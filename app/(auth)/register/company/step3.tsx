@@ -6,12 +6,12 @@ import { Feather } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { useLang } from '@/context/LanguageContext';
 import { useRegistrationStore } from '@/store/registrationStore';
 
 const US_DOCS = [
-  { key: 'identity_selfie',   label: '🤳 Selfie with Representative ID', desc: 'Photo of the legal representative holding their ID — required for identity verification', required: true },
+  { key: 'identity_selfie',   label: 'Selfie with Representative ID', desc: 'Photo of the legal representative holding their ID — required for identity verification', required: true },
   { key: 'w9',                label: 'W-9 Tax Form',             desc: 'Required for US tax reporting' },
   { key: 'insurance',         label: 'Certificate of Insurance', desc: 'Liability coverage documentation' },
   { key: 'business_license',  label: 'Business License',         desc: 'State or local business registration' },
@@ -20,7 +20,7 @@ const US_DOCS = [
 ];
 
 const CO_DOCS = [
-  { key: 'identity_selfie',    label: '🤳 Selfie del Representante Legal con Cédula', desc: 'Foto del representante sosteniendo su cédula junto al rostro — requerida para verificación', required: true },
+  { key: 'identity_selfie',    label: 'Selfie del Representante Legal con Cédula', desc: 'Foto del representante sosteniendo su cédula junto al rostro — requerida para verificación', required: true },
   { key: 'rut',               label: 'RUT — Registro Único Tributario',               desc: 'Expedido por la DIAN, debe estar vigente' },
   { key: 'camara_comercio',   label: 'Cámara de Comercio',                            desc: 'Vigencia no mayor a 90 días' },
   { key: 'cedula_rep_front',  label: 'Cédula Representante Legal — Frente',           desc: 'Documento de identidad del representante (frente)' },
@@ -31,7 +31,7 @@ const CO_DOCS = [
 ];
 
 const ES_TEXT: Record<string, [string, string]> = {
-  identity_selfie: ['🤳 Selfie con la cédula del representante', 'Foto del representante legal sosteniendo su documento junto al rostro — requerida para verificar la identidad'],
+  identity_selfie: ['Selfie con la cédula del representante', 'Foto del representante legal sosteniendo su documento junto al rostro — requerida para verificar la identidad'],
   w9: ['Formulario W-9', 'Requerido para reportes de impuestos en EE. UU.'],
   insurance: ['Certificado de seguro', 'Documento de cobertura de responsabilidad civil'],
   business_license: ['Licencia comercial', 'Registro comercial estatal o local'],
@@ -39,7 +39,7 @@ const ES_TEXT: Record<string, [string, string]> = {
   service_agreement: ['Contrato de servicios firmado', 'Términos y condiciones de la plataforma'],
 };
 const EN_TEXT: Record<string, [string, string]> = {
-  identity_selfie: ['🤳 Selfie with Representative ID', 'Photo of the legal representative holding their ID next to their face — required for identity verification'],
+  identity_selfie: ['Selfie with Representative ID', 'Photo of the legal representative holding their ID next to their face — required for identity verification'],
   rut: ['RUT — Tax Registry', 'Issued by the DIAN, must be current'],
   camara_comercio: ['Chamber of Commerce certificate', 'Issued within the last 90 days'],
   cedula_rep_front: ['Legal Representative ID — Front', "Representative's ID document (front)"],
@@ -119,7 +119,7 @@ export default function CompanyStep3() {
 
         <View style={{ paddingTop: 8, paddingBottom: 8 }}>
           <StepProgressBar current={3} total={4} />
-          <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
             {es ? 'Documentos' : 'Documents'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6, marginBottom: 20 }}>
@@ -129,12 +129,12 @@ export default function CompanyStep3() {
           </Text>
 
           {/* Progress bar */}
-          <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 20 }}>
+          <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 20 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 }}>
               <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular' }}>
                 {es ? 'Progreso de carga' : 'Upload progress'}
               </Text>
-              <Text style={{ color: uploadedCount === DOCS.length ? C.success : C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: uploadedCount === DOCS.length ? C.success : C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {uploadedCount}/{DOCS.length}
               </Text>
             </View>
@@ -183,12 +183,12 @@ export default function CompanyStep3() {
                 </View>
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginBottom: 2 }}>
-                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                       {doc.label}
                     </Text>
                     {isRequired && (
                       <View style={{ backgroundColor: '#FFF7ED', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2, borderWidth: 1, borderColor: '#F97316' }}>
-                        <Text style={{ color: '#C2410C', fontSize: 10, fontFamily: 'Inter_700Bold' }}>
+                        <Text style={{ color: '#C2410C', fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>
                           {es ? 'REQUERIDO' : 'REQUIRED'}
                         </Text>
                       </View>
@@ -231,7 +231,7 @@ export default function CompanyStep3() {
                       color={isUploaded ? C.success : C.accent}
                       style={{ marginRight: 6 }}
                     />
-                    <Text style={{ color: isUploaded ? C.success : C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: isUploaded ? C.success : C.accent, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                       {isUploaded
                         ? (es ? 'Reemplazar' : 'Replace')
                         : (es ? 'Seleccionar Archivo' : 'Select File')}
@@ -262,8 +262,8 @@ export default function CompanyStep3() {
           {!uploaded['identity_selfie'] && (
             <Text style={{ color: '#C2410C', fontSize: 12, fontFamily: 'Inter_400Regular', textAlign: 'center', marginTop: 8 }}>
               {es
-                ? '📸 La selfie con el documento del representante legal es obligatoria para continuar'
-                : '📸 The selfie with the representative\'s ID is required to continue'}
+                ? 'La selfie con el documento del representante legal es obligatoria para continuar'
+                : 'The selfie with the representative\'s ID is required to continue'}
             </Text>
           )}
         </View>

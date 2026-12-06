@@ -111,7 +111,7 @@ export default function JobOffers() {
             {es ? 'Volver' : 'Back'}
           </Text>
         </TouchableOpacity>
-        <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
           {es ? 'Ofertas Recibidas' : 'Bids Received'}
         </Text>
         {!loading && (
@@ -131,7 +131,7 @@ export default function JobOffers() {
       ) : bids.length === 0 ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
           <Feather name="inbox" size={48} color={C.textMuted} />
-          <Text style={{ color: C.textSecondary, fontSize: 17, fontFamily: 'Inter_600SemiBold', marginTop: 16 }}>
+          <Text style={{ color: C.textSecondary, fontSize: 17, fontFamily: 'Jakarta_600SemiBold', marginTop: 16 }}>
             {es ? 'Aún no hay ofertas' : 'No bids yet'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 8, textAlign: 'center' }}>
@@ -182,7 +182,7 @@ export default function JobOffers() {
                     />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+                    <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
                       {bid.provider_name}
                     </Text>
                     <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -200,7 +200,7 @@ export default function JobOffers() {
                     borderWidth: 1,
                     borderColor: C.accent,
                   }}>
-                    <Text style={{ color: C.accent, fontSize: 17, fontFamily: 'Inter_700Bold' }}>
+                    <Text style={{ color: C.accent, fontSize: 17, fontFamily: 'Jakarta_700Bold' }}>
                       {bidAmount(bid)}
                     </Text>
                   </View>
@@ -230,7 +230,7 @@ export default function JobOffers() {
                       marginBottom: job?.address || job?.city ? 10 : 0,
                     }}>
                       <Feather name="check-circle" size={15} color={C.success} style={{ marginRight: 8 }} />
-                      <Text style={{ color: C.success, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: C.success, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                         {es ? 'Oferta aceptada' : 'Bid accepted'}
                       </Text>
                     </View>
@@ -246,7 +246,7 @@ export default function JobOffers() {
                       }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
                           <Feather name="map-pin" size={13} color={C.accent} style={{ marginRight: 6 }} />
-                          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+                          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                             {es ? 'Dirección del servicio' : 'Service address'}
                           </Text>
                         </View>
@@ -284,7 +284,7 @@ export default function JobOffers() {
                     ) : (
                       <>
                         <Feather name="check" size={16} color="#FFFFFF" />
-                        <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                        <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                           {es ? 'Aceptar Oferta' : 'Accept Bid'}
                         </Text>
                       </>

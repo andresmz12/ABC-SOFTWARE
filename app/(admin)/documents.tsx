@@ -76,7 +76,7 @@ function DocumentRow({ doc, es, onUpdate }: { doc: AdminDocument; es: boolean; o
           <Feather name="file-text" size={18} color={C.accent} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
+          <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }} numberOfLines={1}>
             {doc.doc_type}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }} numberOfLines={1}>
@@ -93,7 +93,7 @@ function DocumentRow({ doc, es, onUpdate }: { doc: AdminDocument; es: boolean; o
           </Text>
         </View>
         <View style={{ backgroundColor: statusMeta.bg, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4 }}>
-          <Text style={{ color: statusMeta.color, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: statusMeta.color, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? statusMeta.labelEs : statusMeta.labelEn}
           </Text>
         </View>
@@ -116,7 +116,7 @@ function DocumentRow({ doc, es, onUpdate }: { doc: AdminDocument; es: boolean; o
           activeOpacity={0.85}
         >
           <Feather name="eye" size={14} color={C.textSecondary} style={{ marginRight: 6 }} />
-          <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Ver' : 'View'}
           </Text>
         </TouchableOpacity>
@@ -139,7 +139,7 @@ function DocumentRow({ doc, es, onUpdate }: { doc: AdminDocument; es: boolean; o
               activeOpacity={0.85}
             >
               <Feather name="check" size={14} color={C.success} style={{ marginRight: 6 }} />
-              <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Aprobar' : 'Approve'}
               </Text>
             </TouchableOpacity>
@@ -159,7 +159,7 @@ function DocumentRow({ doc, es, onUpdate }: { doc: AdminDocument; es: boolean; o
               activeOpacity={0.85}
             >
               <Feather name="x" size={14} color={C.danger} style={{ marginRight: 6 }} />
-              <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Rechazar' : 'Reject'}
               </Text>
             </TouchableOpacity>
@@ -280,7 +280,7 @@ export default function AdminDocuments() {
   return (
     <ScreenWrapper>
       <View style={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 8 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
           {es ? 'Revisión de Documentos' : 'Document Review'}
         </Text>
         <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -306,7 +306,7 @@ export default function AdminDocuments() {
               }}
               activeOpacity={0.85}
             >
-              <Text style={{ color: active ? '#000' : C.textMuted, fontSize: 13, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: active ? '#000' : C.textMuted, fontSize: 13, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {es ? f.labelEs : f.labelEn}{count > 0 ? ` (${count})` : ''}
               </Text>
             </TouchableOpacity>

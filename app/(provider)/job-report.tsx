@@ -10,7 +10,7 @@ import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import {
   REPORT_STATUS_META, deleteEntry, generateReportPdf, getAssignedEmployeeIds, getOrCreateReport,
   listEmployees, listEntries, saveSummary, setAssignments, setEntryIncluded, submitReport,
@@ -22,7 +22,7 @@ import AddEntryModal from '@/components/report/AddEntryModal';
 import PhotoViewer from '@/components/report/PhotoViewer';
 import type { Employee, JobReport, ReportEntry } from '@/types';
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 export default function JobReportScreen() {
   const { jobId } = useLocalSearchParams<{ jobId: string }>();
@@ -189,7 +189,7 @@ export default function JobReportScreen() {
 
           {/* Team */}
           {isCompany && (
-            <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 16 }}>
+            <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 16 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 15 }}>{es ? 'Equipo asignado' : 'Assigned team'}</Text>
                 {editable && (
@@ -234,7 +234,7 @@ export default function JobReportScreen() {
           <TextInput
             value={summary} onChangeText={(v) => { summaryDirty.current = true; setSummary(v); }} editable={editable} multiline
  placeholderTextColor={C.textMuted}
-            style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, minHeight: 100, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r, fontSize: 14, marginBottom: 16 }}
+            style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, minHeight: 100, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r, fontSize: 14, marginBottom: 16 }}
           />
 
           {/* Actions */}

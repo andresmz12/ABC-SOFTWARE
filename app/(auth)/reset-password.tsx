@@ -87,7 +87,7 @@ export default function ResetPassword() {
         contentContainerStyle={{ flexGrow: 1, padding: 24, paddingTop: insets.top + 12 }}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={{ color: C.textPrimary, fontSize: 32, fontFamily: 'Inter_700Bold', marginBottom: 4 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 32, fontFamily: 'Jakarta_700Bold', marginBottom: 4 }}>
           {es ? 'Nueva Contraseña' : 'New Password'}
         </Text>
         <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_400Regular', marginBottom: 32 }}>
@@ -118,7 +118,7 @@ export default function ResetPassword() {
             >
               <Feather name="check" size={32} color={C.success} />
             </View>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold', marginBottom: 8 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold', marginBottom: 8 }}>
               {es ? 'Contraseña actualizada' : 'Password updated'}
             </Text>
             <Text
@@ -134,7 +134,7 @@ export default function ResetPassword() {
               {es ? 'Ya puedes iniciar sesión con tu nueva contraseña.' : 'You can now sign in with your new password.'}
             </Text>
             <TouchableOpacity onPress={() => router.replace('/(auth)/login' as any)}>
-              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Ir a Iniciar Sesión' : 'Go to Sign In'}
               </Text>
             </TouchableOpacity>
@@ -152,7 +152,7 @@ export default function ResetPassword() {
             >
               <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Inter_400Regular' }}>{error}</Text>
               <TouchableOpacity onPress={() => router.replace('/(auth)/forgot-password' as any)} style={{ marginTop: 12 }}>
-                <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Solicitar nuevo enlace' : 'Request a new link'}
                 </Text>
               </TouchableOpacity>
@@ -230,7 +230,7 @@ export default function ResetPassword() {
               {loading ? (
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
-                <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#FFFFFF', fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Actualizar Contraseña' : 'Update Password'}
                 </Text>
               )}

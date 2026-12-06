@@ -156,12 +156,12 @@ export default function AdminDisputes() {
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 }}>
             <Feather name={isOpen ? 'alert-triangle' : 'check-circle'} size={14} color={isOpen ? C.danger : C.success} />
-            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', flex: 1 }} numberOfLines={1}>
+            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', flex: 1 }} numberOfLines={1}>
               {item.reason}
             </Text>
           </View>
           <View style={{ backgroundColor: isOpen ? `${C.danger}20` : `${C.success}20`, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, marginLeft: 8 }}>
-            <Text style={{ color: isOpen ? C.danger : C.success, fontSize: 10, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: isOpen ? C.danger : C.success, fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>
               {isOpen ? (es ? 'ABIERTA' : 'OPEN') : (es ? 'RESUELTA' : 'RESOLVED')}
             </Text>
           </View>
@@ -176,7 +176,7 @@ export default function AdminDisputes() {
         <View style={{ marginBottom: isOpen || item.resolution ? 10 : 0 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: item.against_name ? 4 : 0 }}>
             <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>
-              {item.opened_by_admin ? '🛡️ Admin' : (es ? 'Por' : 'By')}{!item.opened_by_admin ? `: ${item.opener_name ?? '—'}` : ''} · {timeAgo(item.created_at)}
+              {item.opened_by_admin ? 'Admin' : (es ? 'Por' : 'By')}{!item.opened_by_admin ? `: ${item.opener_name ?? '—'}` : ''} · {timeAgo(item.created_at)}
             </Text>
             {item.job_request_id && (
               <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>
@@ -196,7 +196,7 @@ export default function AdminDisputes() {
 
         {item.resolution ? (
           <View style={{ backgroundColor: `${C.success}10`, borderRadius: 8, padding: 10, marginBottom: isOpen ? 10 : 0 }}>
-            <Text style={{ color: C.success, fontSize: 11, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }}>
+            <Text style={{ color: C.success, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }}>
               {es ? 'Resolución' : 'Resolution'}
             </Text>
             <Text style={{ color: C.textSecondary, fontSize: 12, fontFamily: 'Inter_400Regular' }}>{item.resolution}</Text>
@@ -210,7 +210,7 @@ export default function AdminDisputes() {
             activeOpacity={0.8}
           >
             <Feather name="check-square" size={13} color={C.accent2} />
-            <Text style={{ color: C.accent2, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.accent2, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Resolver Disputa' : 'Resolve Dispute'}
             </Text>
           </TouchableOpacity>
@@ -226,12 +226,12 @@ export default function AdminDisputes() {
           <TouchableOpacity onPress={() => router.back()} style={{ marginRight: 12 }}>
             <Feather name="arrow-left" size={20} color={C.textPrimary} />
           </TouchableOpacity>
-          <Text style={{ flex: 1, color: C.textPrimary, fontSize: 22, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ flex: 1, color: C.textPrimary, fontSize: 22, fontFamily: 'Jakarta_700Bold' }}>
             {es ? 'Disputas' : 'Disputes'}
           </Text>
           {openCount > 0 && (
             <View style={{ backgroundColor: `${C.danger}20`, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 4 }}>
-              <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                 {openCount} {es ? 'abiertas' : 'open'}
               </Text>
             </View>
@@ -253,12 +253,12 @@ export default function AdminDisputes() {
               style={{ borderRadius: 20, paddingHorizontal: 14, paddingVertical: 6, backgroundColor: isActive ? C.accent2 : C.surface, borderWidth: 1, borderColor: isActive ? C.accent2 : C.line, flexDirection: 'row', alignItems: 'center', gap: 5 }}
               activeOpacity={0.8}
             >
-              <Text style={{ color: isActive ? '#FFF' : C.textSecondary, fontSize: 12, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: isActive ? '#FFF' : C.textSecondary, fontSize: 12, fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {es ? f.labelEs : f.labelEn}
               </Text>
               {count > 0 && (
                 <View style={{ backgroundColor: isActive ? 'rgba(255,255,255,0.3)' : C.surface2, borderRadius: 8, minWidth: 18, height: 18, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
-                  <Text style={{ color: isActive ? '#FFF' : C.textMuted, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>{count}</Text>
+                  <Text style={{ color: isActive ? '#FFF' : C.textMuted, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>{count}</Text>
                 </View>
               )}
             </TouchableOpacity>
@@ -292,7 +292,7 @@ export default function AdminDisputes() {
         <View style={{ flex: 1, backgroundColor: 'rgba(13,27,42,0.7)', justifyContent: 'flex-end' }}>
           <View style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 40, borderTopWidth: 1, borderTopColor: C.line }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
                 {es ? 'Resolver Disputa' : 'Resolve Dispute'}
               </Text>
               <TouchableOpacity onPress={() => setResolveTarget(null)} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -338,7 +338,7 @@ export default function AdminDisputes() {
                 activeOpacity={0.85}
               >
                 {resolving ? <ActivityIndicator color="#FFF" /> : (
-                  <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es ? 'Marcar Resuelta' : 'Mark Resolved'}
                   </Text>
                 )}

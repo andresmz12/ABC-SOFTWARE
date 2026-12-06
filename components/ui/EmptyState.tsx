@@ -28,7 +28,7 @@ export default function EmptyState({ title, subtitle, iconName = 'inbox', ctaLab
       }}>
         <Feather name={iconName} size={28} color={C.textMuted} />
       </View>
-      <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Inter_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
+      <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Jakarta_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
         {title}
       </Text>
       {subtitle && (
@@ -48,7 +48,7 @@ export default function EmptyState({ title, subtitle, iconName = 'inbox', ctaLab
           }}
           activeOpacity={0.85}
         >
-          <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{ctaLabel}</Text>
+          <Text style={{ color: '#FFFFFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{ctaLabel}</Text>
         </TouchableOpacity>
       )}
     </View>

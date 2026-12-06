@@ -110,12 +110,12 @@ const ProviderCard = React.memo(function ProviderCard({ provider, es, onPress }:
         justifyContent: 'center',
         marginRight: 14,
       }}>
-        <Text style={{ color: C.accent, fontSize: 18, fontFamily: 'Inter_700Bold' }}>
+        <Text style={{ color: C.accent, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>
           {provider.name[0]?.toUpperCase() ?? 'P'}
         </Text>
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }}>
           {provider.name}
         </Text>
         <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginBottom: 2 }}>
@@ -145,7 +145,7 @@ const ProviderCard = React.memo(function ProviderCard({ provider, es, onPress }:
             paddingHorizontal: 8,
             paddingVertical: 4,
           }}>
-            <Text style={{ color: C.success, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: C.success, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'DISPONIBLE' : 'AVAILABLE'}
             </Text>
           </View>
@@ -338,7 +338,7 @@ export default function BrowseProviders() {
   return (
     <ScreenWrapper>
       <View style={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 8 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
           {t('client.findProviders')}
         </Text>
         <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -396,7 +396,7 @@ export default function BrowseProviders() {
               }}
               activeOpacity={0.8}
             >
-              <Text style={{ color: active ? '#000' : C.textMuted, fontSize: 12, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: active ? '#000' : C.textMuted, fontSize: 12, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {label}
               </Text>
             </TouchableOpacity>

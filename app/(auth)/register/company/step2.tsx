@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { useLang } from '@/context/LanguageContext';
 import { useRegistrationStore } from '@/store/registrationStore';
 import { getStateList } from '@/lib/locations';
@@ -52,7 +52,7 @@ export default function CompanyStep2() {
 
         <View style={{ paddingTop: 8, paddingBottom: 24 }}>
           <StepProgressBar current={2} total={4} />
-          <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
             {es ? 'Cobertura de Servicios' : 'Service Coverage'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
@@ -60,7 +60,7 @@ export default function CompanyStep2() {
           </Text>
         </View>
 
-        <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
+        <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
           {es ? 'Tipo de Servicio' : 'Service Type'}
         </Text>
         <View style={{ flexDirection: 'row', gap: 10, marginBottom: 28 }}>
@@ -79,7 +79,7 @@ export default function CompanyStep2() {
                 activeOpacity={0.85}
               >
                 <Feather name={t.icon} size={20} color={active ? C.accent : C.textMuted} />
-                <Text style={{ color: active ? C.textPrimary : C.textMuted, fontSize: 12, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular', marginTop: 8 }}>
+                <Text style={{ color: active ? C.textPrimary : C.textMuted, fontSize: 12, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular', marginTop: 8 }}>
                   {es ? t.labelEs : t.label}
                 </Text>
               </TouchableOpacity>
@@ -87,7 +87,7 @@ export default function CompanyStep2() {
           })}
         </View>
 
-        <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
+        <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
           {es ? 'Áreas de Cobertura' : 'Coverage Areas'}
         </Text>
 
@@ -128,7 +128,7 @@ export default function CompanyStep2() {
                 }}
                 activeOpacity={0.85}
               >
-                <Text style={{ color: active ? '#000' : C.textMuted, fontSize: 13, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+                <Text style={{ color: active ? '#FFFFFF' : C.textMuted, fontSize: 13, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                   {s}
                 </Text>
               </TouchableOpacity>
@@ -142,7 +142,7 @@ export default function CompanyStep2() {
         </View>
 
         {selected.length > 0 && (
-          <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 24 }}>
+          <View style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 24 }}>
             <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginBottom: 8 }}>
               {selected.length} {isColombia ? (es ? (selected.length === 1 ? 'departamento seleccionado' : 'departamentos seleccionados') : (selected.length === 1 ? 'department selected' : 'departments selected')) : (es ? (selected.length === 1 ? 'estado seleccionado' : 'estados seleccionados') : (selected.length === 1 ? 'state selected' : 'states selected'))}
             </Text>

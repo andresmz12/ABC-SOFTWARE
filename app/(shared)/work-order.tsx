@@ -16,7 +16,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
 import { formatUSD, formatCOP } from '@/lib/countryData';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -208,7 +208,7 @@ function SignatureCanvas({
 
   return (
     <View>
-      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
+      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
         {es ? 'Tu Firma' : 'Your Signature'}
       </Text>
 
@@ -283,7 +283,7 @@ function SignatureCanvas({
           ) : (
             <>
               <Feather name="check" size={15} color="#FFF" />
-              <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Inter_700Bold' }}>
+              <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Jakarta_700Bold' }}>
                 {es ? 'Firmar y Confirmar' : 'Sign & Confirm'}
               </Text>
             </>
@@ -307,7 +307,7 @@ function SignedBanner({ name, dateStr, es }: { name: string; dateStr: string; es
         <Feather name="check" size={16} color={C.success} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Inter_700Bold' }}>
+        <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Jakarta_700Bold' }}>
           {name} — {es ? 'Firmado' : 'Signed'}
         </Text>
         <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 1 }}>
@@ -344,7 +344,10 @@ function WaitingBanner({ name, es }: { name: string; es: boolean }) {
 function InfoRow({ icon, label, value }: { icon: string; label: string; value: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: 10 }}>
-      <Text style={{ fontSize: 14, marginRight: 8, marginTop: 1 }}>{icon}</Text>
+      <Feather
+        name={({ '🏢': 'briefcase', '🏠': 'home', '📍': 'map-pin', '📅': 'calendar', '🕐': 'clock', '💰': 'dollar-sign', '📝': 'file-text', '👤': 'user', '📞': 'phone', '🔖': 'hash' } as Record<string, any>)[icon] ?? 'circle'}
+        size={15} color={C.accent} style={{ marginRight: 10, marginTop: 2 }}
+      />
       <View style={{ flex: 1 }}>
         <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>{label}</Text>
         <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_500Medium', marginTop: 1 }}>{value}</Text>
@@ -362,7 +365,7 @@ function SectionBox({ title, children }: { title: string; children: React.ReactN
       borderRadius: 16, borderWidth: 1, borderColor: C.line,
       padding: 16, marginBottom: 12,
     }}>
-      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_700Bold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
+      <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_700Bold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
         {title}
       </Text>
       {children}
@@ -524,7 +527,7 @@ export default function WorkOrderScreen() {
           {es ? 'Orden de trabajo no encontrada.' : 'Work order not found.'}
         </Text>
         <TouchableOpacity onPress={() => router.back()} style={{ marginTop: 16 }}>
-          <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
             {es ? 'Volver' : 'Go back'}
           </Text>
         </TouchableOpacity>
@@ -691,7 +694,7 @@ export default function WorkOrderScreen() {
           <Feather name="arrow-left" size={22} color={C.textPrimary} />
         </TouchableOpacity>
         <View style={{ alignItems: 'center' }}>
-          <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_700Bold' }}>
             {wo.wo_number}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 1 }}>
@@ -720,13 +723,13 @@ export default function WorkOrderScreen() {
           backgroundColor: C.accent, borderRadius: 16, padding: 20, marginBottom: 12,
           alignItems: 'center',
         }}>
-          <Text style={{ color: '#FFF', fontSize: 22, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+          <Text style={{ color: '#FFF', fontSize: 22, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
             ProVendor
           </Text>
           <Text style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
             {es ? 'Orden de Trabajo Oficial' : 'Official Work Order'}
           </Text>
-          <Text style={{ color: '#FFF', fontSize: 18, fontFamily: 'Inter_700Bold', marginTop: 8 }}>
+          <Text style={{ color: '#FFF', fontSize: 18, fontFamily: 'Jakarta_700Bold', marginTop: 8 }}>
             #{wo.wo_number}
           </Text>
           <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -801,17 +804,17 @@ export default function WorkOrderScreen() {
 
         {/* Signatures */}
         <View style={{
-          backgroundColor: C.surface, borderRadius: 16, borderWidth: 1, borderColor: C.line,
+          backgroundColor: C.surface, borderRadius: 16, ...cardShadow, borderWidth: 1, borderColor: C.line,
           padding: 16, marginBottom: 12,
         }}>
-          <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_700Bold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 14 }}>
+          <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Jakarta_700Bold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 14 }}>
             {es ? 'Firmas' : 'Signatures'}
           </Text>
 
           {isAdmin ? (
             /* Admin: read-only view of both signatures */
             <>
-              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 8 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 8 }}>
                 {es ? 'Firma del Cliente' : "Client's Signature"}
               </Text>
               {wo.client_signature ? (
@@ -829,7 +832,7 @@ export default function WorkOrderScreen() {
 
               <View style={{ height: 1, backgroundColor: C.line, marginVertical: 16 }} />
 
-              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 8 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 8 }}>
                 {es ? 'Firma del Proveedor' : "Provider's Signature"}
               </Text>
               {wo.provider_signature ? (
@@ -841,7 +844,7 @@ export default function WorkOrderScreen() {
           ) : (
             /* Client / Provider: interactive signing */
             <>
-              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 8 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 8 }}>
                 {isClient ? (es ? 'Tu firma (Cliente)' : 'Your signature (Client)') : (es ? 'Tu firma (Proveedor)' : 'Your signature (Provider)')}
               </Text>
               {isMySigned ? (
@@ -854,7 +857,7 @@ export default function WorkOrderScreen() {
 
               <View style={{ height: 1, backgroundColor: C.line, marginVertical: 16 }} />
 
-              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 8 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 8 }}>
                 {isClient ? (es ? 'Firma del Proveedor' : "Provider's Signature") : (es ? 'Firma del Cliente' : "Client's Signature")}
               </Text>
               {isOtherSigned ? (

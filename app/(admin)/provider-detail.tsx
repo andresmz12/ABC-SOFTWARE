@@ -5,7 +5,7 @@ import { Feather } from '@expo/vector-icons';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
 import { getUserProfile, updateProviderStatus } from '@/lib/userUtils';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 type ProviderStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
 type DocStatus = 'pending' | 'approved' | 'rejected';
@@ -238,20 +238,20 @@ export default function ProviderDetail() {
         </TouchableOpacity>
 
         {/* Header */}
-        <View style={{ backgroundColor: C.surface, borderRadius: 20, padding: 20, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
+        <View style={{ backgroundColor: C.surface, borderRadius: 20, padding: 20, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
             <View style={{ width: 56, height: 56, backgroundColor: C.surface2, borderRadius: 28, alignItems: 'center', justifyContent: 'center', marginRight: 16, borderWidth: 1, borderColor: C.accent }}>
-              <Text style={{ color: C.accent, fontSize: 18, fontFamily: 'Inter_700Bold' }}>{initials}</Text>
+              <Text style={{ color: C.accent, fontSize: 18, fontFamily: 'Jakarta_700Bold' }}>{initials}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Inter_600SemiBold' }} numberOfLines={1}>{displayName}</Text>
+              <Text style={{ color: C.textPrimary, fontSize: 17, fontFamily: 'Jakarta_600SemiBold' }} numberOfLines={1}>{displayName}</Text>
               <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
                 {provider.role.charAt(0).toUpperCase() + provider.role.slice(1)} · {provider.country === 'colombia' ? '🇨🇴 Colombia' : '🇺🇸 USA'}
               </Text>
             </View>
           </View>
           <View style={{ backgroundColor: sc.bg, borderRadius: 10, padding: 12, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: sc.border }}>
-            <Text style={{ color: sc.color, fontSize: 13, fontFamily: 'Inter_600SemiBold', flex: 1 }}>{sc.label}</Text>
+            <Text style={{ color: sc.color, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', flex: 1 }}>{sc.label}</Text>
             <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
               {es ? 'Desde' : 'Joined'} {joinedDate}
             </Text>
@@ -259,8 +259,8 @@ export default function ProviderDetail() {
         </View>
 
         {/* Contact info */}
-        <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
-          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+        <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
+          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
             {es ? 'Contacto' : 'Contact'}
           </Text>
           {([
@@ -279,8 +279,8 @@ export default function ProviderDetail() {
 
         {/* Service areas */}
         {(provider.service_areas?.length ?? 0) > 0 && (
-          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
-            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
+            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
               {es ? 'Áreas de Servicio' : 'Service Areas'} ({provider.service_areas?.length})
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -298,8 +298,8 @@ export default function ProviderDetail() {
 
         {/* Documents */}
         {(provider.documents?.length ?? 0) > 0 && (
-          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
-            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
+            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
               {es ? 'Documentos' : 'Documents'} ({provider.documents?.length})
             </Text>
             {provider.documents
@@ -321,7 +321,7 @@ export default function ProviderDetail() {
                         </Text>
                         {isSelfie && (
                           <View style={{ backgroundColor: '#FFF7ED', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2, borderWidth: 1, borderColor: '#F97316' }}>
-                            <Text style={{ color: '#C2410C', fontSize: 10, fontFamily: 'Inter_700Bold' }}>
+                            <Text style={{ color: '#C2410C', fontSize: 10, fontFamily: 'Jakarta_700Bold' }}>
                               {es ? 'VERIFICACIÓN IDENTIDAD' : 'IDENTITY CHECK'}
                             </Text>
                           </View>
@@ -331,7 +331,7 @@ export default function ProviderDetail() {
                     {isDocLoading ? (
                       <ActivityIndicator size="small" color={C.accent} />
                     ) : (
-                      <Text style={{ color: docColor, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+                      <Text style={{ color: docColor, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
                         {es
                           ? (doc.status === 'approved' ? 'Aprobado' : doc.status === 'rejected' ? 'Rechazado' : 'Pendiente')
                           : (doc.status === 'approved' ? 'Approved' : doc.status === 'rejected' ? 'Rejected' : 'Pending')}
@@ -350,7 +350,7 @@ export default function ProviderDetail() {
                           activeOpacity={0.85}
                         >
                           <Feather name="eye" size={12} color={C.accent} style={{ marginRight: 4 }} />
-                          <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Ver' : 'View'}</Text>
+                          <Text style={{ color: C.accent, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Ver' : 'View'}</Text>
                         </TouchableOpacity>
                       ) : null}
                     </View>
@@ -363,7 +363,7 @@ export default function ProviderDetail() {
                         activeOpacity={0.85}
                       >
                         <Feather name="check" size={12} color={C.success} style={{ marginRight: 4 }} />
-                        <Text style={{ color: C.success, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Aprobar' : 'Approve'}</Text>
+                        <Text style={{ color: C.success, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Aprobar' : 'Approve'}</Text>
                       </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => handleDocAction(doc.id, 'rejected')}
@@ -371,7 +371,7 @@ export default function ProviderDetail() {
                         activeOpacity={0.85}
                       >
                         <Feather name="x" size={12} color={C.danger} style={{ marginRight: 4 }} />
-                        <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
+                        <Text style={{ color: C.danger, fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
                       </TouchableOpacity>
                     </View>
                   )}
@@ -383,15 +383,15 @@ export default function ProviderDetail() {
 
         {/* Reviews */}
         {(provider.reviews?.length ?? 0) > 0 && (
-          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
+          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Calificaciones' : 'Reviews'} ({provider.reviews?.length})
               </Text>
               {provider.avgRating != null && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                   <Feather name="star" size={13} color="#F59E0B" />
-                  <Text style={{ color: '#F59E0B', fontSize: 13, fontFamily: 'Inter_700Bold' }}>
+                  <Text style={{ color: '#F59E0B', fontSize: 13, fontFamily: 'Jakarta_700Bold' }}>
                     {provider.avgRating.toFixed(1)}
                   </Text>
                 </View>
@@ -443,14 +443,14 @@ export default function ProviderDetail() {
                 style={{ flex: 1, backgroundColor: identitySelfieApproved ? C.success : C.surface2, borderRadius: 12, paddingVertical: 16, alignItems: 'center', opacity: identitySelfieApproved ? 1 : 0.6, borderWidth: identitySelfieApproved ? 0 : 1, borderColor: C.line }}
                 activeOpacity={0.85}
               >
-                <Text style={{ color: identitySelfieApproved ? '#FFFFFF' : C.textMuted, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Aprobar Proveedor' : 'Approve Provider'}</Text>
+                <Text style={{ color: identitySelfieApproved ? '#FFFFFF' : C.textMuted, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Aprobar Proveedor' : 'Approve Provider'}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => setModalAction('reject')}
                 style={{ flex: 1, backgroundColor: '#FFE4E6', borderRadius: 12, paddingVertical: 16, alignItems: 'center', borderWidth: 1, borderColor: C.danger }}
                 activeOpacity={0.85}
               >
-                <Text style={{ color: '#9B1C1C', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
+                <Text style={{ color: '#9B1C1C', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
               </TouchableOpacity>
             </View>
           </>
@@ -463,7 +463,7 @@ export default function ProviderDetail() {
             style={{ backgroundColor: identitySelfieApproved ? C.success : C.surface2, borderRadius: 12, paddingVertical: 16, alignItems: 'center', marginBottom: 12, opacity: identitySelfieApproved ? 1 : 0.6 }}
             activeOpacity={0.85}
           >
-            <Text style={{ color: identitySelfieApproved ? '#FFFFFF' : C.textMuted, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: identitySelfieApproved ? '#FFFFFF' : C.textMuted, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
               {es ? 'Todos los docs aprobados — Aprobar Proveedor' : 'All docs approved — Approve Provider'}
             </Text>
           </TouchableOpacity>
@@ -483,7 +483,7 @@ export default function ProviderDetail() {
               activeOpacity={0.85}
             >
               <Feather name="slash" size={15} color={C.warning} style={{ marginRight: 8 }} />
-              <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.warning, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Suspender Proveedor' : 'Suspend Provider'}
               </Text>
             </TouchableOpacity>
@@ -504,7 +504,7 @@ export default function ProviderDetail() {
       {modalAction !== null && (
       <Modal visible={true} transparent animationType="fade">
         <View style={{ flex: 1, backgroundColor: 'rgba(13,27,42,0.7)', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-          <View style={{ backgroundColor: C.surface, borderRadius: 24, padding: 24, width: '100%', borderWidth: 1, borderColor: C.line }}>
+          <View style={{ backgroundColor: C.surface, borderRadius: 24, padding: 24, width: '100%', ...cardShadow, borderWidth: 1, borderColor: C.line }}>
             <View style={{ alignItems: 'center', marginBottom: 20 }}>
               <View style={{
                 width: 56, height: 56, borderRadius: 28,
@@ -517,7 +517,7 @@ export default function ProviderDetail() {
                   color={modalAction === 'approve' ? C.success : modalAction === 'suspend' ? C.warning : C.danger}
                 />
               </View>
-              <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', marginBottom: 8 }}>
+              <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold', marginBottom: 8 }}>
                 {es
                   ? (modalAction === 'approve' ? 'Aprobar Proveedor' : modalAction === 'suspend' ? 'Suspender Proveedor' : 'Rechazar Proveedor')
                   : (modalAction === 'approve' ? 'Approve Provider' : modalAction === 'suspend' ? 'Suspend Provider' : 'Reject Provider')}
@@ -567,7 +567,7 @@ export default function ProviderDetail() {
                 disabled={actionLoading}
                 style={{ flex: 1, backgroundColor: C.surface2, borderRadius: 12, paddingVertical: 14, alignItems: 'center', borderWidth: 1, borderColor: C.line }}
               >
-                <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Cancelar' : 'Cancel'}</Text>
+                <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Cancelar' : 'Cancel'}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={handleProviderAction}
@@ -582,7 +582,7 @@ export default function ProviderDetail() {
                 {actionLoading ? (
                   <ActivityIndicator color={modalAction === 'approve' ? '#000' : '#fff'} size="small" />
                 ) : (
-                  <Text style={{ color: modalAction === 'approve' ? '#000' : '#fff', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ color: modalAction === 'approve' ? '#000' : '#fff', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                     {es
                       ? (modalAction === 'approve' ? 'Aprobar' : modalAction === 'suspend' ? 'Suspender' : 'Rechazar')
                       : (modalAction === 'approve' ? 'Approve' : modalAction === 'suspend' ? 'Suspend' : 'Reject')}

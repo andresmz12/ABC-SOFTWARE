@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { supabase } from '@/lib/supabase';
 import { useLang } from '@/context/LanguageContext';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 
 interface ProviderProfile {
   id: string;
@@ -135,7 +135,7 @@ export default function ProviderDetail() {
         </TouchableOpacity>
 
         {/* Header card */}
-        <View style={{ backgroundColor: C.surface, borderRadius: 20, padding: 20, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
+        <View style={{ backgroundColor: C.surface, borderRadius: 20, padding: 20, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
             <View style={{
               width: 64, height: 64,
@@ -145,10 +145,10 @@ export default function ProviderDetail() {
               justifyContent: 'center',
               marginRight: 16,
             }}>
-              <Text style={{ color: C.accent, fontSize: 22, fontFamily: 'Inter_700Bold' }}>{initials}</Text>
+              <Text style={{ color: C.accent, fontSize: 22, fontFamily: 'Jakarta_700Bold' }}>{initials}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold' }} numberOfLines={1}>
+              <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Jakarta_700Bold' }} numberOfLines={1}>
                 {provider.name}
               </Text>
               <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 2 }}>
@@ -161,14 +161,14 @@ export default function ProviderDetail() {
           <View style={{ flexDirection: 'row', gap: 8 }}>
             <View style={{ backgroundColor: `${C.success}15`, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5, flexDirection: 'row', alignItems: 'center' }}>
               <Feather name="check-circle" size={12} color={C.success} style={{ marginRight: 4 }} />
-              <Text style={{ color: C.success, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.success, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'VERIFICADO' : 'VERIFIED'}
               </Text>
             </View>
             {provider.available && (
               <View style={{ backgroundColor: `${C.accent}15`, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5, flexDirection: 'row', alignItems: 'center' }}>
                 <Feather name="zap" size={12} color={C.accent} style={{ marginRight: 4 }} />
-                <Text style={{ color: C.accent, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: C.accent, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'DISPONIBLE' : 'AVAILABLE'}
                 </Text>
               </View>
@@ -177,8 +177,8 @@ export default function ProviderDetail() {
         </View>
 
         {/* Details */}
-        <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
-          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+        <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
+          <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
             {es ? 'Información' : 'Details'}
           </Text>
           {([
@@ -197,8 +197,8 @@ export default function ProviderDetail() {
 
         {/* Service areas */}
         {provider.serviceAreas.length > 0 && (
-          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: C.line }}>
-            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Inter_600SemiBold', marginBottom: 12 }}>
+          <View style={{ backgroundColor: C.surface, borderRadius: 16, padding: 16, marginBottom: 12, ...cardShadow, borderWidth: 1, borderColor: C.line }}>
+            <Text style={{ color: C.textPrimary, fontSize: 13, fontFamily: 'Jakarta_600SemiBold', marginBottom: 12 }}>
               {es ? `Áreas de Cobertura (${provider.serviceAreas.length})` : `Coverage Areas (${provider.serviceAreas.length})`}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

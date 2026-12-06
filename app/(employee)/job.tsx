@@ -10,7 +10,7 @@ import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import { deleteEntry, getReport, listEntries } from '@/lib/reportService';
 import { confirmAction, notify } from '@/lib/dialog';
 import EntryCard from '@/components/report/EntryCard';
@@ -18,7 +18,7 @@ import AddEntryModal from '@/components/report/AddEntryModal';
 import PhotoViewer from '@/components/report/PhotoViewer';
 import type { EntryKind, JobReport, ReportEntry } from '@/types';
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 export default function EmployeeJob() {
   const { jobId } = useLocalSearchParams<{ jobId: string }>();
@@ -68,7 +68,7 @@ export default function EmployeeJob() {
   const afterDone = photoCount('after') > 0;
   const steps = [
     { kind: 'before' as EntryKind,   icon: 'sunrise',      en: 'Before photos',  es: 'Fotos de antes',   color: '#3B82F6', count: photoCount('before'),   done: beforeDone, locked: false, current: !beforeDone, optional: false },
-    { kind: 'progress' as EntryKind, icon: 'activity',     en: 'During the job', es: 'Durante el trabajo', color: '#0077B6', count: photoCount('progress'), done: photoCount('progress') > 0, locked: !beforeDone, current: false, optional: true },
+    { kind: 'progress' as EntryKind, icon: 'activity',     en: 'During the job', es: 'Durante el trabajo', color: '#0B3A75', count: photoCount('progress'), done: photoCount('progress') > 0, locked: !beforeDone, current: false, optional: true },
     { kind: 'after' as EntryKind,    icon: 'check-circle', en: 'After photos',   es: 'Fotos de después', color: '#06D6A0', count: photoCount('after'),    done: afterDone, locked: !beforeDone, current: beforeDone && !afterDone, optional: false },
   ];
 
@@ -93,7 +93,7 @@ export default function EmployeeJob() {
         </Text>
       ) : (
         <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 48 }}>
-          <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 14 }}>
+          <View style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, marginBottom: 14 }}>
             <Row icon="map-pin" text={[job.address, job.city, job.state].filter(Boolean).join(', ')} />
             <Row icon="calendar" text={`${String(job.scheduled_date).slice(0, 10)} ${job.scheduled_time ?? ''}`} />
             {!!job.estimated_hours && <Row icon="clock" text={`${job.estimated_hours} h`} />}
@@ -160,7 +160,7 @@ export default function EmployeeJob() {
                 ]).map((q) => (
                   <TouchableOpacity
                     key={q.kind} onPress={() => setAdding(q.kind)} activeOpacity={0.85}
-                    style={{ flex: 1, backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, paddingVertical: 12, alignItems: 'center' }}
+                    style={{ flex: 1, backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, paddingVertical: 12, alignItems: 'center' }}
                   >
                     <Feather name={q.icon as any} size={18} color={q.color} />
                     <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 12, marginTop: 4 }}>{es ? q.es : q.en}</Text>

@@ -6,13 +6,13 @@ import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import LanguageToggle from '@/components/ui/LanguageToggle';
 import LegalLinks from '@/components/ui/LegalLinks';
 import DeleteAccountButton from '@/components/ui/DeleteAccountButton';
 import { notify } from '@/lib/dialog';
 
-const F = { r: 'Inter_400Regular', s: 'Inter_600SemiBold', b: 'Inter_700Bold' };
+const F = { r: 'Inter_400Regular', s: 'Jakarta_600SemiBold', b: 'Jakarta_700Bold' };
 
 export default function EmployeeProfile() {
   const { user, signOut } = useAuthStore();
@@ -48,7 +48,7 @@ export default function EmployeeProfile() {
     <ScrollView style={{ flex: 1, backgroundColor: C.background }} contentContainerStyle={{ padding: 20, paddingTop: 56, paddingBottom: 48 }}>
       <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: F.b, marginBottom: 16 }}>{es ? 'Perfil' : 'Profile'}</Text>
 
-      <View style={{ backgroundColor: C.surface, borderRadius: 16, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 14 }}>
+      <View style={{ backgroundColor: C.surface, borderRadius: 16, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 14 }}>
         <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: F.s }}>{emp?.full_name ?? '—'}</Text>
         <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: F.r, marginTop: 2 }}>{emp?.email ?? user?.email}</Text>
         {!!emp?.phone && <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: F.r }}>{emp.phone}</Text>}
@@ -60,12 +60,12 @@ export default function EmployeeProfile() {
         )}
       </View>
 
-      <View style={{ backgroundColor: C.surface, borderRadius: 16, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 14 }}>
+      <View style={{ backgroundColor: C.surface, borderRadius: 16, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 14 }}>
         <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: F.s, marginBottom: 12 }}>{es ? 'Idioma' : 'Language'}</Text>
         <LanguageToggle />
       </View>
 
-      <View style={{ backgroundColor: C.surface, borderRadius: 16, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 14 }}>
+      <View style={{ backgroundColor: C.surface, borderRadius: 16, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 16, marginBottom: 14 }}>
         <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: F.s, marginBottom: 10 }}>{es ? 'Cambiar contraseña' : 'Change password'}</Text>
         <TextInput
           value={pw} onChangeText={setPw} secureTextEntry autoCapitalize="none"
@@ -77,7 +77,7 @@ export default function EmployeeProfile() {
         </TouchableOpacity>
       </View>
 
-      <TouchableOpacity onPress={doSignOut} style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 16, height: 52, alignItems: 'center', justifyContent: 'center', marginBottom: 6 }}>
+      <TouchableOpacity onPress={doSignOut} style={{ backgroundColor: C.surface, ...cardShadow, borderWidth: 1, borderColor: C.line, borderRadius: 16, height: 52, alignItems: 'center', justifyContent: 'center', marginBottom: 6 }}>
         <Text style={{ color: C.danger, fontSize: 15, fontFamily: F.s }}>{es ? 'Cerrar sesión' : 'Sign out'}</Text>
       </TouchableOpacity>
       <LegalLinks />

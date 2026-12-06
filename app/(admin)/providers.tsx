@@ -33,7 +33,7 @@ const STATUS_FILTERS: { key: Filter; labelEn: string; labelEs: string }[] = [
 ];
 
 const COUNTRY_FILTERS: { key: CountryFilter; label: string }[] = [
-  { key: 'all',      label: '🌎 Todos' },
+  { key: 'all',      label: 'Todos' },
   { key: 'usa',      label: '🇺🇸 USA' },
   { key: 'colombia', label: '🇨🇴 Colombia' },
 ];
@@ -77,7 +77,7 @@ function ProviderCard({ provider, es, onStatusChange, onPress }: { provider: Pro
           <Feather name={isCompany ? 'briefcase' : 'user'} size={18} color={C.accent} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold', marginBottom: 2 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', marginBottom: 2 }}>
             {provider.name}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
@@ -88,7 +88,7 @@ function ProviderCard({ provider, es, onStatusChange, onPress }: { provider: Pro
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <View style={{ backgroundColor: statusMeta.bg, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4 }}>
-            <Text style={{ color: statusMeta.text, fontSize: 10, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: statusMeta.text, fontSize: 10, fontFamily: 'Jakarta_600SemiBold' }}>
               {statusMeta.label}
             </Text>
           </View>
@@ -114,7 +114,7 @@ function ProviderCard({ provider, es, onStatusChange, onPress }: { provider: Pro
             activeOpacity={0.85}
           >
             <Feather name="check" size={14} color={C.success} style={{ marginRight: 6 }} />
-            <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Aprobar' : 'Approve'}</Text>
+            <Text style={{ color: C.success, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Aprobar' : 'Approve'}</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => onStatusChange(provider.id, 'rejected')}
@@ -132,7 +132,7 @@ function ProviderCard({ provider, es, onStatusChange, onPress }: { provider: Pro
             activeOpacity={0.85}
           >
             <Feather name="x" size={14} color={C.danger} style={{ marginRight: 6 }} />
-            <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
+            <Text style={{ color: C.danger, fontSize: 13, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Rechazar' : 'Reject'}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -246,7 +246,7 @@ export default function AdminProviders() {
   return (
     <ScreenWrapper>
       <View style={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 8 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5 }}>
           {es ? 'Proveedores' : 'Providers'}
         </Text>
         <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -274,8 +274,8 @@ export default function AdminProviders() {
               }}
               activeOpacity={0.85}
             >
-              <Text style={{ color: active ? '#fff' : C.textMuted, fontSize: 13, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
-                {c.label}{count > 0 ? ` (${count})` : ''}
+              <Text style={{ color: active ? '#fff' : C.textMuted, fontSize: 13, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
+                {c.key === 'all' ? (es ? 'Todos' : 'All') : c.label}{count > 0 ? ` (${count})` : ''}
               </Text>
             </TouchableOpacity>
           );
@@ -302,7 +302,7 @@ export default function AdminProviders() {
               }}
               activeOpacity={0.85}
             >
-              <Text style={{ color: active ? '#000' : C.textMuted, fontSize: 13, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular' }}>
+              <Text style={{ color: active ? '#FFFFFF' : C.textMuted, fontSize: 13, fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular' }}>
                 {es ? f.labelEs : f.labelEn}{count > 0 ? ` (${count})` : ''}
               </Text>
             </TouchableOpacity>

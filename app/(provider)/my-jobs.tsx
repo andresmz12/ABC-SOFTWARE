@@ -148,7 +148,7 @@ function StartModal({ job, visible, es, userId, onClose, onStarted }: StartModal
           borderTopWidth: 1, borderTopColor: C.line,
         }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Iniciar Trabajo' : 'Start Job'}
             </Text>
             <TouchableOpacity onPress={onClose} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -217,7 +217,7 @@ function StartModal({ job, visible, es, userId, onClose, onStarted }: StartModal
               activeOpacity={0.85}
             >
               {saving ? <ActivityIndicator color="#FFF" /> : (
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Iniciar Trabajo' : 'Start Job'}
                 </Text>
               )}
@@ -344,7 +344,7 @@ function CompleteModal({ job, visible, es, userId, onClose, onCompleted }: Compl
           borderTopWidth: 1, borderTopColor: C.line,
         }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Marcar como Completado' : 'Mark as Completed'}
             </Text>
             <TouchableOpacity onPress={onClose} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -414,7 +414,7 @@ function CompleteModal({ job, visible, es, userId, onClose, onCompleted }: Compl
               activeOpacity={0.85}
             >
               {saving ? <ActivityIndicator color="#FFF" /> : (
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Confirmar Completado' : 'Confirm Complete'}
                 </Text>
               )}
@@ -472,7 +472,7 @@ function RatingModal({ job, visible, es, onClose, providerId }: RatingModalProps
           borderTopWidth: 1, borderTopColor: C.line,
         }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Calificar Cliente' : 'Rate Client'}
             </Text>
             <TouchableOpacity onPress={onClose} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -532,7 +532,7 @@ function RatingModal({ job, visible, es, onClose, providerId }: RatingModalProps
               activeOpacity={0.85}
             >
               {saving ? <ActivityIndicator color="#FFF" /> : (
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Enviar Calificación' : 'Submit Rating'}
                 </Text>
               )}
@@ -590,7 +590,7 @@ function DisputeModal({ job, visible, es, userId, onClose, onSubmitted }: {
       <View style={{ flex: 1, backgroundColor: 'rgba(13,27,42,0.55)', justifyContent: 'flex-end' }}>
         <View style={{ backgroundColor: C.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, paddingBottom: 40, borderTopWidth: 1, borderTopColor: C.line }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+            <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
               {es ? 'Abrir Disputa' : 'Open Dispute'}
             </Text>
             <TouchableOpacity onPress={onClose} style={{ width: 36, height: 36, backgroundColor: C.surface2, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}>
@@ -629,7 +629,7 @@ function DisputeModal({ job, visible, es, userId, onClose, onSubmitted }: {
               activeOpacity={0.85}
             >
               {saving ? <ActivityIndicator color="#FFF" /> : (
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Enviar Disputa' : 'Submit Dispute'}</Text>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>{es ? 'Enviar Disputa' : 'Submit Dispute'}</Text>
               )}
             </TouchableOpacity>
           </View>
@@ -684,7 +684,7 @@ function JobCard({
     }}>
       <View style={{ padding: 16 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold', flex: 1, marginRight: 8 }} numberOfLines={2}>
+          <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', flex: 1, marginRight: 8 }} numberOfLines={2}>
             {isCommercial
               ? (es ? 'Limpieza Comercial' : 'Commercial Cleaning')
               : (es ? 'Limpieza Residencial' : 'Residential Cleaning')}
@@ -771,12 +771,12 @@ function JobCard({
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <Feather name="alert-triangle" size={14} color="#F97316" />
-                <Text style={{ color: '#C2410C', fontSize: 13, fontFamily: 'Inter_700Bold' }}>
-                  {es ? '⚠️ Firma requerida' : '⚠️ Signature required'}
+                <Text style={{ color: '#C2410C', fontSize: 13, fontFamily: 'Jakarta_700Bold' }}>
+                  {es ? 'Firma requerida' : 'Signature required'}
                 </Text>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                <Text style={{ color: '#F97316', fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#F97316', fontSize: 12, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Firmar WO' : 'Sign WO'}
                 </Text>
                 <Feather name="chevron-right" size={13} color="#F97316" />
@@ -790,7 +790,7 @@ function JobCard({
               activeOpacity={0.8}
             >
               <Feather name="play" size={15} color="#3B82F6" />
-              <Text style={{ color: '#3B82F6', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: '#3B82F6', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Iniciar Trabajo' : 'Start Job'}
               </Text>
             </TouchableOpacity>
@@ -802,7 +802,7 @@ function JobCard({
               activeOpacity={0.8}
             >
               <Feather name="check-circle" size={15} color={C.success} />
-              <Text style={{ color: C.success, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.success, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Completar Trabajo' : 'Complete Job'}
               </Text>
             </TouchableOpacity>
@@ -814,7 +814,7 @@ function JobCard({
               activeOpacity={0.8}
             >
               <Feather name="x-circle" size={15} color={C.danger} />
-              <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.danger, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Retirar Aplicación' : 'Withdraw Application'}
               </Text>
             </TouchableOpacity>
@@ -826,7 +826,7 @@ function JobCard({
               activeOpacity={0.8}
             >
               <Feather name="camera" size={15} color={C.accent2} />
-              <Text style={{ color: C.accent2, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.accent2, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Reporte y equipo' : 'Report & team'}
               </Text>
             </TouchableOpacity>
@@ -838,7 +838,7 @@ function JobCard({
               activeOpacity={0.8}
             >
               <Feather name="file-text" size={15} color={C.accent} />
-              <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: C.accent, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Factura' : 'Invoice'}
               </Text>
             </TouchableOpacity>
@@ -1109,7 +1109,7 @@ export default function MyJobsScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: C.background }}>
       <View style={{ paddingHorizontal: 20, paddingTop: 32, paddingBottom: 16 }}>
-        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Inter_700Bold' }}>
+        <Text style={{ color: C.textPrimary, fontSize: 28, fontFamily: 'Jakarta_700Bold' }}>
           {es ? 'Mis Trabajos' : 'My Jobs'}
         </Text>
         <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', marginTop: 4 }}>
@@ -1143,7 +1143,7 @@ export default function MyJobsScreen() {
             >
               <Text style={{
                 fontSize: 12,
-                fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular',
+                fontFamily: isActive ? 'Jakarta_600SemiBold' : 'Inter_400Regular',
                 color: isActive ? '#FFF' : C.textSecondary,
               }}>
                 {TAB_LABELS[tab]}
@@ -1154,7 +1154,7 @@ export default function MyJobsScreen() {
                   backgroundColor: isActive ? 'rgba(255,255,255,0.25)' : C.surface2,
                   alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <Text style={{ fontSize: 9, color: isActive ? '#FFF' : C.textSecondary, fontFamily: 'Inter_600SemiBold' }}>
+                  <Text style={{ fontSize: 9, color: isActive ? '#FFF' : C.textSecondary, fontFamily: 'Jakarta_600SemiBold' }}>
                     {counts[tab]}
                   </Text>
                 </View>
@@ -1173,7 +1173,7 @@ export default function MyJobsScreen() {
           <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: `${C.accent}12`, alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
             <Feather name="briefcase" size={30} color={C.accent} />
           </View>
-          <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
+          <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', textAlign: 'center', marginBottom: 8 }}>
             {es ? `Sin trabajos ${TAB_LABELS[activeTab].toLowerCase()}` : `No ${TAB_LABELS[activeTab].toLowerCase()} jobs`}
           </Text>
           {activeTab === 'applied' && (
@@ -1182,7 +1182,7 @@ export default function MyJobsScreen() {
               style={{ backgroundColor: C.accent, borderRadius: 12, paddingHorizontal: 24, paddingVertical: 12, marginTop: 4 }}
               activeOpacity={0.85}
             >
-              <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>
+              <Text style={{ color: '#FFF', fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>
                 {es ? 'Buscar Trabajos' : 'Browse Jobs'}
               </Text>
             </TouchableOpacity>

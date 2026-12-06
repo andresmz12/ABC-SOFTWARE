@@ -98,7 +98,7 @@ export default function AdminAuditScreen() {
           <Feather name="arrow-left" size={20} color={C.textPrimary} />
         </TouchableOpacity>
         <View style={{ flex: 1 }}>
-          <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>
+          <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>
             {es ? 'Registro de Auditoría' : 'Audit Log'}
           </Text>
           {!loading && (
@@ -155,7 +155,7 @@ export default function AdminAuditScreen() {
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <View style={{ backgroundColor: `${meta.color}15`, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2 }}>
-                      <Text style={{ color: meta.color, fontSize: 11, fontFamily: 'Inter_700Bold' }}>{label.toUpperCase()}</Text>
+                      <Text style={{ color: meta.color, fontSize: 11, fontFamily: 'Jakarta_700Bold' }}>{label.toUpperCase()}</Text>
                     </View>
                     {target ? (
                       <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_400Regular' }}>{target}</Text>

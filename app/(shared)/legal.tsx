@@ -20,7 +20,7 @@ export default function Legal() {
         <TouchableOpacity onPress={() => router.back()} style={{ marginRight: 12 }}>
           <Feather name="arrow-left" size={20} color={C.textPrimary} />
         </TouchableOpacity>
-        <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Inter_700Bold' }}>{body.title}</Text>
+        <Text style={{ color: C.textPrimary, fontSize: 20, fontFamily: 'Jakarta_700Bold' }}>{body.title}</Text>
       </View>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }}>
         <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginBottom: 16 }}>
@@ -28,7 +28,7 @@ export default function Legal() {
         </Text>
         {body.sections.map((s) => (
           <View key={s.h} style={{ marginBottom: 18 }}>
-            <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold', marginBottom: 6 }}>{s.h}</Text>
+            <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', marginBottom: 6 }}>{s.h}</Text>
             <Text style={{ color: C.textSecondary, fontSize: 14, fontFamily: 'Inter_400Regular', lineHeight: 21 }}>{s.p}</Text>
           </View>
         ))}

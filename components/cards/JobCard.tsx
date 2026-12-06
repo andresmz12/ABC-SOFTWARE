@@ -82,14 +82,14 @@ const JobCard = React.memo(function JobCard({ job, onPress, applied }: Props) {
             marginBottom: 10, alignSelf: 'flex-start',
             borderWidth: 1, borderColor: '#EF4444',
           }}>
-            <Text style={{ fontSize: 13, color: '#DC2626', fontFamily: 'Inter_700Bold', letterSpacing: 0.3 }}>
-              🚨 {es ? 'URGENTE' : 'URGENT'}
+            <Text style={{ fontSize: 13, color: '#DC2626', fontFamily: 'Jakarta_700Bold', letterSpacing: 0.3 }}>
+              {es ? 'URGENTE' : 'URGENT'}
             </Text>
           </View>
         )}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
           <Text
-            style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_600SemiBold', flex: 1, marginRight: 8 }}
+            style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_600SemiBold', flex: 1, marginRight: 8 }}
             numberOfLines={1}
           >
             {(job as any).title ?? defaultTitle}
@@ -116,14 +116,14 @@ const JobCard = React.memo(function JobCard({ job, onPress, applied }: Props) {
 
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 }}>
           <View style={{
-            backgroundColor: isCommercial ? '#E0F7FA' : '#E0F7FA',
+            backgroundColor: isCommercial ? '#E8F0FB' : '#E8F0FB',
             paddingHorizontal: 9,
             paddingVertical: 3,
             borderRadius: 20,
             borderWidth: 1,
             borderColor: accentColor,
           }}>
-            <Text style={{ color: accentColor, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+            <Text style={{ color: accentColor, fontSize: 11, fontFamily: 'Jakarta_600SemiBold' }}>
               {typeLabel}
             </Text>
           </View>
@@ -174,7 +174,7 @@ const JobCard = React.memo(function JobCard({ job, onPress, applied }: Props) {
                 borderWidth: 1,
                 borderColor: C.accent,
               }}>
-                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Inter_700Bold' }}>{budgetText}</Text>
+                <Text style={{ color: C.accent, fontSize: 13, fontFamily: 'Jakarta_700Bold' }}>{budgetText}</Text>
               </View>
             )}
             <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular' }}>
@@ -202,7 +202,7 @@ const JobCard = React.memo(function JobCard({ job, onPress, applied }: Props) {
           <Text style={{
             color: C.success,
             fontSize: 13,
-            fontFamily: 'Inter_600SemiBold',
+            fontFamily: 'Jakarta_600SemiBold',
             letterSpacing: 0.3,
           }}>
             {es ? '✓ Aplicado' : '✓ Applied'}
@@ -220,7 +220,7 @@ const JobCard = React.memo(function JobCard({ job, onPress, applied }: Props) {
           <Text style={{
             color: '#FFFFFF',
             fontSize: 13,
-            fontFamily: 'Inter_600SemiBold',
+            fontFamily: 'Jakarta_600SemiBold',
             letterSpacing: 0.3,
             marginRight: 6,
           }}>

@@ -97,7 +97,7 @@ export default function RatingModal({
             }}>
               <Feather name="star" size={28} color={C.accent} />
             </View>
-            <Text style={{ color: C.textPrimary, fontSize: 22, fontFamily: 'Inter_700Bold', textAlign: 'center', letterSpacing: -0.3 }}>
+            <Text style={{ color: C.textPrimary, fontSize: 22, fontFamily: 'Jakarta_700Bold', textAlign: 'center', letterSpacing: -0.3 }}>
               {es ? '¿Cómo fue el servicio?' : 'How was the service?'}
             </Text>
             <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', textAlign: 'center', marginTop: 6, lineHeight: 19 }}>
@@ -128,7 +128,7 @@ export default function RatingModal({
           </View>
 
           {displayRating > 0 && (
-            <Text style={{ color: '#F59E0B', fontSize: 14, fontFamily: 'Inter_600SemiBold', textAlign: 'center', marginBottom: 20 }}>
+            <Text style={{ color: '#F59E0B', fontSize: 14, fontFamily: 'Jakarta_600SemiBold', textAlign: 'center', marginBottom: 20 }}>
               {ratingLabels[displayRating]?.[es ? 1 : 0]}
             </Text>
           )}
@@ -181,7 +181,7 @@ export default function RatingModal({
               activeOpacity={0.85}
             >
               {saving ? <ActivityIndicator color="#FFF" /> : (
-                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: '#FFF', fontSize: 15, fontFamily: 'Jakarta_600SemiBold' }}>
                   {es ? 'Enviar Calificación' : 'Submit Review'}
                 </Text>
               )}

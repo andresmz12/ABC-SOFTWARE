@@ -8,6 +8,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { confirmAction } from '@/lib/dialog';
 import { C } from '@/constants/theme';
+import { OnDarkContext } from '@/components/ui/TabIcon';
 
 const COLLAPSED_KEY = 'provendor.sidebar.collapsed';
 const FULL_W = 230;
@@ -61,7 +62,13 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
   });
 
   return (
-    <View style={{ width, minWidth: width, maxWidth: width, backgroundColor: '#FFFFFF', borderRightWidth: 1, borderRightColor: C.line, paddingTop: 16, paddingBottom: 12, paddingHorizontal: 8 }}>
+    <View style={{ width, minWidth: width, maxWidth: width, backgroundColor: C.navy, paddingTop: 18, paddingBottom: 12, paddingHorizontal: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: collapsed ? 'center' : 'flex-start', paddingHorizontal: collapsed ? 0 : 8, paddingBottom: 18 }}>
+        <View style={{ width: 32, height: 32, borderRadius: 9, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ color: '#FFF', fontSize: 16, fontFamily: 'Jakarta_700Bold' }}>P</Text>
+        </View>
+        {!collapsed && <Text style={{ marginLeft: 10, color: '#FFF', fontSize: 18, fontFamily: 'Jakarta_700Bold', letterSpacing: 0.2 }}>ProVendor</Text>}
+      </View>
       <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
         {routes.map((route) => {
           const { options } = descriptors[route.key] as any;
@@ -82,19 +89,19 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
               style={{
                 flexDirection: 'row', alignItems: 'center', justifyContent: collapsed ? 'center' : 'flex-start',
                 paddingVertical: 11, paddingHorizontal: collapsed ? 0 : 12, borderRadius: 10, marginBottom: 2,
-                backgroundColor: focused ? '#E6F4FA' : 'transparent',
+                backgroundColor: focused ? 'rgba(255,255,255,0.12)' : 'transparent',
               }}
             >
               <View>
-                {options.tabBarIcon?.({ focused, color: focused ? C.accent : C.textMuted, size: 22 })}
+                <OnDarkContext.Provider value>{options.tabBarIcon?.({ focused, color: focused ? '#FFFFFF' : '#9FB0C8', size: 20 })}</OnDarkContext.Provider>
                 {badge ? (
                   <View style={{ position: 'absolute', top: -6, right: -8, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: C.danger, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 }}>
-                    <Text style={{ color: '#FFF', fontSize: 9, fontFamily: 'Inter_700Bold' }}>{badge}</Text>
+                    <Text style={{ color: '#FFF', fontSize: 9, fontFamily: 'Jakarta_700Bold' }}>{badge}</Text>
                   </View>
                 ) : null}
               </View>
               {!collapsed && (
-                <Text style={{ marginLeft: 12, fontSize: 14, fontFamily: 'Inter_500Medium', color: focused ? C.accent : C.textSecondary }} numberOfLines={1}>
+                <Text style={{ marginLeft: 12, fontSize: 14, fontFamily: 'Inter_500Medium', color: focused ? '#FFFFFF' : '#B8C6DB' }} numberOfLines={1}>
                   {label}
                 </Text>
               )}
@@ -103,7 +110,7 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
         })}
       </ScrollView>
 
-      <View style={{ borderTopWidth: 1, borderTopColor: C.line, paddingTop: 10 }}>
+      <View style={{ borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.12)', paddingTop: 10 }}>
         <TouchableOpacity
           onPress={handleSignOut}
           activeOpacity={0.7}
@@ -111,8 +118,8 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
           accessibilityLabel={es ? 'Cerrar sesión' : 'Sign out'}
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: collapsed ? 'center' : 'flex-start', paddingVertical: 11, paddingHorizontal: collapsed ? 0 : 12, borderRadius: 10 }}
         >
-          <Feather name="log-out" size={20} color={C.danger} />
-          {!collapsed && <Text style={{ marginLeft: 12, fontSize: 14, fontFamily: 'Inter_500Medium', color: C.danger }}>{es ? 'Cerrar sesión' : 'Sign out'}</Text>}
+          <Feather name="log-out" size={20} color="#FF8A8F" />
+          {!collapsed && <Text style={{ marginLeft: 12, fontSize: 14, fontFamily: 'Inter_500Medium', color: '#FF8A8F' }}>{es ? 'Cerrar sesión' : 'Sign out'}</Text>}
         </TouchableOpacity>
         <TouchableOpacity
           onPress={toggle}
@@ -121,8 +128,8 @@ function Sidebar({ state, descriptors, navigation }: BottomTabBarProps) {
           accessibilityLabel={collapsed ? (es ? 'Expandir menú' : 'Expand menu') : (es ? 'Comprimir menú' : 'Collapse menu')}
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: collapsed ? 'center' : 'flex-start', paddingVertical: 11, paddingHorizontal: collapsed ? 0 : 12, borderRadius: 10 }}
         >
-          <Feather name={collapsed ? 'chevrons-right' : 'chevrons-left'} size={20} color={C.textMuted} />
-          {!collapsed && <Text style={{ marginLeft: 12, fontSize: 14, fontFamily: 'Inter_500Medium', color: C.textMuted }}>{es ? 'Comprimir menú' : 'Collapse menu'}</Text>}
+          <Feather name={collapsed ? 'chevrons-right' : 'chevrons-left'} size={20} color="#9FB0C8" />
+          {!collapsed && <Text style={{ marginLeft: 12, fontSize: 14, fontFamily: 'Inter_500Medium', color: '#9FB0C8' }}>{es ? 'Comprimir menú' : 'Collapse menu'}</Text>}
         </TouchableOpacity>
       </View>
     </View>

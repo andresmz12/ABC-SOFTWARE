@@ -6,7 +6,7 @@ import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { supabase } from '@/lib/supabase';
-import { C } from '@/constants/theme';
+import { C, cardShadow } from '@/constants/theme';
 import InvoiceView, { InvoiceStatusPill } from '@/components/invoice/InvoiceView';
 import { formatMoney } from '@/lib/invoiceService';
 import type { Invoice } from '@/types';
@@ -38,7 +38,7 @@ export default function ClientInvoices() {
         <TouchableOpacity onPress={() => router.back()} style={{ marginRight: 12 }}>
           <Feather name="arrow-left" size={20} color={C.textPrimary} />
         </TouchableOpacity>
-        <Text style={{ color: C.textPrimary, fontSize: 22, fontFamily: 'Inter_700Bold' }}>{es ? 'Mis Facturas' : 'My Invoices'}</Text>
+        <Text style={{ color: C.textPrimary, fontSize: 22, fontFamily: 'Jakarta_700Bold' }}>{es ? 'Mis Facturas' : 'My Invoices'}</Text>
       </View>
       {loading ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={C.accent} /></View>
@@ -56,16 +56,16 @@ export default function ClientInvoices() {
             <View style={{ marginBottom: 10 }}>
               <TouchableOpacity
                 onPress={() => setOpenId(openId === item.id ? null : item.id)}
-                style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, flexDirection: 'row', alignItems: 'center' }}
+                style={{ backgroundColor: C.surface, borderRadius: 14, ...cardShadow, borderWidth: 1, borderColor: C.line, padding: 14, flexDirection: 'row', alignItems: 'center' }}
               >
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_600SemiBold' }}>{item.inv_number}</Text>
+                  <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: 'Jakarta_600SemiBold' }}>{item.inv_number}</Text>
                   <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 2 }} numberOfLines={1}>
                     {item.provider_name || '—'}
                   </Text>
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                  <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_700Bold' }}>{formatMoney(item.total, item.currency)}</Text>
+                  <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Jakarta_700Bold' }}>{formatMoney(item.total, item.currency)}</Text>
                   <InvoiceStatusPill status={item.status} es={es} />
                 </View>
               </TouchableOpacity>

@@ -43,9 +43,9 @@ export default function Welcome() {
             justifyContent: 'center',
             marginBottom: 20,
           }}>
-            <Text style={{ color: '#FFFFFF', fontSize: 28, fontFamily: 'Inter_700Bold' }}>P</Text>
+            <Text style={{ color: '#FFFFFF', fontSize: 28, fontFamily: 'Jakarta_700Bold' }}>P</Text>
           </View>
-          <Text style={{ color: C.textPrimary, fontSize: 36, fontFamily: 'Inter_700Bold', letterSpacing: -0.5, marginBottom: 12 }}>
+          <Text style={{ color: C.textPrimary, fontSize: 36, fontFamily: 'Jakarta_700Bold', letterSpacing: -0.5, marginBottom: 12 }}>
             ProVendor
           </Text>
           <Text style={{ color: C.textSecondary, fontSize: 16, fontFamily: 'Inter_400Regular', textAlign: 'center', lineHeight: 24, maxWidth: 280 }}>
@@ -54,7 +54,7 @@ export default function Welcome() {
         </View>
 
         {/* Country selection */}
-        <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 12 }}>
+        <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 12 }}>
           {t('registration.selectCountryTitle')}
         </Text>
         <View style={{ flexDirection: 'row', gap: 12, marginBottom: 32 }}>
@@ -82,7 +82,7 @@ export default function Welcome() {
                 <Text style={{
                   color: active ? C.textPrimary : C.textSecondary,
                   fontSize: 13,
-                  fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular',
+                  fontFamily: active ? 'Jakarta_600SemiBold' : 'Inter_400Regular',
                 }}>
                   {t(c.labelKey)}
                 </Text>
@@ -92,7 +92,7 @@ export default function Welcome() {
         </View>
 
         {/* Role selection */}
-        <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Inter_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 12 }}>
+        <Text style={{ color: C.textMuted, fontSize: 11, fontFamily: 'Jakarta_600SemiBold', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 12 }}>
           {t('roles.selectRole')}
         </Text>
 
@@ -127,7 +127,7 @@ export default function Welcome() {
                 <Feather name={r.icon} size={20} color={active ? C.accent : C.textMuted} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold', marginBottom: 4 }}>
+                <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Jakarta_600SemiBold', marginBottom: 4 }}>
                   {t(r.titleKey)}
                 </Text>
                 <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', lineHeight: 18 }}>
@@ -158,7 +158,7 @@ export default function Welcome() {
           }}
           activeOpacity={0.85}
         >
-          <Text style={{ color: role ? '#000' : C.textMuted, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>
+          <Text style={{ color: role ? '#FFFFFF' : C.textMuted, fontSize: 16, fontFamily: 'Jakarta_600SemiBold' }}>
             {t('onboarding.getStarted')}
           </Text>
         </TouchableOpacity>
@@ -167,7 +167,7 @@ export default function Welcome() {
         <TouchableOpacity onPress={() => router.push('/(auth)/login')} style={{ alignItems: 'center', paddingVertical: 8 }}>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular' }}>
             {t('auth.alreadyHaveAccount')}{' '}
-            <Text style={{ color: C.accent, fontFamily: 'Inter_600SemiBold' }}>{t('auth.signIn')}</Text>
+            <Text style={{ color: C.accent, fontFamily: 'Jakarta_600SemiBold' }}>{t('auth.signIn')}</Text>
           </Text>
         </TouchableOpacity>
 
