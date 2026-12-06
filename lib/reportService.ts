@@ -162,6 +162,23 @@ export async function pickPhoto(source: 'camera' | 'library'): Promise<PickedPho
   return { uri: a.uri, ext };
 }
 
+/** Several photos at once from the gallery; the camera adds one per call (call it again for more). */
+export async function pickPhotos(source: 'camera' | 'library'): Promise<PickedPhoto[]> {
+  if (source === 'camera') {
+    const p = await pickPhoto('camera');
+    return p ? [p] : [];
+  }
+  const res = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'], quality: 0.5, allowsMultipleSelection: true, selectionLimit: 20,
+  });
+  if (res.canceled) return [];
+  return res.assets.map((a) => {
+    const m = (a.fileName ?? a.uri).match(/\.([a-zA-Z0-9]+)(?:\?|$)/);
+    const ext = m && ['jpg', 'jpeg', 'png'].includes(m[1].toLowerCase()) ? m[1].toLowerCase() : 'jpg';
+    return { uri: a.uri, ext };
+  });
+}
+
 export async function addEntry(p: {
   jobId: string;
   kind: EntryKind;

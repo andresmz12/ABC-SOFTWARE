@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { C } from '@/constants/theme';
-import { ENTRY_KINDS, addEntry, pickPhoto, type PickedPhoto } from '@/lib/reportService';
+import { ENTRY_KINDS, addEntry, pickPhotos, type PickedPhoto } from '@/lib/reportService';
 import { notify } from '@/lib/dialog';
 import type { EntryKind } from '@/types';
 
@@ -26,17 +26,18 @@ interface Props {
 export default function AddEntryModal({ visible, jobId, es, authorId, authorName, authorRole, defaultKind, onClose, onSaved }: Props) {
   const [kind, setKind] = useState<EntryKind>(defaultKind ?? 'progress');
   const [note, setNote] = useState('');
-  const [photo, setPhoto] = useState<PickedPhoto | null>(null);
+  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
+  const [progress, setProgress] = useState('');
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (visible) { setKind(defaultKind ?? 'progress'); setNote(''); setPhoto(null); }
+    if (visible) { setKind(defaultKind ?? 'progress'); setNote(''); setPhotos([]); setProgress(''); }
   }, [visible, defaultKind]);
 
   const pick = async (source: 'camera' | 'library') => {
     try {
-      const p = await pickPhoto(source);
-      if (p) setPhoto(p);
+      const picked = await pickPhotos(source);
+      if (picked.length) setPhotos((prev) => [...prev, ...picked].slice(0, 40));
     } catch (e: any) {
       notify(
         es ? 'Permiso de cámara' : 'Camera permission',
@@ -48,23 +49,32 @@ export default function AddEntryModal({ visible, jobId, es, authorId, authorName
   };
 
   const save = async () => {
-    if ((kind === 'before' || kind === 'after') && !photo) {
-      notify(es ? 'Toma o elige una foto' : 'Take or choose a photo');
+    if ((kind === 'before' || kind === 'after') && photos.length === 0) {
+      notify(es ? 'Toma o elige al menos una foto' : 'Take or choose at least one photo');
       return;
     }
-    if (!note.trim() && !photo) {
+    if (!note.trim() && photos.length === 0) {
       notify(es ? 'Agrega una foto o una nota' : 'Add a photo or a note');
       return;
     }
     setSaving(true);
     try {
-      await addEntry({ jobId, kind, note, photo, authorId, authorName, authorRole });
+      if (photos.length === 0) {
+        await addEntry({ jobId, kind, note, photo: null, authorId, authorName, authorRole });
+      } else {
+        for (let i = 0; i < photos.length; i++) {
+          setProgress(`${i + 1}/${photos.length}`);
+          // the note goes with the first photo only
+          await addEntry({ jobId, kind, note: i === 0 ? note : '', photo: photos[i], authorId, authorName, authorRole });
+        }
+      }
       onSaved();
       onClose();
     } catch (e: any) {
       notify(es ? 'No se pudo guardar' : 'Could not save', e.message);
     } finally {
       setSaving(false);
+      setProgress('');
     }
   };
 
@@ -93,26 +103,34 @@ export default function AddEntryModal({ visible, jobId, es, authorId, authorName
               })}
             </ScrollView>
 
-            {photo ? (
-              <View style={{ marginBottom: 12 }}>
-                <Image source={{ uri: photo.uri }} style={{ width: '100%', height: 200, borderRadius: 12 }} resizeMode="cover" />
-                <TouchableOpacity onPress={() => setPhoto(null)} style={{ position: 'absolute', top: 8, right: 8, backgroundColor: 'rgba(0,0,0,0.55)', borderRadius: 14, padding: 6 }}>
-                  <Feather name="x" size={16} color="#FFF" />
-                </TouchableOpacity>
+            {photos.length > 0 && (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+                {photos.map((ph, i) => (
+                  <View key={`${ph.uri}-${i}`} style={{ width: 88, height: 88 }}>
+                    <Image source={{ uri: ph.uri }} style={{ width: 88, height: 88, borderRadius: 10 }} resizeMode="cover" />
+                    <TouchableOpacity onPress={() => setPhotos((prev) => prev.filter((_, k) => k !== i))} style={{ position: 'absolute', top: 4, right: 4, backgroundColor: 'rgba(0,0,0,0.55)', borderRadius: 12, padding: 4 }}>
+                      <Feather name="x" size={12} color="#FFF" />
+                    </TouchableOpacity>
+                  </View>
+                ))}
               </View>
-            ) : (
-              <View style={{ flexDirection: 'row', gap: 10, marginBottom: 12 }}>
-                {Platform.OS !== 'web' && (
-                  <TouchableOpacity onPress={() => pick('camera')} style={{ flex: 1, alignItems: 'center', paddingVertical: 16, borderRadius: 12, borderWidth: 1, borderColor: C.accent, borderStyle: 'dashed' }}>
-                    <Feather name="camera" size={20} color={C.accent} />
-                    <Text style={{ color: C.accent, fontSize: 13, fontFamily: F.s, marginTop: 4 }}>{es ? 'Tomar foto' : 'Take photo'}</Text>
-                  </TouchableOpacity>
-                )}
-                <TouchableOpacity onPress={() => pick('library')} style={{ flex: 1, alignItems: 'center', paddingVertical: 16, borderRadius: 12, borderWidth: 1, borderColor: C.line, borderStyle: 'dashed' }}>
-                  <Feather name="image" size={20} color={C.textSecondary} />
-                  <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: F.s, marginTop: 4 }}>{es ? 'Galería' : 'Gallery'}</Text>
+            )}
+            <View style={{ flexDirection: 'row', gap: 10, marginBottom: 12 }}>
+              {Platform.OS !== 'web' && (
+                <TouchableOpacity onPress={() => pick('camera')} style={{ flex: 1, alignItems: 'center', paddingVertical: 14, borderRadius: 12, borderWidth: 1, borderColor: C.accent, borderStyle: 'dashed' }}>
+                  <Feather name="camera" size={20} color={C.accent} />
+                  <Text style={{ color: C.accent, fontSize: 13, fontFamily: F.s, marginTop: 4 }}>{photos.length ? (es ? 'Otra foto' : 'Another photo') : (es ? 'Tomar foto' : 'Take photo')}</Text>
                 </TouchableOpacity>
-              </View>
+              )}
+              <TouchableOpacity onPress={() => pick('library')} style={{ flex: 1, alignItems: 'center', paddingVertical: 14, borderRadius: 12, borderWidth: 1, borderColor: C.line, borderStyle: 'dashed' }}>
+                <Feather name="image" size={20} color={C.textSecondary} />
+                <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: F.s, marginTop: 4 }}>{es ? 'Galería (varias)' : 'Gallery (many)'}</Text>
+              </TouchableOpacity>
+            </View>
+            {photos.length > 0 && (
+              <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: F.r, marginBottom: 10 }}>
+                {es ? `${photos.length} foto(s) seleccionada(s)` : `${photos.length} photo(s) selected`}
+              </Text>
             )}
 
             <TextInput
@@ -123,7 +141,7 @@ export default function AddEntryModal({ visible, jobId, es, authorId, authorName
             />
 
             <TouchableOpacity onPress={save} disabled={saving} style={{ backgroundColor: C.accent, borderRadius: 12, paddingVertical: 14, alignItems: 'center', opacity: saving ? 0.6 : 1 }}>
-              {saving ? <ActivityIndicator color="#FFF" /> : <Text style={{ color: '#FFF', fontFamily: F.s, fontSize: 15 }}>{es ? 'Guardar' : 'Save'}</Text>}
+              {saving ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><ActivityIndicator color="#FFF" /><Text style={{ color: '#FFF', fontFamily: F.s }}>{progress}</Text></View> : <Text style={{ color: '#FFF', fontFamily: F.s, fontSize: 15 }}>{photos.length > 1 ? (es ? `Guardar ${photos.length} fotos` : `Save ${photos.length} photos`) : (es ? 'Guardar' : 'Save')}</Text>}
             </TouchableOpacity>
           </ScrollView>
         </View>
