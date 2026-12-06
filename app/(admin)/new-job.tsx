@@ -98,6 +98,8 @@ export default function AdminNewJobScreen() {
 
   // Form state
   const [client, setClient] = useState<ClientOption | null>(null);
+  const [mode, setMode] = useState<'nearby' | 'direct'>('nearby');
+  const [sendingNearby, setSendingNearby] = useState(false);
   const [serviceType, setServiceType] = useState<'commercial' | 'residential'>('commercial');
   const [country, setCountry] = useState<'usa' | 'colombia'>('usa');
   const [city, setCity] = useState('');
@@ -288,13 +290,15 @@ export default function AdminNewJobScreen() {
           budget_cop:       isCop && budget ? Number(budget) : null,
           description:     description.trim() || null,
           status:          'open',
+          ...(mode === 'direct' ? { broadcast: false } : {}),
         })
         .select('id')
         .single();
       if (insErr) throw insErr;
       setCreatedJobId(data.id);
       setCreatedClientId(client.id);
-      logAdminAction('create_job', 'job', data.id, { client_id: client.id, service_type: serviceType, country });
+      if (mode === 'direct') openProviderPicker();
+      logAdminAction('create_job', 'job', data.id, { client_id: client.id, service_type: serviceType, country, mode });
     } catch (e: any) {
       console.error('[AdminNewJob] create error', e);
       setError(e.message ?? 'Unknown error');
@@ -344,7 +348,9 @@ export default function AdminNewJobScreen() {
             <Feather name="check-circle" size={36} color={C.success} />
           </View>
           <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: 'Inter_700Bold', textAlign: 'center', marginBottom: 8 }}>
-            {es ? 'Trabajo publicado como ABIERTO' : 'Job published as OPEN'}
+            {mode === 'direct'
+              ? (es ? 'Trabajo creado sin avisar a nadie' : 'Job created, nobody alerted')
+              : (es ? 'Trabajo publicado como ABIERTO' : 'Job published as OPEN')}
           </Text>
           <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular', textAlign: 'center', marginBottom: 32, lineHeight: 20 }}>
             {es ? '¿Deseas asignar un proveedor ahora?' : 'Do you want to assign a provider now?'}
@@ -359,6 +365,24 @@ export default function AdminNewJobScreen() {
               {es ? 'Asignar Proveedor' : 'Assign Provider'}
             </Text>
           </TouchableOpacity>
+          {mode === 'direct' && (
+            <TouchableOpacity
+              disabled={sendingNearby}
+              onPress={async () => {
+                setSendingNearby(true);
+                const { error: e } = await supabase.from('job_requests').update({ broadcast: true }).eq('id', createdJobId);
+                setSendingNearby(false);
+                if (e) { setAssignError(e.message); return; }
+                router.replace({ pathname: '/(admin)/job-detail', params: { jobId: createdJobId } } as any);
+              }}
+              style={{ width: '100%', height: 52, borderRadius: 12, borderWidth: 1, borderColor: C.accent2, alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}
+              activeOpacity={0.85}
+            >
+              <Text style={{ color: C.accent2, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
+                {sendingNearby ? '…' : (es ? 'Mejor avisar a cercanos' : 'Alert nearby instead')}
+              </Text>
+            </TouchableOpacity>
+          )}
           <TouchableOpacity
             onPress={() => router.replace({ pathname: '/(admin)/job-detail', params: { jobId: createdJobId } } as any)}
             style={{ width: '100%', height: 52, borderRadius: 12, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}
@@ -491,6 +515,23 @@ export default function AdminNewJobScreen() {
             </Text>
             <Feather name="chevron-down" size={16} color={C.textMuted} style={{ marginLeft: 8 }} />
           </TouchableOpacity>
+        </Field>
+
+        {/* Delivery mode */}
+        <Field label={es ? 'Envío del trabajo *' : 'Job delivery *'}>
+          <ToggleGroup
+            options={[
+              { key: 'nearby', label: es ? 'Avisar a cercanos' : 'Alert nearby' },
+              { key: 'direct', label: es ? 'Asignar a uno' : 'Assign directly' },
+            ]}
+            value={mode}
+            onChange={setMode}
+          />
+          <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
+            {mode === 'nearby'
+              ? (es ? 'Los proveedores de la zona reciben aviso y pueden ofertar.' : 'Providers in the area are alerted and can bid.')
+              : (es ? 'No se avisa a nadie: eliges el proveedor al crear.' : 'Nobody is alerted: you pick the provider on creation.')}
+          </Text>
         </Field>
 
         {/* Service type */}

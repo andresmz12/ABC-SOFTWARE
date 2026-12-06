@@ -93,6 +93,8 @@ export const useAuthStore = create<AuthState>((set) => ({
           session,
           loading: false,
         });
+        // Keep the phone's push token current when a saved session is restored.
+        import('@/lib/notifications').then((m) => m.registerAndSavePushToken(uid)).catch(() => {});
       } else {
         settle({ loading: false });
       }

@@ -65,7 +65,8 @@ export async function fetchOpenJobsForProvider(
     throw error;
   }
 
-  const rawRows = data ?? [];
+  // Jobs an admin created for direct assignment (broadcast = false) stay out of the feed.
+  const rawRows = (data ?? []).filter((j: any) => j.broadcast !== false);
   // PAGE_SIZE+1 means more rows exist beyond this page; trim to PAGE_SIZE.
   const hasMore = rawRows.length > PAGE_SIZE;
   const jobs = hasMore ? rawRows.slice(0, PAGE_SIZE) : rawRows;
