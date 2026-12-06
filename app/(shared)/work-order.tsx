@@ -30,6 +30,8 @@ interface WODetail {
   client_signature: string | null;
   provider_signature: string | null;
   client_signed_at: string | null;
+  agreed_usd?: number | null;
+  agreed_cop?: number | null;
   provider_signed_at: string | null;
   created_at: string;
   job: {
@@ -451,10 +453,7 @@ export default function WorkOrderScreen() {
         .single();
       const bothSigned = !!freshWo?.provider_signature && !!freshWo?.client_signature;
 
-      if (bothSigned) {
-        await supabase.from('work_orders').update({ status: 'signed' }).eq('id', wo.id);
-        await supabase.from('job_requests').update({ status: 'in_progress' }).eq('id', wo.job_request_id);
-      }
+      // The database flips the order to 'signed' and the job to 'in_progress' on its own.
 
       // Notify other party
       const otherUserId = isClient ? wo.provider_id : wo.client_id;
@@ -570,11 +569,9 @@ export default function WorkOrderScreen() {
     const scheduledDate = wo.job?.scheduled_date
       ? new Date(wo.job.scheduled_date + 'T12:00:00').toLocaleDateString(es ? 'es-CO' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
       : '—';
-    const budgetStr = wo.job?.budget_usd
-      ? formatUSD(wo.job.budget_usd)
-      : wo.job?.budget_cop
-      ? formatCOP(wo.job.budget_cop)
-      : '—';
+    const agreedUsd = wo.agreed_usd ?? wo.job?.budget_usd;
+    const agreedCop = wo.agreed_cop ?? wo.job?.budget_cop;
+    const budgetStr = agreedUsd ? formatUSD(agreedUsd) : agreedCop ? formatCOP(agreedCop) : '—';
     const clientSig = wo.client_signature
       ? `✓ ${es ? 'Firmado' : 'Signed'} — ${wo.client_signed_at ? new Date(wo.client_signed_at).toLocaleString() : ''}`
       : (es ? 'Pendiente' : 'Pending');
@@ -661,10 +658,10 @@ export default function WorkOrderScreen() {
     });
   };
 
-  const budget = wo.job?.budget_usd
-    ? formatUSD(wo.job.budget_usd)
-    : wo.job?.budget_cop
-    ? formatCOP(wo.job.budget_cop)
+  const budget = (wo.agreed_usd ?? wo.job?.budget_usd)
+    ? formatUSD((wo.agreed_usd ?? wo.job?.budget_usd) as number)
+    : (wo.agreed_cop ?? wo.job?.budget_cop)
+    ? formatCOP((wo.agreed_cop ?? wo.job?.budget_cop) as number)
     : null;
 
   const statusColor: Record<string, string> = {

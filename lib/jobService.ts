@@ -166,47 +166,29 @@ export async function acceptBid(applicationId: string, jobRequestId: string): Pr
   const { provider_id } = appRes.data;
   const { service_type, city, country, client_id } = jobDetailsRes.data;
 
-  // ── Create Work Order ────────────────────────────────────────────────────────
+  // ── Work order ───────────────────────────────────────────────────────────────
+  // The database creates it (with the agreed price) the moment the application is
+  // accepted. Here we just look it up to email both parties.
   if (client_id) {
     try {
-      const { data: woNumberData, error: rpcErr } = await supabase.rpc('generate_wo_number');
-      if (!rpcErr && woNumberData) {
-        const { data: woData, error: woErr } = await supabase
-          .from('work_orders')
-          .insert({
-            wo_number: woNumberData,
-            job_request_id: jobRequestId,
-            client_id,
-            provider_id,
-            country: country ?? null,
-            status: 'pending_signatures',
-          })
-          .select('id, wo_number')
-          .single();
-        if (woErr) {
-          console.error('[acceptBid] work_order insert failed:', woErr);
-        } else if (woData) {
-          // Notify both parties to sign (fire-and-forget)
-          const { data: sessionData } = await supabase.auth.getSession();
-          const token = sessionData?.session?.access_token;
-          if (token) {
-            supabase.functions.invoke('send-email', {
-              body: {
-                type: 'wo_created',
-                data: {
-                  work_order_id: woData.id,
-                  wo_number: woData.wo_number,
-                  job_request_id: jobRequestId,
-                  client_id,
-                  provider_id,
-                },
-              },
-            }).catch((e: unknown) => console.warn('[acceptBid] wo_created email failed:', e));
-          }
-        }
+      const { data: woData } = await supabase
+        .from('work_orders')
+        .select('id, wo_number')
+        .eq('job_request_id', jobRequestId)
+        .neq('status', 'cancelled')
+        .maybeSingle();
+      if (woData) {
+        supabase.functions.invoke('send-email', {
+          body: {
+            type: 'wo_created',
+            data: { work_order_id: woData.id, wo_number: woData.wo_number, job_request_id: jobRequestId, client_id, provider_id },
+          },
+        }).catch((e: unknown) => console.warn('[acceptBid] wo_created email failed:', e));
+      } else {
+        console.error('[acceptBid] no work order found after accept — is migration 041 applied?');
       }
     } catch (e) {
-      console.warn('[acceptBid] work_order creation error:', e);
+      console.warn('[acceptBid] work_order lookup error:', e);
     }
   }
   const cityEn = city ? ` in ${city}` : '';
@@ -435,15 +417,7 @@ export async function adminAssignJob(
   const { error: jobErr } = await supabase.from('job_requests').update({ status: 'accepted' }).eq('id', jobRequestId);
   if (jobErr) throw jobErr;
 
-  // Create WO
-  const { data: woNumber } = await supabase.rpc('generate_wo_number');
-  if (woNumber) {
-    const { error: woErr } = await supabase.from('work_orders').insert({
-      wo_number: woNumber, job_request_id: jobRequestId, client_id: clientId,
-      provider_id: providerId, country, status: 'pending_signatures', created_by_admin: true,
-    });
-    if (woErr) console.warn('[adminAssignJob] WO insert:', woErr.message);
-  }
+  // The work order is created by the database when the application becomes accepted.
 
   const { error: notifErr } = await supabase.from('notifications').insert([
     { user_id: providerId, title_en: 'Job Assigned to You', title_es: 'Trabajo Asignado', body_en: 'An administrator assigned a job to you. Please sign the work order.', body_es: 'Un administrador te asignó un trabajo. Por favor firma la orden de trabajo.', type: 'admin_assigned', read: false },
@@ -478,15 +452,7 @@ export async function adminReassignJob(
   );
   if (upsertErr) throw upsertErr;
 
-  // Create WO for new provider
-  const { data: woNumber } = await supabase.rpc('generate_wo_number');
-  if (woNumber) {
-    const { error: woErr } = await supabase.from('work_orders').insert({
-      wo_number: woNumber, job_request_id: jobRequestId, client_id: clientId,
-      provider_id: newProviderId, country, status: 'pending_signatures', created_by_admin: true,
-    });
-    if (woErr) console.warn('[adminReassignJob] WO insert:', woErr.message);
-  }
+  // The new work order is created by the database when the new application is accepted.
 
   const { error: notifErr } = await supabase.from('notifications').insert([
     { user_id: oldProviderId, title_en: 'Job Removed from Your Queue', title_es: 'Trabajo Reasignado', body_en: 'A job assigned to you was reassigned by an administrator.', body_es: 'Un trabajo que tenías asignado fue reasignado por un administrador.', type: 'admin_reassigned', read: false },
@@ -506,9 +472,15 @@ export async function adminCreateWorkOrder(
 ): Promise<{ id: string; wo_number: string }> {
   const { data: woNumber, error: rpcErr } = await supabase.rpc('generate_wo_number');
   if (rpcErr || !woNumber) throw rpcErr ?? new Error('Failed to generate WO number');
+  const [{ data: jobRow }, { data: appRow }] = await Promise.all([
+    supabase.from('job_requests').select('budget_usd, budget_cop').eq('id', jobRequestId).maybeSingle(),
+    supabase.from('job_applications').select('bid_amount_usd, bid_amount_cop').eq('job_request_id', jobRequestId).eq('provider_id', providerId).maybeSingle(),
+  ]);
   const { data, error } = await supabase.from('work_orders').insert({
     wo_number: woNumber, job_request_id: jobRequestId, client_id: clientId,
     provider_id: providerId, country, status: 'pending_signatures', created_by_admin: true,
+    agreed_usd: appRow?.bid_amount_usd ?? jobRow?.budget_usd ?? null,
+    agreed_cop: appRow?.bid_amount_cop ?? jobRow?.budget_cop ?? null,
   }).select('id, wo_number').single();
   if (error) throw error;
   logAdminAction('create_work_order', 'work_order', (data as any).id, { job_request_id: jobRequestId, provider_id: providerId });
