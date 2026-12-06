@@ -99,7 +99,6 @@ export default function AdminNewJobScreen() {
   // Form state
   const [client, setClient] = useState<ClientOption | null>(null);
   const [mode, setMode] = useState<'nearby' | 'direct'>('nearby');
-  const [sendingNearby, setSendingNearby] = useState(false);
   const [serviceType, setServiceType] = useState<'commercial' | 'residential'>('commercial');
   const [country, setCountry] = useState<'usa' | 'colombia'>('usa');
   const [city, setCity] = useState('');
@@ -365,24 +364,6 @@ export default function AdminNewJobScreen() {
               {es ? 'Asignar Proveedor' : 'Assign Provider'}
             </Text>
           </TouchableOpacity>
-          {mode === 'direct' && (
-            <TouchableOpacity
-              disabled={sendingNearby}
-              onPress={async () => {
-                setSendingNearby(true);
-                const { error: e } = await supabase.from('job_requests').update({ broadcast: true }).eq('id', createdJobId);
-                setSendingNearby(false);
-                if (e) { setAssignError(e.message); return; }
-                router.replace({ pathname: '/(admin)/job-detail', params: { jobId: createdJobId } } as any);
-              }}
-              style={{ width: '100%', height: 52, borderRadius: 12, borderWidth: 1, borderColor: C.accent2, alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}
-              activeOpacity={0.85}
-            >
-              <Text style={{ color: C.accent2, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>
-                {sendingNearby ? '…' : (es ? 'Mejor avisar a cercanos' : 'Alert nearby instead')}
-              </Text>
-            </TouchableOpacity>
-          )}
           <TouchableOpacity
             onPress={() => router.replace({ pathname: '/(admin)/job-detail', params: { jobId: createdJobId } } as any)}
             style={{ width: '100%', height: 52, borderRadius: 12, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' }}

@@ -63,11 +63,13 @@ export default function EmployeeJob() {
     async () => { try { await deleteEntry(e); load(); } catch (err: any) { notify('Error', err.message); } },
   );
 
-  const quick: { kind: EntryKind; icon: string; en: string; es: string; color: string }[] = [
-    { kind: 'before',   icon: 'sunrise',       en: 'Before',  es: 'Antes',   color: '#3B82F6' },
-    { kind: 'progress', icon: 'activity',      en: 'Progress', es: 'Durante', color: '#0077B6' },
-    { kind: 'after',    icon: 'check-circle',  en: 'After',   es: 'Después', color: '#06D6A0' },
-    { kind: 'issue',    icon: 'alert-triangle', en: 'Issue',   es: 'Problema', color: '#EF476F' },
+  const photoCount = (k: EntryKind) => entries.filter((e) => e.kind === k && !!e.photo_path).length;
+  const beforeDone = photoCount('before') > 0;
+  const afterDone = photoCount('after') > 0;
+  const steps = [
+    { kind: 'before' as EntryKind,   icon: 'sunrise',      en: 'Before photos',  es: 'Fotos de antes',   color: '#3B82F6', count: photoCount('before'),   done: beforeDone, locked: false, current: !beforeDone, optional: false },
+    { kind: 'progress' as EntryKind, icon: 'activity',     en: 'During the job', es: 'Durante el trabajo', color: '#0077B6', count: photoCount('progress'), done: photoCount('progress') > 0, locked: !beforeDone, current: false, optional: true },
+    { kind: 'after' as EntryKind,    icon: 'check-circle', en: 'After photos',   es: 'Fotos de después', color: '#06D6A0', count: photoCount('after'),    done: afterDone, locked: !beforeDone, current: beforeDone && !afterDone, optional: false },
   ];
 
   const mine = entries.filter((e) => e.author_id === user?.id);
@@ -110,16 +112,58 @@ export default function EmployeeJob() {
           ) : canWork ? (
             <>
               <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 15, marginBottom: 10 }}>
-                {es ? 'Subir al reporte' : 'Add to the report'}
+                {es ? 'Pasos del trabajo' : 'Job steps'}
               </Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 20 }}>
-                {quick.map((q) => (
+              {steps.map((st, i) => {
+                const locked_ = st.locked;
+                return (
+                  <TouchableOpacity
+                    key={st.kind} disabled={locked_} onPress={() => setAdding(st.kind)} activeOpacity={0.85}
+                    style={{
+                      flexDirection: 'row', alignItems: 'center', backgroundColor: C.surface, borderRadius: 14, borderWidth: 1,
+                      borderColor: st.done ? C.success : st.current ? st.color : C.line, padding: 14, marginBottom: 10, opacity: locked_ ? 0.5 : 1,
+                    }}
+                  >
+                    <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: st.done ? `${C.success}20` : `${st.color}20`, alignItems: 'center', justifyContent: 'center', marginRight: 12 }}>
+                      <Feather name={(st.done ? 'check' : st.icon) as any} size={18} color={st.done ? C.success : st.color} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 14 }}>{i + 1}. {es ? st.es : st.en}</Text>
+                      <Text style={{ color: C.textMuted, fontFamily: F.r, fontSize: 12, marginTop: 2 }}>
+                        {locked_
+                          ? (es ? 'Primero sube las fotos de antes' : 'Upload the before photos first')
+                          : st.done
+                          ? (es ? `${st.count} foto(s) subida(s) — toca para agregar más` : `${st.count} photo(s) uploaded — tap to add more`)
+                          : st.optional
+                          ? (es ? 'Opcional' : 'Optional')
+                          : (es ? 'Requerido — toca para subir' : 'Required — tap to upload')}
+                      </Text>
+                    </View>
+                    {!locked_ && <Feather name="camera" size={18} color={st.color} />}
+                  </TouchableOpacity>
+                );
+              })}
+              {beforeDone && afterDone && (
+                <View style={{ backgroundColor: `${C.success}18`, borderRadius: 12, padding: 12, marginBottom: 10 }}>
+                  <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 13 }}>
+                    {es ? '¡Listo! Antes y después subidos.' : 'Done! Before and after uploaded.'}
+                  </Text>
+                  <Text style={{ color: C.textSecondary, fontFamily: F.r, fontSize: 12, marginTop: 2 }}>
+                    {es ? 'Tu empresa revisa y envía el reporte en PDF con las fotos de antes y después.' : 'Your company reviews it and sends the PDF report with the before and after photos.'}
+                  </Text>
+                </View>
+              )}
+              <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
+                {([
+                  { kind: 'issue' as EntryKind, icon: 'alert-triangle', en: 'Report an issue', es: 'Reportar un problema', color: '#EF476F' },
+                  { kind: 'note' as EntryKind, icon: 'file-text', en: 'Add a note', es: 'Agregar nota', color: '#9AAAB8' },
+                ]).map((q) => (
                   <TouchableOpacity
                     key={q.kind} onPress={() => setAdding(q.kind)} activeOpacity={0.85}
-                    style={{ width: '48%', backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, paddingVertical: 16, alignItems: 'center' }}
+                    style={{ flex: 1, backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, paddingVertical: 12, alignItems: 'center' }}
                   >
-                    <Feather name={q.icon as any} size={22} color={q.color} />
-                    <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 14, marginTop: 6 }}>{es ? q.es : q.en}</Text>
+                    <Feather name={q.icon as any} size={18} color={q.color} />
+                    <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 12, marginTop: 4 }}>{es ? q.es : q.en}</Text>
                   </TouchableOpacity>
                 ))}
               </View>

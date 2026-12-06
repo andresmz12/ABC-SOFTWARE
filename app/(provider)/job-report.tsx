@@ -110,6 +110,8 @@ export default function JobReportScreen() {
         if (summary.trim() !== (report.summary ?? '')) await saveSummary(report.id, summary);
         await submitReport(report.id);
         summaryDirty.current = false;
+        // The system builds the PDF (before/after comparison included) as soon as the report is sent.
+        generateReportPdf(jobId, lang === 'es' ? 'es' : 'en').catch(() => {});
         await load();
       }),
     );

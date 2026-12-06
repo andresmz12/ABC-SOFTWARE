@@ -48,6 +48,10 @@ export default function AddEntryModal({ visible, jobId, es, authorId, authorName
   };
 
   const save = async () => {
+    if ((kind === 'before' || kind === 'after') && !photo) {
+      notify(es ? 'Toma o elige una foto' : 'Take or choose a photo');
+      return;
+    }
     if (!note.trim() && !photo) {
       notify(es ? 'Agrega una foto o una nota' : 'Add a photo or a note');
       return;

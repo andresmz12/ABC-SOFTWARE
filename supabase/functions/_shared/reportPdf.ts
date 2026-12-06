@@ -27,14 +27,14 @@ export type ReportData = {
 const T = {
   en: {
     title: 'JOB REPORT', provider: 'Provider', job: 'Job', address: 'Address', date: 'Scheduled', completed: 'Completed',
-    team: 'Team on site', summary: 'Work summary', noSummary: 'No summary provided.', activity: 'Activity & photos',
+    team: 'Team on site', summary: 'Work summary', noSummary: 'No summary provided.', activity: 'Activity & photos', compare: 'Before & after',
     page: 'Page', of: 'of', unavailable: '[image unavailable]', generated: 'Generated',
     kinds: { before: 'BEFORE', progress: 'IN PROGRESS', after: 'AFTER', note: 'NOTE', issue: 'ISSUE' },
     ref: 'Report',
   },
   es: {
     title: 'REPORTE DE TRABAJO', provider: 'Proveedor', job: 'Trabajo', address: 'Dirección', date: 'Programado', completed: 'Completado',
-    team: 'Equipo en sitio', summary: 'Resumen del trabajo', noSummary: 'Sin resumen.', activity: 'Actividad y fotos',
+    team: 'Equipo en sitio', summary: 'Resumen del trabajo', noSummary: 'Sin resumen.', activity: 'Actividad y fotos', compare: 'Antes y después',
     page: 'Página', of: 'de', unavailable: '[imagen no disponible]', generated: 'Generado',
     kinds: { before: 'ANTES', progress: 'DURANTE', after: 'DESPUÉS', note: 'NOTA', issue: 'PROBLEMA' },
     ref: 'Reporte',
@@ -137,10 +137,52 @@ export async function buildReportPdf(lib: any, d: ReportData): Promise<Uint8Arra
   if (d.team.length) { heading(t.team); text(d.team.join(', '), { gap: 12 }); }
   heading(t.summary);
   text(d.summary?.trim() || t.noSummary, { color: d.summary?.trim() ? ink : grey, gap: 14 });
-  heading(t.activity);
+
+  // ── Before / after comparison (paired side by side) ───────────────────────
+  const withImg = (k: string) => d.entries
+    .filter((e) => e.kind === k && e.image)
+    .sort((x, y) => x.created_at.localeCompare(y.created_at));
+  const befores = withImg('before'), afters = withImg('after');
+  const pairs = Math.min(befores.length, afters.length);
+  const paired = new Set<ReportEntry>();
+  if (pairs > 0) {
+    heading(t.compare);
+    const colW = (CW - 14) / 2, maxH = 190;
+    const embed = async (e: ReportEntry) => {
+      try {
+        const b = e.image!.bytes;
+        const im = b[0] === 0x89 && b[1] === 0x50 ? await pdf.embedPng(b) : await pdf.embedJpg(b);
+        const sc = Math.min(colW / im.width, maxH / im.height, 1);
+        return { im, w: im.width * sc, h: im.height * sc };
+      } catch (_err) { return null; }
+    };
+    for (let i = 0; i < pairs; i++) {
+      const [L, R] = [await embed(befores[i]), await embed(afters[i])];
+      if (!L || !R) continue;
+      paired.add(befores[i]); paired.add(afters[i]);
+      const rowH = Math.max(L.h, R.h);
+      ensure(rowH + 40);
+      page.drawText(clean(t.kinds.before), { x: M, y: y - 9, size: 8, font: bold, color: navy });
+      page.drawText(clean(t.kinds.after), { x: M + colW + 14, y: y - 9, size: 8, font: bold, color: rgb(0.02, 0.6, 0.4) });
+      y -= 14;
+      page.drawImage(L.im, { x: M, y: y - L.h, width: L.w, height: L.h });
+      page.drawImage(R.im, { x: M + colW + 14, y: y - R.h, width: R.w, height: R.h });
+      y -= rowH + 8;
+      for (const [e, x] of [[befores[i], M], [afters[i], M + colW + 14]] as [ReportEntry, number][]) {
+        if (e.note?.trim()) {
+          const ln = wrap(e.note, font, 8.5, colW)[0] ?? '';
+          page.drawText(ln, { x, y: y - 8, size: 8.5, font, color: grey });
+        }
+      }
+      y -= 18;
+    }
+    y -= 6;
+  }
+
+  if (d.entries.some((e) => !paired.has(e))) { ensure(150); heading(t.activity); }
 
   // ── Entries ────────────────────────────────────────────────────────────────
-  const entries = [...d.entries].sort((a, b) =>
+  const entries = d.entries.filter((e) => !paired.has(e)).sort((a, b) =>
     (KIND_ORDER[a.kind] - KIND_ORDER[b.kind]) || a.created_at.localeCompare(b.created_at));
 
   for (const e of entries) {

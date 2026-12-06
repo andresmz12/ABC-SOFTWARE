@@ -81,6 +81,9 @@ function WOCard({ wo, es, onPress }: { wo: WORow; es: boolean; onPress: () => vo
   const color = STATUS_COLOR[wo.status] ?? C.textMuted;
   const label = STATUS_LABEL[wo.status]?.[es ? 1 : 0] ?? wo.status;
   const date = new Date(wo.created_at).toLocaleDateString(es ? 'es-CO' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const daysWaiting = Math.floor((Date.now() - new Date(wo.created_at).getTime()) / 86400000);
+  const overdue = wo.status === 'pending_signatures' && daysWaiting >= 1;
+  const missing = [!wo.client_signature && (es ? 'cliente' : 'client'), !wo.provider_signature && (es ? 'proveedor' : 'provider')].filter(Boolean).join(' / ');
 
   return (
     <TouchableOpacity
@@ -89,7 +92,7 @@ function WOCard({ wo, es, onPress }: { wo: WORow; es: boolean; onPress: () => vo
       style={{
         backgroundColor: C.surface, borderRadius: 16,
         borderWidth: 1, borderColor: C.line,
-        borderLeftWidth: 3, borderLeftColor: color,
+        borderLeftWidth: 3, borderLeftColor: overdue ? C.danger : color,
         padding: 14, marginBottom: 10,
         flexDirection: 'row', alignItems: 'center',
       }}
@@ -110,6 +113,14 @@ function WOCard({ wo, es, onPress }: { wo: WORow; es: boolean; onPress: () => vo
           {wo.job_type === 'commercial' ? (es ? 'Comercial' : 'Commercial') : (es ? 'Residencial' : 'Residential')}
           {wo.job_city ? `  ·  ${wo.job_city}` : ''}  ·  {date}
         </Text>
+        {overdue && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6, backgroundColor: `${C.danger}15`, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4, alignSelf: 'flex-start' }}>
+            <Feather name="alert-triangle" size={12} color={C.danger} />
+            <Text style={{ color: C.danger, fontSize: 11, fontFamily: 'Inter_600SemiBold' }}>
+              {es ? `Sin firmar hace ${daysWaiting} d — falta: ${missing}` : `Unsigned for ${daysWaiting} d — missing: ${missing}`}
+            </Text>
+          </View>
+        )}
         {/* Signature indicators */}
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
