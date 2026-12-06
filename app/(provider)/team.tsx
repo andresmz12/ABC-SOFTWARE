@@ -170,9 +170,9 @@ export default function Team() {
           <View style={{ backgroundColor: C.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 32 }}>
             <Text style={{ color: C.textPrimary, fontSize: 18, fontFamily: F.b, marginBottom: 14 }}>{es ? 'Nuevo empleado' : 'New employee'}</Text>
             <ScrollView keyboardShouldPersistTaps="handled">
-              <TextInput style={input} placeholder={es ? 'Nombre completo' : 'Full name'} placeholderTextColor={C.textMuted} value={form.name} onChangeText={(v) => setForm((f) => ({ ...f, name: v }))} />
-              <TextInput style={input} placeholder={es ? 'Correo (será su usuario)' : 'Email (their username)'} placeholderTextColor={C.textMuted} autoCapitalize="none" keyboardType="email-address" value={form.email} onChangeText={(v) => setForm((f) => ({ ...f, email: v }))} />
-              <TextInput style={input} placeholder={es ? 'Teléfono (opcional)' : 'Phone (optional)'} placeholderTextColor={C.textMuted} keyboardType="phone-pad" value={form.phone} onChangeText={(v) => setForm((f) => ({ ...f, phone: v }))} />
+              <TextInput style={input} placeholderTextColor={C.textMuted} value={form.name} onChangeText={(v) => setForm((f) => ({ ...f, name: v }))} />
+              <TextInput style={input} placeholderTextColor={C.textMuted} autoCapitalize="none" keyboardType="email-address" value={form.email} onChangeText={(v) => setForm((f) => ({ ...f, email: v }))} />
+              <TextInput style={input} placeholderTextColor={C.textMuted} keyboardType="phone-pad" value={form.phone} onChangeText={(v) => setForm((f) => ({ ...f, phone: v }))} />
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                 <TextInput style={[input, { flex: 1, marginBottom: 0 }]} autoCapitalize="none" value={form.password} onChangeText={(v) => setForm((f) => ({ ...f, password: v }))} />
                 <TouchableOpacity onPress={() => setForm((f) => ({ ...f, password: generatePassword() }))} style={{ padding: 10 }}>

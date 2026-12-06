@@ -69,7 +69,7 @@ export default function EmployeeProfile() {
         <Text style={{ color: C.textPrimary, fontSize: 14, fontFamily: F.s, marginBottom: 10 }}>{es ? 'Cambiar contraseña' : 'Change password'}</Text>
         <TextInput
           value={pw} onChangeText={setPw} secureTextEntry autoCapitalize="none"
-          placeholder={es ? 'Nueva contraseña (mín. 8)' : 'New password (min. 8)'} placeholderTextColor={C.textMuted}
+ placeholderTextColor={C.textMuted}
           style={{ borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 12, color: C.textPrimary, fontFamily: F.r, marginBottom: 10 }}
         />
         <TouchableOpacity onPress={changePassword} disabled={saving} style={{ backgroundColor: C.accent, borderRadius: 10, paddingVertical: 12, alignItems: 'center', opacity: saving ? 0.6 : 1 }}>

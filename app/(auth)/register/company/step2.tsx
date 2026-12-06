@@ -6,6 +6,7 @@ import { Feather } from '@expo/vector-icons';
 import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
 import { C } from '@/constants/theme';
+import { useLang } from '@/context/LanguageContext';
 import { useRegistrationStore } from '@/store/registrationStore';
 import { getStateList } from '@/lib/locations';
 
@@ -21,6 +22,8 @@ export default function CompanyStep2() {
   const params = useLocalSearchParams<Record<string, string>>();
   const country = params.country ?? 'usa';
   const isColombia = country === 'colombia';
+  const { lang } = useLang();
+  const es = lang === 'es';
   const { mergeFormData } = useRegistrationStore();
   const [serviceType, setServiceType] = useState('both');
   const [selected, setSelected] = useState<string[]>([]);
@@ -43,22 +46,22 @@ export default function CompanyStep2() {
         <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: insets.top + 8, paddingBottom: 8 }}>
           <Feather name="chevron-left" size={20} color={C.textPrimary} />
           <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_400Regular', marginLeft: 4 }}>
-            {isColombia ? 'Atrás' : 'Back'}
+            {es ? 'Atrás' : 'Back'}
           </Text>
         </TouchableOpacity>
 
         <View style={{ paddingTop: 8, paddingBottom: 24 }}>
           <StepProgressBar current={2} total={4} />
           <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
-            {isColombia ? 'Cobertura de Servicios' : 'Service Coverage'}
+            {es ? 'Cobertura de Servicios' : 'Service Coverage'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
-            {isColombia ? '¿Qué servicios ofreces y dónde?' : 'What services do you offer and where?'}
+            {es ? '¿Qué servicios ofreces y dónde?' : 'What services do you offer and where?'}
           </Text>
         </View>
 
         <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
-          {isColombia ? 'Tipo de Servicio' : 'Service Type'}
+          {es ? 'Tipo de Servicio' : 'Service Type'}
         </Text>
         <View style={{ flexDirection: 'row', gap: 10, marginBottom: 28 }}>
           {SERVICE_TYPES.map((t) => {
@@ -77,7 +80,7 @@ export default function CompanyStep2() {
               >
                 <Feather name={t.icon} size={20} color={active ? C.accent : C.textMuted} />
                 <Text style={{ color: active ? C.textPrimary : C.textMuted, fontSize: 12, fontFamily: active ? 'Inter_600SemiBold' : 'Inter_400Regular', marginTop: 8 }}>
-                  {isColombia ? t.labelEs : t.label}
+                  {es ? t.labelEs : t.label}
                 </Text>
               </TouchableOpacity>
             );
@@ -85,7 +88,7 @@ export default function CompanyStep2() {
         </View>
 
         <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12 }}>
-          {isColombia ? 'Áreas de Cobertura' : 'Coverage Areas'}
+          {es ? 'Áreas de Cobertura' : 'Coverage Areas'}
         </Text>
 
         {/* Search */}
@@ -99,7 +102,7 @@ export default function CompanyStep2() {
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholder={isColombia ? 'Buscar departamento...' : 'Search state...'}
+            placeholder={es ? 'Buscar departamento...' : 'Search state...'}
             placeholderTextColor={C.textMuted}
             style={{ flex: 1, color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_400Regular' }}
           />
@@ -133,7 +136,7 @@ export default function CompanyStep2() {
           })}
           {filteredStates.length === 0 && (
             <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular' }}>
-              {isColombia ? 'Sin resultados' : 'No results'}
+              {es ? 'Sin resultados' : 'No results'}
             </Text>
           )}
         </View>
@@ -141,7 +144,7 @@ export default function CompanyStep2() {
         {selected.length > 0 && (
           <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 24 }}>
             <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', marginBottom: 8 }}>
-              {selected.length} {isColombia ? (selected.length === 1 ? 'departamento seleccionado' : 'departamentos seleccionados') : (selected.length === 1 ? 'state selected' : 'states selected')}
+              {selected.length} {isColombia ? (es ? (selected.length === 1 ? 'departamento seleccionado' : 'departamentos seleccionados') : (selected.length === 1 ? 'department selected' : 'departments selected')) : (es ? (selected.length === 1 ? 'estado seleccionado' : 'estados seleccionados') : (selected.length === 1 ? 'state selected' : 'states selected'))}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
               {selected.map((s) => (
@@ -159,7 +162,7 @@ export default function CompanyStep2() {
         )}
 
         <Button
-          label={isColombia ? 'Continuar' : 'Continue'}
+          label={es ? 'Continuar' : 'Continue'}
           onPress={() => {
             mergeFormData({ serviceType, serviceAreas: selected });
             router.push({ pathname: '/(auth)/register/company/step3', params: { country } } as any);

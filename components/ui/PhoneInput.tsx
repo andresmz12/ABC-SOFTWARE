@@ -27,10 +27,6 @@ export default function PhoneInput({ label, country, value, onChange, error }: P
     onChange('');
   };
 
-  const placeholder = country === 'usa'
-    ? '+1 (555) 555-5555'
-    : phoneType === 'celular' ? '+57 300 000 0000' : '+57 (4) 222 0000';
-
   return (
     <View className="mb-4">
       {label && <Text className="text-text-main font-body-medium text-sm mb-1">{label}</Text>}
@@ -59,7 +55,6 @@ export default function PhoneInput({ label, country, value, onChange, error }: P
           className="flex-1 text-text-main font-body text-base"
           value={value}
           onChangeText={handleChange}
-          placeholder={placeholder}
           placeholderTextColor="#9CA3AF"
           keyboardType="phone-pad"
         />

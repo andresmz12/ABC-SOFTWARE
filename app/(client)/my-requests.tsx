@@ -230,7 +230,7 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 8 }} keyboardShouldPersistTaps="handled">
             <Input
               label={es ? 'Fecha (MM/DD/AAAA)' : 'Date (MM/DD/YYYY)'}
-              placeholder="MM/DD/YYYY"
+
               value={scheduledDate}
               onChangeText={(v) => { setScheduledDate(formatDateInput(v)); setDateError(''); }}
               keyboardType="numeric"
@@ -240,7 +240,7 @@ function EditModal({ job, visible, es, isColombia, onClose, onSaved }: EditModal
             />
             <Input
               label={es ? 'Hora' : 'Time'}
-              placeholder="HH:MM"
+
               value={scheduledTime}
               onChangeText={(v) => { setScheduledTime(formatTimeInput(v)); setTimeError(''); }}
               keyboardType="numeric"
@@ -983,14 +983,14 @@ function ClientDisputeModal({ job, visible, es, userId, onClose, onSubmitted }: 
           <TextInput
             value={reason}
             onChangeText={setReason}
-            placeholder={es ? 'Razón de la disputa *' : 'Reason for dispute *'}
+
             placeholderTextColor={C.textMuted}
             style={{ backgroundColor: C.surface2, borderRadius: 10, padding: 14, color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_400Regular', marginBottom: 12, borderWidth: 1, borderColor: C.line }}
           />
           <TextInput
             value={description}
             onChangeText={setDescription}
-            placeholder={es ? 'Descripción adicional (opcional)' : 'Additional description (optional)'}
+
             placeholderTextColor={C.textMuted}
             multiline
             numberOfLines={3}

@@ -173,7 +173,7 @@ export default function AdminReports() {
               {sel.status === 'submitted' && asking && (
                 <TextInput
                   value={notes} onChangeText={setNotes} multiline
-                  placeholder={es ? 'Qué debe corregir o agregar la empresa' : 'What the company should fix or add'} placeholderTextColor={C.textMuted}
+ placeholderTextColor={C.textMuted}
                   style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, minHeight: 80, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r, marginTop: 6 }}
                 />
               )}

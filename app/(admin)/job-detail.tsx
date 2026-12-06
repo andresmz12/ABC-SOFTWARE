@@ -749,7 +749,7 @@ export default function AdminJobDetail() {
             <TextInput
               value={caseDesc}
               onChangeText={setCaseDesc}
-              placeholder={es ? 'Detalles adicionales del caso...' : 'Additional case details...'}
+
               placeholderTextColor={C.textMuted}
               multiline
               numberOfLines={3}

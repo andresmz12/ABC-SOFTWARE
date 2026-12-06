@@ -38,8 +38,8 @@ export default function ProviderDocuments() {
     const role = user.role ?? 'company';
     const country = user.country ?? 'usa';
     const required = role === 'independent'
-      ? getIndependentDocs(country)
-      : getCompanyDocs(country);
+      ? getIndependentDocs(country, lang)
+      : getCompanyDocs(country, lang);
 
     setLoading(true);
     setFetchError(null);

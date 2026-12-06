@@ -317,7 +317,7 @@ export default function AdminDisputes() {
             <TextInput
               value={resolution}
               onChangeText={setResolution}
-              placeholder={es ? 'Describe cómo se resolvió la disputa...' : 'Describe how the dispute was resolved...'}
+
               placeholderTextColor={C.textMuted}
               multiline
               numberOfLines={4}

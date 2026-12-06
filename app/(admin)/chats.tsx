@@ -11,6 +11,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
 import { C } from '@/constants/theme';
+import { confirmAction, notify } from '@/lib/dialog';
 
 type RoleFilter = 'all' | 'company' | 'independent' | 'client';
 type CountryFilter = 'all' | 'usa' | 'colombia';
@@ -99,6 +100,14 @@ export default function AdminChats() {
       (companiesRes.data ?? []).forEach((r: any) => { nameMap[r.user_id] = r.company_name ?? ''; countryMap[r.user_id] = r.country ?? 'usa'; });
       (indepRes.data    ?? []).forEach((r: any) => { nameMap[r.user_id] = r.full_name   ?? ''; countryMap[r.user_id] = r.country ?? 'usa'; });
 
+      // 4b. Users without a profile row: fall back to their email, never to a raw ID
+      const missing = uniqueChats.map((c) => c.user_id).filter((id) => !nameMap[id]?.trim());
+      const emailMap: Record<string, string> = {};
+      if (missing.length) {
+        const { data: us } = await supabase.from('users').select('id, email').in('id', missing);
+        (us ?? []).forEach((u: any) => { if (u.email && !String(u.email).endsWith('@deleted.invalid')) emailMap[u.id] = u.email; });
+      }
+
       // 5. Build ChatItem list
       const allMsgs = (messagesRes.data ?? []) as any[];
       const items: ChatItem[] = uniqueChats.map((c) => {
@@ -110,7 +119,7 @@ export default function AdminChats() {
         return {
           id:              c.id,
           user_id:         c.user_id,
-          user_name:       name?.trim() || `ID: ${c.user_id.slice(0, 8)}…`,
+          user_name:       name?.trim() || emailMap[c.user_id] || (es ? 'Usuario eliminado' : 'Deleted user'),
           user_role:       c.user_type ?? 'client',
           user_country:    countryMap[c.user_id] ?? 'usa',
           last_message:    last?.content ?? (es ? 'Sin mensajes aún' : 'No messages yet'),
@@ -152,6 +161,25 @@ export default function AdminChats() {
     if (role === 'company') return 'briefcase';
     if (role === 'independent') return 'tool';
     return 'user';
+  };
+
+  const deleteChat = (item: ChatItem) => {
+    confirmAction(
+      es ? 'Eliminar conversación' : 'Delete conversation',
+      es
+        ? `Se borrará la conversación con ${item.user_name} y todos sus mensajes. No se puede deshacer.`
+        : `The conversation with ${item.user_name} and all its messages will be deleted. This cannot be undone.`,
+      es ? 'Eliminar' : 'Delete',
+      es ? 'Cancelar' : 'Cancel',
+      async () => {
+        const { data, error } = await supabase.from('chats').delete().eq('user_id', item.user_id).select('id');
+        if (error || !data?.length) {
+          notify(es ? 'No se pudo eliminar' : 'Could not delete', error?.message);
+          return;
+        }
+        setChats((prev) => prev.filter((c) => c.user_id !== item.user_id));
+      },
+    );
   };
 
   const renderItem = ({ item }: { item: ChatItem }) => (
@@ -213,6 +241,17 @@ export default function AdminChats() {
           )}
         </View>
       </View>
+
+      <TouchableOpacity
+        onPress={() => deleteChat(item)}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        accessibilityRole="button"
+        accessibilityLabel={es ? 'Eliminar conversación' : 'Delete conversation'}
+        style={{ marginLeft: 10, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: `${C.danger}12` }}
+        activeOpacity={0.7}
+      >
+        <Feather name="trash-2" size={16} color={C.danger} />
+      </TouchableOpacity>
     </TouchableOpacity>
   );
 
@@ -231,7 +270,7 @@ export default function AdminChats() {
     { key: 'independent', labelEn: 'Independents',   labelEs: 'Independientes' },
   ];
   const COUNTRY_FILTERS: { key: CountryFilter; label: string }[] = [
-    { key: 'all',      label: 'All' },
+    { key: 'all',      label: es ? 'Todos' : 'All' },
     { key: 'usa',      label: '🇺🇸 USA' },
     { key: 'colombia', label: '🇨🇴 Colombia' },
   ];

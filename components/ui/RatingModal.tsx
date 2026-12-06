@@ -138,7 +138,7 @@ export default function RatingModal({
           <TextInput
             value={comment}
             onChangeText={setComment}
-            placeholder={es ? 'Deja un comentario (opcional)...' : 'Leave a comment (optional)...'}
+
             placeholderTextColor={C.textMuted}
             style={{
               backgroundColor: C.surface2,

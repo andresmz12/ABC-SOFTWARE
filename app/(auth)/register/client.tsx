@@ -195,7 +195,7 @@ export default function ClientRegister() {
                 <Input label={es ? 'Correo' : 'Email'} value={value} onChangeText={onChange} keyboardType="email-address" autoCapitalize="none" iconName="mail" error={errors.email?.message} />
               )} />
               <Controller control={control} name="password" render={({ field: { onChange, value } }) => (
-                <Input label={es ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange} secureTextEntry iconName="lock" placeholder={es ? 'Mínimo 8 caracteres' : 'Min 8 characters'} error={errors.password?.message} />
+                <Input label={es ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange} secureTextEntry iconName="lock" error={errors.password?.message} />
               )} />
               <Controller control={control} name="phone" render={({ field: { onChange, value } }) => (
                 <Input label={es ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange} keyboardType="phone-pad" iconName="phone" error={errors.phone?.message} />

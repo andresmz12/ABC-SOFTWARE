@@ -6,6 +6,7 @@ import { C } from '@/constants/theme';
 import TabIcon from '@/components/ui/TabIcon';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
+import AppTabBar from '@/components/nav/AppTabBar';
 
 export default function EmployeeLayout() {
   const responsive = useTabsResponsive({
@@ -33,6 +34,7 @@ export default function EmployeeLayout() {
   return (
     <Tabs
       screenLayout={tabsScreenLayout}
+      tabBar={(tabProps) => <AppTabBar {...tabProps} />}
       screenOptions={{ headerShown: false, tabBarActiveTintColor: C.accent, tabBarInactiveTintColor: C.textMuted, ...responsive }}
     >
       <Tabs.Screen name="home"    options={{ title: es ? 'Mis trabajos' : 'My Jobs', tabBarIcon: ({ focused }) => <TabIcon name="briefcase" focused={focused} /> }} />

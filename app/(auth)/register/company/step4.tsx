@@ -15,13 +15,13 @@ import { C } from '@/constants/theme';
 export default function CompanyStep4() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { country, formData, reset } = useRegistrationStore();
   const { initialize } = useAuthStore();
   const isUSA = country !== 'colombia';
   const [loading, setLoading] = useState(false);
 
-  const docs = getCompanyDocs(country ?? 'usa');
+  const docs = getCompanyDocs(country ?? 'usa', lang);
 
   const handleSubmit = async () => {
     setLoading(true);

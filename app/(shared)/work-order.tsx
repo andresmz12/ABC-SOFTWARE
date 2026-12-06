@@ -546,17 +546,17 @@ export default function WorkOrderScreen() {
   const handleShare = async () => {
     try {
       await Share.share({
-        title: `Work Order ${wo.wo_number}`,
+        title: `${es ? 'Orden de Trabajo' : 'Work Order'} ${wo.wo_number}`,
         message: [
-          `Work Order: ${wo.wo_number}`,
-          `Status: ${wo.status}`,
-          `Client: ${wo.client?.full_name ?? '—'}`,
-          `Provider: ${wo.provider?.name ?? '—'}`,
-          `Service: ${wo.job?.service_type === 'commercial' ? (es ? 'Comercial' : 'Commercial') : (es ? 'Residencial' : 'Residential')}`,
-          `Location: ${[wo.job?.city, wo.job?.state].filter(Boolean).join(', ')}`,
-          `Date: ${wo.job?.scheduled_date ?? '—'}`,
-          `Client signed: ${wo.client_signed_at ? new Date(wo.client_signed_at).toLocaleString() : 'Pending'}`,
-          `Provider signed: ${wo.provider_signed_at ? new Date(wo.provider_signed_at).toLocaleString() : 'Pending'}`,
+          `${es ? 'Orden de Trabajo' : 'Work Order'}: ${wo.wo_number}`,
+          `${es ? 'Estado' : 'Status'}: ${wo.status}`,
+          `${es ? 'Cliente' : 'Client'}: ${wo.client?.full_name ?? '—'}`,
+          `${es ? 'Proveedor' : 'Provider'}: ${wo.provider?.name ?? '—'}`,
+          `${es ? 'Servicio' : 'Service'}: ${wo.job?.service_type === 'commercial' ? (es ? 'Comercial' : 'Commercial') : (es ? 'Residencial' : 'Residential')}`,
+          `${es ? 'Ubicación' : 'Location'}: ${[wo.job?.city, wo.job?.state].filter(Boolean).join(', ')}`,
+          `${es ? 'Fecha' : 'Date'}: ${wo.job?.scheduled_date ?? '—'}`,
+          `${es ? 'Firma del cliente' : 'Client signed'}: ${wo.client_signed_at ? new Date(wo.client_signed_at).toLocaleString() : (es ? 'Pendiente' : 'Pending')}`,
+          `${es ? 'Firma del proveedor' : 'Provider signed'}: ${wo.provider_signed_at ? new Date(wo.provider_signed_at).toLocaleString() : (es ? 'Pendiente' : 'Pending')}`,
         ].join('\n'),
       });
     } catch { /* cancelled */ }
@@ -576,17 +576,17 @@ export default function WorkOrderScreen() {
       ? formatCOP(wo.job.budget_cop)
       : '—';
     const clientSig = wo.client_signature
-      ? `✓ Signed — ${wo.client_signed_at ? new Date(wo.client_signed_at).toLocaleString() : ''}`
-      : 'Pending';
+      ? `✓ ${es ? 'Firmado' : 'Signed'} — ${wo.client_signed_at ? new Date(wo.client_signed_at).toLocaleString() : ''}`
+      : (es ? 'Pendiente' : 'Pending');
     const providerSig = wo.provider_signature
-      ? `✓ Signed — ${wo.provider_signed_at ? new Date(wo.provider_signed_at).toLocaleString() : ''}`
-      : 'Pending';
+      ? `✓ ${es ? 'Firmado' : 'Signed'} — ${wo.provider_signed_at ? new Date(wo.provider_signed_at).toLocaleString() : ''}`
+      : (es ? 'Pendiente' : 'Pending');
 
     const html = `<!DOCTYPE html>
-<html>
+<html lang="${es ? 'es' : 'en'}">
 <head>
   <meta charset="utf-8" />
-  <title>Work Order ${wo.wo_number}</title>
+  <title>${es ? 'Orden de Trabajo' : 'Work Order'} ${wo.wo_number}</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 40px; color: #111; }
     h1 { color: #0D1B2A; font-size: 24px; margin-bottom: 4px; }
@@ -602,33 +602,33 @@ export default function WorkOrderScreen() {
   </style>
 </head>
 <body>
-  <h1>ProVendor — Work Order</h1>
-  <div class="subtitle">#${wo.wo_number} &middot; Created ${new Date(wo.created_at).toLocaleDateString()}</div>
+  <h1>ProVendor — ${es ? 'Orden de Trabajo' : 'Work Order'}</h1>
+  <div class="subtitle">#${wo.wo_number} &middot; ${es ? 'Creada' : 'Created'} ${new Date(wo.created_at).toLocaleDateString(es ? 'es-CO' : 'en-US')}</div>
   <div class="section">
-    <div class="section-title">Service Details</div>
-    <div class="row"><span class="label">Service type</span><span class="value">${jobType}</span></div>
-    <div class="row"><span class="label">Location</span><span class="value">${location}</span></div>
-    <div class="row"><span class="label">Scheduled date</span><span class="value">${scheduledDate}</span></div>
-    ${wo.job?.scheduled_time ? `<div class="row"><span class="label">Time</span><span class="value">${wo.job.scheduled_time}</span></div>` : ''}
-    <div class="row"><span class="label">Estimated hours</span><span class="value">${wo.job?.estimated_hours ?? '—'}h</span></div>
-    <div class="row"><span class="label">Agreed price</span><span class="value">${budgetStr}</span></div>
-    ${wo.job?.description ? `<div class="row"><span class="label">Description</span><span class="value">${wo.job.description}</span></div>` : ''}
+    <div class="section-title">${es ? 'Detalles del servicio' : 'Service Details'}</div>
+    <div class="row"><span class="label">${es ? 'Tipo de servicio' : 'Service type'}</span><span class="value">${jobType}</span></div>
+    <div class="row"><span class="label">${es ? 'Ubicación' : 'Location'}</span><span class="value">${location}</span></div>
+    <div class="row"><span class="label">${es ? 'Fecha programada' : 'Scheduled date'}</span><span class="value">${scheduledDate}</span></div>
+    ${wo.job?.scheduled_time ? `<div class="row"><span class="label">${es ? 'Hora' : 'Time'}</span><span class="value">${wo.job.scheduled_time}</span></div>` : ''}
+    <div class="row"><span class="label">${es ? 'Horas estimadas' : 'Estimated hours'}</span><span class="value">${wo.job?.estimated_hours ?? '—'}h</span></div>
+    <div class="row"><span class="label">${es ? 'Precio acordado' : 'Agreed price'}</span><span class="value">${budgetStr}</span></div>
+    ${wo.job?.description ? `<div class="row"><span class="label">${es ? 'Descripción' : 'Description'}</span><span class="value">${wo.job.description}</span></div>` : ''}
   </div>
   <div class="section">
-    <div class="section-title">Client</div>
-    <div class="row"><span class="label">Name</span><span class="value">${wo.client?.full_name ?? '—'}</span></div>
-    ${wo.client?.phone ? `<div class="row"><span class="label">Phone</span><span class="value">${wo.client.phone}</span></div>` : ''}
+    <div class="section-title">${es ? 'Cliente' : 'Client'}</div>
+    <div class="row"><span class="label">${es ? 'Nombre' : 'Name'}</span><span class="value">${wo.client?.full_name ?? '—'}</span></div>
+    ${wo.client?.phone ? `<div class="row"><span class="label">${es ? 'Teléfono' : 'Phone'}</span><span class="value">${wo.client.phone}</span></div>` : ''}
   </div>
   <div class="section">
-    <div class="section-title">Provider</div>
-    <div class="row"><span class="label">Name / Company</span><span class="value">${wo.provider?.name ?? '—'}</span></div>
-    ${wo.provider?.phone ? `<div class="row"><span class="label">Phone</span><span class="value">${wo.provider.phone}</span></div>` : ''}
-    <div class="row"><span class="label">Type</span><span class="value">${wo.provider?.type === 'company' ? 'Company' : 'Independent'}</span></div>
+    <div class="section-title">${es ? 'Proveedor' : 'Provider'}</div>
+    <div class="row"><span class="label">${es ? 'Nombre / Empresa' : 'Name / Company'}</span><span class="value">${wo.provider?.name ?? '—'}</span></div>
+    ${wo.provider?.phone ? `<div class="row"><span class="label">${es ? 'Teléfono' : 'Phone'}</span><span class="value">${wo.provider.phone}</span></div>` : ''}
+    <div class="row"><span class="label">${es ? 'Tipo' : 'Type'}</span><span class="value">${wo.provider?.type === 'company' ? (es ? 'Empresa' : 'Company') : (es ? 'Independiente' : 'Independent')}</span></div>
   </div>
   <div class="section">
-    <div class="section-title">Signatures</div>
-    <div class="row"><span class="label">Client</span><span class="value ${wo.client_signature ? 'sig-ok' : 'sig-pending'}">${clientSig}</span></div>
-    <div class="row"><span class="label">Provider</span><span class="value ${wo.provider_signature ? 'sig-ok' : 'sig-pending'}">${providerSig}</span></div>
+    <div class="section-title">${es ? 'Firmas' : 'Signatures'}</div>
+    <div class="row"><span class="label">${es ? 'Cliente' : 'Client'}</span><span class="value ${wo.client_signature ? 'sig-ok' : 'sig-pending'}">${clientSig}</span></div>
+    <div class="row"><span class="label">${es ? 'Proveedor' : 'Provider'}</span><span class="value ${wo.provider_signature ? 'sig-ok' : 'sig-pending'}">${providerSig}</span></div>
   </div>
   <script>window.onload = function() { window.print(); }</script>
 </body>

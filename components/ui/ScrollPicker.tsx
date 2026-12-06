@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity, Modal, NativeSyntheticEvent, NativeScrollEvent } from 'react-native';
 import { C } from '@/constants/theme';
+import { useLang } from '@/context/LanguageContext';
 
 interface ScrollPickerProps {
   visible: boolean;
@@ -17,6 +18,8 @@ const VISIBLE_ITEMS = 5;
 export default function ScrollPicker({
   visible, title, items, selectedIndex, onConfirm, onClose,
 }: ScrollPickerProps) {
+  const { lang } = useLang();
+  const es = lang === 'es';
   const listRef = useRef<FlatList>(null);
   const [current, setCurrent] = useState(selectedIndex);
   const currentRef = useRef(selectedIndex);
@@ -48,11 +51,11 @@ export default function ScrollPicker({
           {/* Header */}
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: C.line }}>
             <TouchableOpacity onPress={onClose}>
-              <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_400Regular' }}>Cancel</Text>
+              <Text style={{ color: C.textSecondary, fontSize: 15, fontFamily: 'Inter_400Regular' }}>{es ? 'Cancelar' : 'Cancel'}</Text>
             </TouchableOpacity>
             <Text style={{ color: C.textPrimary, fontSize: 16, fontFamily: 'Inter_600SemiBold' }}>{title}</Text>
             <TouchableOpacity onPress={() => { onConfirm(currentRef.current); onClose(); }}>
-              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>Done</Text>
+              <Text style={{ color: C.accent, fontSize: 15, fontFamily: 'Inter_600SemiBold' }}>{es ? 'Listo' : 'Done'}</Text>
             </TouchableOpacity>
           </View>
 

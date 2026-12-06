@@ -6,6 +6,8 @@ import { C } from '@/constants/theme';
 import TabIcon from '@/components/ui/TabIcon';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/authStore';
+import { useLang } from '@/context/LanguageContext';
+import AppTabBar from '@/components/nav/AppTabBar';
 
 export default function ProviderLayout() {
   const responsive = useTabsResponsive({
@@ -17,6 +19,8 @@ export default function ProviderLayout() {
       paddingTop: 10,
     });
   // ── ALL hooks must be called unconditionally before any early return ──────
+  const { lang } = useLang();
+  const es = lang === 'es';
   const rootNavState = useRootNavigationState();
   const router = useRouter();
   const { user, loading } = useAuthStore();
@@ -91,6 +95,7 @@ export default function ProviderLayout() {
   return (
     <Tabs
       screenLayout={tabsScreenLayout}
+      tabBar={(tabProps) => <AppTabBar {...tabProps} />}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: C.accent,
@@ -98,25 +103,25 @@ export default function ProviderLayout() {
         ...responsive,
       }}
     >
-      <Tabs.Screen name="home"          options={{ title: 'Home',      tabBarIcon: ({ focused }) => <TabIcon name="home"          focused={focused} /> }} />
-      <Tabs.Screen name="jobs"          options={{ title: 'Jobs',      tabBarIcon: ({ focused }) => <TabIcon name="briefcase"     focused={focused} /> }} />
-      <Tabs.Screen name="my-jobs"       options={{ title: 'My Jobs',   tabBarIcon: ({ focused }) => <TabIcon name="list"          focused={focused} /> }} />
-      <Tabs.Screen name="documents"     options={{ title: 'Docs',      tabBarIcon: ({ focused }) => <TabIcon name="file-text"     focused={focused} /> }} />
-      <Tabs.Screen name="analytics"     options={{ title: 'Analytics', tabBarIcon: ({ focused }) => <TabIcon name="bar-chart-2"   focused={focused} /> }} />
+      <Tabs.Screen name="home"          options={{ title: es ? 'Inicio' : 'Home',      tabBarIcon: ({ focused }) => <TabIcon name="home"          focused={focused} /> }} />
+      <Tabs.Screen name="jobs"          options={{ title: es ? 'Trabajos' : 'Jobs',      tabBarIcon: ({ focused }) => <TabIcon name="briefcase"     focused={focused} /> }} />
+      <Tabs.Screen name="my-jobs"       options={{ title: es ? 'Mis trabajos' : 'My Jobs',   tabBarIcon: ({ focused }) => <TabIcon name="list"          focused={focused} /> }} />
+      <Tabs.Screen name="documents"     options={{ title: es ? 'Documentos' : 'Docs',      tabBarIcon: ({ focused }) => <TabIcon name="file-text"     focused={focused} /> }} />
+      <Tabs.Screen name="analytics"     options={{ title: es ? 'Analítica' : 'Analytics', tabBarIcon: ({ focused }) => <TabIcon name="bar-chart-2"   focused={focused} /> }} />
       <Tabs.Screen
         name="support"
         options={{
-          title: 'Support',
+          title: es ? 'Soporte' : 'Support',
           tabBarIcon: ({ focused }) => <TabIcon name="message-circle" focused={focused} />,
           tabBarBadge: unread > 0 ? unread : undefined,
           tabBarBadgeStyle: { backgroundColor: C.danger, fontSize: 10, minWidth: 18, height: 18, borderRadius: 9 },
         }}
       />
-      <Tabs.Screen name="profile"       options={{ title: 'Profile',   tabBarIcon: ({ focused }) => <TabIcon name="user"          focused={focused} /> }} />
+      <Tabs.Screen name="profile"       options={{ title: es ? 'Perfil' : 'Profile',   tabBarIcon: ({ focused }) => <TabIcon name="user"          focused={focused} /> }} />
       <Tabs.Screen
         name="notifications"
         options={{
-          title: 'Alerts',
+          title: es ? 'Alertas' : 'Alerts',
           tabBarIcon: ({ focused }) => <TabIcon name="bell" focused={focused} />,
           tabBarBadge: notifUnread > 0 ? notifUnread : undefined,
           tabBarBadgeStyle: { backgroundColor: C.danger, fontSize: 10, minWidth: 18, height: 18, borderRadius: 9 },

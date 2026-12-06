@@ -497,7 +497,7 @@ function RatingModal({ job, visible, es, onClose, providerId }: RatingModalProps
           <TextInput
             value={comment}
             onChangeText={setComment}
-            placeholder={es ? 'Comentario opcional...' : 'Optional comment...'}
+
             placeholderTextColor={C.textMuted}
             multiline
             numberOfLines={3}
@@ -605,14 +605,14 @@ function DisputeModal({ job, visible, es, userId, onClose, onSubmitted }: {
           <TextInput
             value={reason}
             onChangeText={setReason}
-            placeholder={es ? 'Razón de la disputa *' : 'Reason for dispute *'}
+
             placeholderTextColor={C.textMuted}
             style={{ backgroundColor: C.surface2, borderRadius: 10, padding: 14, color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_400Regular', marginBottom: 12, borderWidth: 1, borderColor: C.line }}
           />
           <TextInput
             value={description}
             onChangeText={setDescription}
-            placeholder={es ? 'Descripción adicional (opcional)' : 'Additional description (optional)'}
+
             placeholderTextColor={C.textMuted}
             multiline
             numberOfLines={3}

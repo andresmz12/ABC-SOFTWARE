@@ -7,6 +7,7 @@ import TabIcon from '@/components/ui/TabIcon';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/authStore';
 import { useLang } from '@/context/LanguageContext';
+import AppTabBar from '@/components/nav/AppTabBar';
 
 export default function AdminLayout() {
   const responsive = useTabsResponsive({
@@ -61,6 +62,7 @@ export default function AdminLayout() {
   return (
     <Tabs
       screenLayout={tabsScreenLayout}
+      tabBar={(tabProps) => <AppTabBar {...tabProps} />}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: C.accent2,
@@ -69,17 +71,17 @@ export default function AdminLayout() {
       }}
     >
       {/* 1. Dashboard */}
-      <Tabs.Screen name="dashboard"    options={{ title: 'Dashboard', tabBarIcon: ({ focused }) => <TabIcon name="grid"           focused={focused} activeColor={C.accent2} /> }} />
+      <Tabs.Screen name="dashboard"    options={{ title: es ? 'Panel' : 'Dashboard', tabBarIcon: ({ focused }) => <TabIcon name="grid"           focused={focused} activeColor={C.accent2} /> }} />
       {/* 2. Providers */}
-      <Tabs.Screen name="providers"    options={{ title: 'Providers', tabBarIcon: ({ focused }) => <TabIcon name="users"          focused={focused} activeColor={C.accent2} /> }} />
+      <Tabs.Screen name="providers"    options={{ title: es ? 'Proveedores' : 'Providers', tabBarIcon: ({ focused }) => <TabIcon name="users"          focused={focused} activeColor={C.accent2} /> }} />
       {/* 3. Jobs */}
-      <Tabs.Screen name="jobs"         options={{ title: 'Jobs',      tabBarIcon: ({ focused }) => <TabIcon name="briefcase"      focused={focused} activeColor={C.accent2} /> }} />
+      <Tabs.Screen name="jobs"         options={{ title: es ? 'Trabajos' : 'Jobs', tabBarIcon: ({ focused }) => <TabIcon name="briefcase"      focused={focused} activeColor={C.accent2} /> }} />
       {/* 4. Work Orders */}
-      <Tabs.Screen name="work-orders"  options={{ title: 'WOs',       tabBarIcon: ({ focused }) => <TabIcon name="file-text"      focused={focused} activeColor={C.accent2} /> }} />
+      <Tabs.Screen name="work-orders"  options={{ title: es ? 'Órdenes' : 'Work Orders', tabBarIcon: ({ focused }) => <TabIcon name="file-text"      focused={focused} activeColor={C.accent2} /> }} />
       <Tabs.Screen
         name="chats"
         options={{
-          title: 'Messages',
+          title: es ? 'Mensajes' : 'Messages',
           tabBarIcon: ({ focused }) => <TabIcon name="message-square" focused={focused} activeColor={C.accent2} />,
           tabBarBadge: totalUnread > 0 ? totalUnread : undefined,
           tabBarBadgeStyle: { backgroundColor: C.danger, fontSize: 10, minWidth: 18, height: 18, borderRadius: 9 },
@@ -95,7 +97,7 @@ export default function AdminLayout() {
         }}
       />
       {/* 7. Profile */}
-      <Tabs.Screen name="profile"      options={{ title: 'Profile',   tabBarIcon: ({ focused }) => <TabIcon name="user"           focused={focused} activeColor={C.accent2} /> }} />
+      <Tabs.Screen name="profile"      options={{ title: es ? 'Perfil' : 'Profile', tabBarIcon: ({ focused }) => <TabIcon name="user"           focused={focused} activeColor={C.accent2} /> }} />
 
       {/* Hidden screens */}
       <Tabs.Screen name="audit"           options={{ href: null }} />

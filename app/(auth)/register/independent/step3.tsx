@@ -7,6 +7,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
 import { C } from '@/constants/theme';
+import { useLang } from '@/context/LanguageContext';
 import { useRegistrationStore } from '@/store/registrationStore';
 
 const US_DOCS = [
@@ -29,6 +30,25 @@ const CO_DOCS = [
   { key: 'contrato_prestacion',         label: 'Contrato de Prestación de Servicios firmado', desc: 'Descarga la plantilla, firma y sube' },
 ];
 
+const ES_TEXT: Record<string, [string, string]> = {
+  identity_selfie: ['🤳 Selfie con documento de identidad', 'Foto sosteniendo tu documento junto a tu rostro — requerida para verificar tu identidad'],
+  w9: ['Formulario W-9', 'Requerido para reportes de impuestos en EE. UU.'],
+  gov_id_front: ['Identificación oficial — Frente', 'Frente de la licencia de conducir o pasaporte'],
+  gov_id_back: ['Identificación oficial — Reverso', 'Reverso de la licencia de conducir o pasaporte'],
+  background_check: ['Autorización de antecedentes', 'Autorización para la verificación de antecedentes'],
+  contractor_agreement: ['Contrato de contratista', 'Términos del contratista independiente'],
+};
+const EN_TEXT: Record<string, [string, string]> = {
+  identity_selfie: ['🤳 Selfie with ID', 'Photo holding your ID next to your face — required for identity verification'],
+  cedula_front: ['National ID (Cédula) — Front', 'Identity document (front)'],
+  cedula_back: ['National ID (Cédula) — Back', 'Identity document (back)'],
+  rut_personal: ['Personal RUT', 'Tax registry issued by the DIAN'],
+  antecedentes_judiciales: ['Criminal Record Certificate', 'Issued by the National Police (policia.gov.co)'],
+  antecedentes_disciplinarios: ['Disciplinary Record Certificate', 'Issued by the Attorney General’s Office (Procuraduría)'],
+  antecedentes_fiscales: ['Fiscal Record Certificate', 'Issued by the Comptroller General (Contraloría)'],
+  contrato_prestacion: ['Signed Service Agreement', 'Download the template, sign it and upload'],
+};
+
 type DocDef = { key: string; label: string; desc: string; required?: boolean };
 type DocFile = { name: string; uri: string; mimeType: string; size?: number };
 
@@ -37,7 +57,12 @@ export default function IndependentStep3() {
   const insets = useSafeAreaInsets();
   const { country = 'usa' } = useLocalSearchParams<{ country?: string }>();
   const isColombia = country === 'colombia';
-  const DOCS = isColombia ? CO_DOCS : US_DOCS;
+  const { lang } = useLang();
+  const es = lang === 'es';
+  const DOCS: DocDef[] = (isColombia ? CO_DOCS : US_DOCS).map((d) => {
+    const o = (isColombia ? (es ? null : EN_TEXT) : (es ? ES_TEXT : null))?.[d.key];
+    return o ? { ...d, label: o[0], desc: o[1] } : d;
+  });
   const { mergeFormData } = useRegistrationStore();
 
   const [uploaded, setUploaded] = useState<Record<string, DocFile>>({});
@@ -63,8 +88,8 @@ export default function IndependentStep3() {
       }));
     } catch (e: any) {
       Alert.alert(
-        isColombia ? 'Error' : 'Error',
-        e.message ?? (isColombia ? 'No se pudo seleccionar el archivo.' : 'Could not select file.'),
+        es ? 'Error' : 'Error',
+        e.message ?? (es ? 'No se pudo seleccionar el archivo.' : 'Could not select file.'),
       );
     } finally {
       setUploading(null);
@@ -87,17 +112,17 @@ export default function IndependentStep3() {
         <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: insets.top + 8, paddingBottom: 8 }}>
           <Feather name="chevron-left" size={20} color={C.textPrimary} />
           <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_400Regular', marginLeft: 4 }}>
-            {isColombia ? 'Atrás' : 'Back'}
+            {es ? 'Atrás' : 'Back'}
           </Text>
         </TouchableOpacity>
 
         <View style={{ paddingTop: 8, paddingBottom: 8 }}>
           <StepProgressBar current={3} total={4} />
           <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
-            {isColombia ? 'Documentos' : 'Documents'}
+            {es ? 'Documentos' : 'Documents'}
           </Text>
           <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6, marginBottom: 20 }}>
-            {isColombia
+            {es
               ? 'Sube los documentos para verificación de identidad'
               : 'Upload documents for identity verification'}
           </Text>
@@ -106,7 +131,7 @@ export default function IndependentStep3() {
           <View style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 16, marginBottom: 20 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 }}>
               <Text style={{ color: C.textSecondary, fontSize: 13, fontFamily: 'Inter_400Regular' }}>
-                {isColombia ? 'Progreso de carga' : 'Upload progress'}
+                {es ? 'Progreso de carga' : 'Upload progress'}
               </Text>
               <Text style={{ color: uploadedCount === DOCS.length ? C.success : C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
                 {uploadedCount}/{DOCS.length}
@@ -163,7 +188,7 @@ export default function IndependentStep3() {
                     {isRequired && (
                       <View style={{ backgroundColor: '#FFF7ED', borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2, borderWidth: 1, borderColor: '#F97316' }}>
                         <Text style={{ color: '#C2410C', fontSize: 10, fontFamily: 'Inter_700Bold' }}>
-                          {isColombia ? 'REQUERIDO' : 'REQUIRED'}
+                          {es ? 'REQUERIDO' : 'REQUIRED'}
                         </Text>
                       </View>
                     )}
@@ -207,8 +232,8 @@ export default function IndependentStep3() {
                     />
                     <Text style={{ color: isUploaded ? C.success : C.accent, fontSize: 13, fontFamily: 'Inter_600SemiBold' }}>
                       {isUploaded
-                        ? (isColombia ? 'Reemplazar' : 'Replace')
-                        : (isColombia ? 'Seleccionar Archivo' : 'Select File')}
+                        ? (es ? 'Reemplazar' : 'Replace')
+                        : (es ? 'Seleccionar Archivo' : 'Select File')}
                     </Text>
                   </>
                 )}
@@ -221,7 +246,7 @@ export default function IndependentStep3() {
         <View style={{ backgroundColor: C.surface2, borderRadius: 12, padding: 14, marginBottom: 16, flexDirection: 'row' }}>
           <Feather name="info" size={14} color={C.textMuted} style={{ marginRight: 8, marginTop: 1 }} />
           <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_400Regular', flex: 1, lineHeight: 18 }}>
-            {isColombia
+            {es
               ? 'Los documentos se subirán de forma segura al crear tu cuenta. Formatos aceptados: PDF e imágenes.'
               : 'Documents are uploaded securely when your account is created. Accepted formats: PDF and images.'}
           </Text>
@@ -229,13 +254,13 @@ export default function IndependentStep3() {
 
         <View style={{ marginTop: 4, marginBottom: 40 }}>
           <Button
-            label={isColombia ? 'Continuar' : 'Continue'}
+            label={es ? 'Continuar' : 'Continue'}
             onPress={handleContinue}
             disabled={!uploaded['identity_selfie']}
           />
           {!uploaded['identity_selfie'] && (
             <Text style={{ color: '#C2410C', fontSize: 12, fontFamily: 'Inter_400Regular', textAlign: 'center', marginTop: 8 }}>
-              {isColombia
+              {es
                 ? '📸 La selfie con tu documento de identidad es obligatoria para continuar'
                 : '📸 The selfie with your ID is required to continue'}
             </Text>

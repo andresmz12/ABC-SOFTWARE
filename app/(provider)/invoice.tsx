@@ -190,18 +190,18 @@ export default function ProviderInvoice() {
                 <View key={i} style={{ backgroundColor: C.surface, borderRadius: 12, borderWidth: 1, borderColor: C.line, padding: 12, marginBottom: 10 }}>
                   <TextInput
                     style={input} value={l.description} onChangeText={(t) => setLine(i, { description: t })}
-                    placeholder={es ? 'Descripción' : 'Description'} placeholderTextColor={C.textMuted} multiline
+ placeholderTextColor={C.textMuted} multiline
                   />
                   <View style={{ flexDirection: 'row', gap: 10, marginTop: 8, alignItems: 'center' }}>
                     <TextInput
                       style={[input, { flex: 1 }]} value={l.quantity} keyboardType="decimal-pad"
                       onChangeText={(t) => setLine(i, { quantity: t })}
-                      placeholder={es ? 'Cant.' : 'Qty'} placeholderTextColor={C.textMuted}
+ placeholderTextColor={C.textMuted}
                     />
                     <TextInput
                       style={[input, { flex: 2 }]} value={l.unit_price} keyboardType="decimal-pad"
                       onChangeText={(t) => setLine(i, { unit_price: t })}
-                      placeholder={es ? 'Precio unitario' : 'Unit price'} placeholderTextColor={C.textMuted}
+ placeholderTextColor={C.textMuted}
                     />
                     <TouchableOpacity
                       onPress={() => setLines((ls) => ls.filter((_, idx) => idx !== i))}
@@ -228,7 +228,7 @@ export default function ProviderInvoice() {
               <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 14, marginBottom: 6 }}>{es ? 'Notas' : 'Notes'}</Text>
               <TextInput
                 style={[input, { minHeight: 70, textAlignVertical: 'top' }]} value={notes} onChangeText={setNotes}
-                multiline placeholder={es ? 'Opcional' : 'Optional'} placeholderTextColor={C.textMuted}
+                multiline placeholderTextColor={C.textMuted}
               />
 
               <View style={{ backgroundColor: C.surface, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 14, marginTop: 16 }}>

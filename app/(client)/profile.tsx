@@ -342,7 +342,7 @@ export default function ClientProfile() {
                 value={editName}
                 onChangeText={setEditName}
                 iconName="user"
-                placeholder={es ? 'Tu nombre' : 'Your name'}
+
               />
               <Input
                 label={es ? 'Teléfono' : 'Phone'}

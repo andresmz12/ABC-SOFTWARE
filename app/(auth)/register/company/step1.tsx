@@ -10,6 +10,7 @@ import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
 import LocationSelector from '@/components/ui/LocationSelector';
 import { C } from '@/constants/theme';
+import { useLang } from '@/context/LanguageContext';
 import { useRegistrationStore } from '@/store/registrationStore';
 import type { Country } from '@/types';
 
@@ -35,6 +36,8 @@ export default function CompanyStep1() {
   const insets = useSafeAreaInsets();
   const { country = 'usa' } = useLocalSearchParams<{ country?: string }>();
   const isColombia = country === 'colombia';
+  const { lang } = useLang();
+  const es = lang === 'es';
   const { setCountry, mergeFormData } = useRegistrationStore();
 
   const { control, handleSubmit, setValue, watch, formState: { errors } } = useForm<FormData>({
@@ -58,39 +61,39 @@ export default function CompanyStep1() {
           <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: insets.top + 8, paddingBottom: 8 }}>
             <Feather name="chevron-left" size={20} color={C.textPrimary} />
             <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_400Regular', marginLeft: 4 }}>
-              {isColombia ? 'Atrás' : 'Back'}
+              {es ? 'Atrás' : 'Back'}
             </Text>
           </TouchableOpacity>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
             <Text style={{ fontSize: 16 }}>{isColombia ? '🇨🇴' : '🇺🇸'}</Text>
             <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_500Medium', marginLeft: 6 }}>
-              {isColombia ? 'Colombia · COP' : 'United States · USD'}
+              {isColombia ? 'Colombia · COP' : (es ? 'Estados Unidos · USD' : 'United States · USD')}
             </Text>
           </View>
 
           <View style={{ paddingTop: 4, paddingBottom: 24 }}>
             <StepProgressBar current={1} total={4} />
             <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
-              {isColombia ? 'Información de la Empresa' : 'Business Information'}
+              {es ? 'Información de la Empresa' : 'Business Information'}
             </Text>
             <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
-              {isColombia ? 'Cuéntanos sobre tu empresa de limpieza' : 'Tell us about your cleaning company'}
+              {es ? 'Cuéntanos sobre tu empresa de limpieza' : 'Tell us about your cleaning company'}
             </Text>
           </View>
 
           <Controller control={control} name="companyName" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Razón Social' : 'Company Name'} value={value} onChangeText={onChange}
-              iconName="briefcase" placeholder={isColombia ? 'Limpieza Total SAS' : 'CleanPro Services LLC'}
+            <Input label={es ? 'Razón Social' : 'Company Name'} value={value} onChangeText={onChange}
+              iconName="briefcase"
               error={errors.companyName?.message} />
           )} />
           <Controller control={control} name="taxId" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'NIT' : 'EIN'} value={value} onChangeText={onChange}
-              iconName="hash" placeholder={isColombia ? '900.123.456-7' : 'XX-XXXXXXX'}
+            <Input label={es ? 'NIT' : 'EIN'} value={value} onChangeText={onChange}
+              iconName="hash"
               error={errors.taxId?.message} />
           )} />
           <Controller control={control} name="phone" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange}
+            <Input label={es ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange}
               keyboardType="phone-pad" iconName="phone"
 
               error={errors.phone?.message} />
@@ -101,17 +104,17 @@ export default function CompanyStep1() {
  error={errors.email?.message} />
           )} />
           <Controller control={control} name="password" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange}
+            <Input label={es ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange}
               secureTextEntry iconName="lock"
-              placeholder={isColombia ? 'Mínimo 8 caracteres' : 'Min 8 characters'}
+
               error={errors.password?.message} />
           )} />
 
           <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12, marginTop: 8 }}>
-            {isColombia ? 'Dirección Comercial' : 'Business Address'}
+            {es ? 'Dirección Comercial' : 'Business Address'}
           </Text>
           <Controller control={control} name="address" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Dirección' : 'Street Address'} value={value} onChangeText={onChange}
+            <Input label={es ? 'Dirección' : 'Street Address'} value={value} onChangeText={onChange}
               iconName="map-pin"
               error={errors.address?.message} />
           )} />
@@ -124,18 +127,18 @@ export default function CompanyStep1() {
             onCityChange={(c) => setValue('city', c, { shouldValidate: true })}
             stateError={errors.stateOrDept?.message}
             cityError={errors.city?.message}
-            es={isColombia}
+            es={es}
           />
 
           <Controller control={control} name="zip" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Código Postal' : 'ZIP Code'} value={value} onChangeText={onChange}
+            <Input label={es ? 'Código Postal' : 'ZIP Code'} value={value} onChangeText={onChange}
               keyboardType="number-pad" iconName="hash"
 
               error={errors.zip?.message} />
           )} />
 
           <View style={{ marginTop: 8, marginBottom: 40 }}>
-            <Button label={isColombia ? 'Continuar' : 'Continue'} onPress={handleSubmit(onNext)} />
+            <Button label={es ? 'Continuar' : 'Continue'} onPress={handleSubmit(onNext)} />
           </View>
         </View>
       </ScrollView>

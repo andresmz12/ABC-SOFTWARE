@@ -10,6 +10,7 @@ import Button from '@/components/ui/Button';
 import StepProgressBar from '@/components/ui/StepProgressBar';
 import LocationSelector from '@/components/ui/LocationSelector';
 import { C } from '@/constants/theme';
+import { useLang } from '@/context/LanguageContext';
 import { useRegistrationStore } from '@/store/registrationStore';
 import type { Country } from '@/types';
 
@@ -62,6 +63,8 @@ export default function IndependentStep1() {
   const insets = useSafeAreaInsets();
   const { country = 'usa' } = useLocalSearchParams<{ country?: string }>();
   const isColombia = country === 'colombia';
+  const { lang } = useLang();
+  const es = lang === 'es';
   const { setCountry, mergeFormData } = useRegistrationStore();
 
   const { control, handleSubmit, setValue, watch, setError, formState: { errors } } = useForm<FormData>({
@@ -75,7 +78,7 @@ export default function IndependentStep1() {
     const isoDob = parseDob(data.dateOfBirth, isColombia);
     if (!isoDob) {
       setError('dateOfBirth', {
-        message: isColombia
+        message: es
           ? 'Fecha inválida. Usa DD/MM/AAAA y debe ser pasada.'
           : 'Invalid date. Use MM/DD/YYYY and must be in the past.',
       });
@@ -94,47 +97,47 @@ export default function IndependentStep1() {
           <TouchableOpacity onPress={() => router.back()} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: insets.top + 8, paddingBottom: 8 }}>
             <Feather name="chevron-left" size={20} color={C.textPrimary} />
             <Text style={{ color: C.textPrimary, fontSize: 15, fontFamily: 'Inter_400Regular', marginLeft: 4 }}>
-              {isColombia ? 'Atrás' : 'Back'}
+              {es ? 'Atrás' : 'Back'}
             </Text>
           </TouchableOpacity>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
             <Text style={{ fontSize: 16 }}>{isColombia ? '🇨🇴' : '🇺🇸'}</Text>
             <Text style={{ color: C.textMuted, fontSize: 12, fontFamily: 'Inter_500Medium', marginLeft: 6 }}>
-              {isColombia ? 'Colombia · COP' : 'United States · USD'}
+              {isColombia ? 'Colombia · COP' : (es ? 'Estados Unidos · USD' : 'United States · USD')}
             </Text>
           </View>
 
           <View style={{ paddingTop: 4, paddingBottom: 24 }}>
             <StepProgressBar current={1} total={4} />
             <Text style={{ color: C.textPrimary, fontSize: 26, fontFamily: 'Inter_700Bold', letterSpacing: -0.5 }}>
-              {isColombia ? 'Información Personal' : 'Personal Information'}
+              {es ? 'Información Personal' : 'Personal Information'}
             </Text>
             <Text style={{ color: C.textMuted, fontSize: 14, fontFamily: 'Inter_400Regular', marginTop: 6 }}>
-              {isColombia ? 'Cuéntanos sobre ti' : 'Tell us about yourself'}
+              {es ? 'Cuéntanos sobre ti' : 'Tell us about yourself'}
             </Text>
           </View>
 
           <Controller control={control} name="fullName" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Nombre Completo' : 'Full Name'} value={value} onChangeText={onChange} iconName="user"
+            <Input label={es ? 'Nombre Completo' : 'Full Name'} value={value} onChangeText={onChange} iconName="user"
  error={errors.fullName?.message} />
           )} />
 
           <Controller control={control} name="dateOfBirth" render={({ field: { onChange, value } }) => (
             <Input
-              label={isColombia ? 'Fecha de Nacimiento' : 'Date of Birth'}
+              label={(es ? 'Fecha de Nacimiento' : 'Date of Birth') + (isColombia ? ' (DD/MM/' + (es ? 'AAAA' : 'YYYY') + ')' : ' (MM/DD/' + (es ? 'AAAA' : 'YYYY') + ')')}
               value={value}
               onChangeText={(text) => onChange(formatDob(text))}
               iconName="calendar"
               keyboardType="numeric"
               maxLength={10}
-              placeholder={isColombia ? 'DD/MM/AAAA' : 'MM/DD/YYYY'}
+
               error={errors.dateOfBirth?.message}
             />
           )} />
 
           <Controller control={control} name="phone" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange} iconName="phone" keyboardType="phone-pad"
+            <Input label={es ? 'Teléfono' : 'Phone'} value={value} onChangeText={onChange} iconName="phone" keyboardType="phone-pad"
  error={errors.phone?.message} />
           )} />
           <Controller control={control} name="email" render={({ field: { onChange, value } }) => (
@@ -142,15 +145,15 @@ export default function IndependentStep1() {
  error={errors.email?.message} />
           )} />
           <Controller control={control} name="password" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange} iconName="lock" secureTextEntry
-              placeholder={isColombia ? 'Mínimo 8 caracteres' : 'Min 8 characters'} error={errors.password?.message} />
+            <Input label={es ? 'Contraseña' : 'Password'} value={value} onChangeText={onChange} iconName="lock" secureTextEntry
+ error={errors.password?.message} />
           )} />
 
           <Text style={{ color: C.textSecondary, fontSize: 11, fontFamily: 'Inter_600SemiBold', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 12, marginTop: 8 }}>
-            {isColombia ? 'Dirección de Residencia' : 'Home Address'}
+            {es ? 'Dirección de Residencia' : 'Home Address'}
           </Text>
           <Controller control={control} name="address" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Dirección' : 'Street Address'} value={value} onChangeText={onChange} iconName="map-pin"
+            <Input label={es ? 'Dirección' : 'Street Address'} value={value} onChangeText={onChange} iconName="map-pin"
  error={errors.address?.message} />
           )} />
 
@@ -162,16 +165,16 @@ export default function IndependentStep1() {
             onCityChange={(c) => setValue('city', c, { shouldValidate: true })}
             stateError={errors.state?.message}
             cityError={errors.city?.message}
-            es={isColombia}
+            es={es}
           />
 
           <Controller control={control} name="zip" render={({ field: { onChange, value } }) => (
-            <Input label={isColombia ? 'Código Postal' : 'ZIP Code'} value={value} onChangeText={onChange} iconName="hash" keyboardType="number-pad"
+            <Input label={es ? 'Código Postal' : 'ZIP Code'} value={value} onChangeText={onChange} iconName="hash" keyboardType="number-pad"
  error={errors.zip?.message} />
           )} />
 
           <View style={{ marginTop: 8, marginBottom: 40 }}>
-            <Button label={isColombia ? 'Continuar' : 'Continue'} onPress={handleSubmit(onNext)} />
+            <Button label={es ? 'Continuar' : 'Continue'} onPress={handleSubmit(onNext)} />
           </View>
         </View>
       </ScrollView>

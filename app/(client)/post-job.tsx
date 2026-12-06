@@ -611,7 +611,7 @@ function PostJobForm() {
           <View>
             <Input
               label={es ? 'Fecha (MM/DD/AAAA)' : 'Date (MM/DD/YYYY)'}
-              placeholder="MM/DD/YYYY"
+
               value={scheduledDate}
               onChangeText={(v) => { setScheduledDate(formatDateInput(v)); setDateError(''); }}
               keyboardType="numeric"
@@ -621,7 +621,7 @@ function PostJobForm() {
             />
             <Input
               label={es ? 'Hora' : 'Time'}
-              placeholder="HH:MM"
+
               value={scheduledTime}
               onChangeText={(v) => { setScheduledTime(formatTimeInput(v)); setTimeError(''); }}
               keyboardType="numeric"

@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useLang } from '@/context/LanguageContext';
 import {
   View, Text, TouchableOpacity, Modal, FlatList,
   TextInput, SafeAreaView, TouchableWithoutFeedback,
@@ -21,8 +22,10 @@ interface Props {
 }
 
 export default function SelectDropdown({
-  label, placeholder = 'Select...', options, value, onChange, error, searchable = false, disabled = false,
+  label, placeholder, options, value, onChange, error, searchable = false, disabled = false,
 }: Props) {
+  const { lang } = useLang();
+  const es = lang === 'es';
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -48,7 +51,7 @@ export default function SelectDropdown({
         className={`flex-row items-center justify-between bg-white border rounded-xl px-4 h-12 ${error ? 'border-danger' : 'border-gray-200'} ${disabled ? 'opacity-50' : ''}`}
       >
         <Text className={`font-body text-base flex-1 ${selected ? 'text-text-main' : 'text-gray-400'}`} numberOfLines={1}>
-          {selected ? selected.label : placeholder}
+          {selected ? selected.label : (placeholder ?? (es ? 'Seleccionar...' : 'Select...'))}
         </Text>
         <Text className="text-gray-400 text-xs ml-2">▼</Text>
       </TouchableOpacity>
@@ -68,7 +71,7 @@ export default function SelectDropdown({
                       <TextInput
                         value={query}
                         onChangeText={setQuery}
-                        placeholder="Search..."
+                        placeholder={es ? 'Buscar...' : 'Search...'}
                         placeholderTextColor="#9CA3AF"
                         className="flex-1 font-body text-sm text-text-main"
                         autoFocus
@@ -93,7 +96,7 @@ export default function SelectDropdown({
                   )}
                   ListEmptyComponent={
                     <View className="py-8 items-center">
-                      <Text className="text-text-muted font-body">No results found</Text>
+                      <Text className="text-text-muted font-body">{es ? 'Sin resultados' : 'No results found'}</Text>
                     </View>
                   }
                 />

@@ -353,7 +353,7 @@ export default function AdminTeam() {
               <TextInput
                 value={formPassword}
                 onChangeText={setFormPassword}
-                placeholder={es ? 'Mínimo 8 caracteres' : 'Min 8 characters'}
+
                 placeholderTextColor={C.textMuted}
                 secureTextEntry={!showPassword}
                 style={{ flex: 1, color: C.textPrimary, fontSize: 14, fontFamily: 'Inter_400Regular' }}

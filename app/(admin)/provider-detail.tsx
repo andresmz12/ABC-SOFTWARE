@@ -541,7 +541,7 @@ export default function ProviderDetail() {
               <TextInput
                 value={rejectReason}
                 onChangeText={setRejectReason}
-                placeholder={es ? 'Motivo del rechazo (opcional)...' : 'Reason for rejection (optional)...'}
+
                 placeholderTextColor={C.textMuted}
                 multiline
                 numberOfLines={3}

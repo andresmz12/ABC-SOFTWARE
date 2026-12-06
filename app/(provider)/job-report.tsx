@@ -231,7 +231,7 @@ export default function JobReportScreen() {
           <Text style={{ color: C.textPrimary, fontFamily: F.s, fontSize: 15, marginTop: 6, marginBottom: 8 }}>{es ? 'Resumen del trabajo' : 'Work summary'}</Text>
           <TextInput
             value={summary} onChangeText={(v) => { summaryDirty.current = true; setSummary(v); }} editable={editable} multiline
-            placeholder={es ? 'Describe lo que se hizo en el trabajo…' : 'Describe the work that was done…'} placeholderTextColor={C.textMuted}
+ placeholderTextColor={C.textMuted}
             style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, minHeight: 100, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r, fontSize: 14, marginBottom: 16 }}
           />
 

@@ -672,7 +672,7 @@ export default function ProviderProfile() {
                 value={editName}
                 onChangeText={setEditName}
                 iconName={user?.role === 'company' ? 'briefcase' : 'user'}
-                placeholder={user?.role === 'company' ? (es ? 'Tu empresa' : 'Your company') : (es ? 'Tu nombre' : 'Your name')}
+
               />
               <Input
                 label={es ? 'Teléfono' : 'Phone'}

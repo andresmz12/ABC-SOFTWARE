@@ -1,3 +1,4 @@
+import { getLocales } from 'expo-localization';
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { storage } from '@/lib/storage';
 import en from '../locales/en.json';
@@ -25,7 +26,13 @@ const LangContext = createContext<LangContextType>({
 });
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>('en');
+  // First visit: follow the device / browser language (Spanish speakers get Spanish).
+  const [lang, setLangState] = useState<Lang>(() => {
+    try {
+      const code = getLocales()[0]?.languageCode ?? (globalThis as any).navigator?.language ?? '';
+      return String(code).toLowerCase().startsWith('es') ? 'es' : 'en';
+    } catch { return 'en'; }
+  });
 
   const setLang = useCallback((newLang: Lang) => {
     setLangState(newLang);

@@ -113,7 +113,7 @@ export default function AddEntryModal({ visible, jobId, es, authorId, authorName
 
             <TextInput
               value={note} onChangeText={setNote} multiline maxLength={2000}
-              placeholder={es ? 'Qué se hizo, observaciones…' : 'What was done, observations…'}
+
               placeholderTextColor={C.textMuted}
               style={{ borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, minHeight: 90, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r, fontSize: 14, marginBottom: 14 }}
             />

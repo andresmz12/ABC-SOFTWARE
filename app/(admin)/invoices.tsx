@@ -201,7 +201,7 @@ export default function AdminInvoices() {
                 <View style={{ marginTop: 14 }}>
                   <TextInput
                     value={reason} onChangeText={setReason} multiline
-                    placeholder={es ? 'Motivo del rechazo (el proveedor lo verá)' : 'Reason (the provider will see it)'}
+
                     placeholderTextColor={C.textMuted}
                     style={{ backgroundColor: C.surface, borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 12, minHeight: 80, textAlignVertical: 'top', color: C.textPrimary, fontFamily: F.r }}
                   />

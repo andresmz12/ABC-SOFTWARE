@@ -790,8 +790,8 @@ export default function AdminNewJobScreen() {
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 20 }}>
             <Text style={{ color: C.textMuted, fontSize: 13, fontFamily: 'Inter_400Regular', lineHeight: 19, marginBottom: 16 }}>
               {es
-                ? 'Un cliente que manejas tú (por ejemplo una cadena). No tiene usuario ni contraseña: tú recibes las ofertas y las aceptas por él.'
-                : 'A client you run yourself (e.g. a retail chain). It has no login: you receive the offers and accept them for it.'}
+                ? 'Un cliente que manejas tú. No tiene usuario ni contraseña: tú recibes las ofertas y las aceptas por él.'
+                : 'A client you run yourself. It has no login: you receive the offers and accept them for it.'}
             </Text>
             <Field label={es ? 'Nombre *' : 'Name *'}>
               <TextInput value={ncName} onChangeText={setNcName} style={inputStyle()} placeholderTextColor={C.textMuted} />

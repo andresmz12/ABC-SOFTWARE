@@ -2,6 +2,7 @@ import { View, Text } from 'react-native';
 import Input from '@/components/ui/Input';
 import SelectDropdown from '@/components/ui/SelectDropdown';
 import { US_STATES } from '@/lib/countryData';
+import { useLang } from '@/context/LanguageContext';
 
 export interface USAddressValue {
   street: string;
@@ -20,35 +21,37 @@ interface Props {
 const stateOptions = US_STATES.map((s) => ({ label: s.name, value: s.code }));
 
 export default function USAddressBlock({ values, onChange, errors }: Props) {
+  const { lang } = useLang();
+  const es = lang === 'es';
   const set = (field: keyof USAddressValue) => (val: string) =>
     onChange({ ...values, [field]: val });
 
   return (
     <View>
       <Input
-        label="Street Address"
+        label={es ? 'Dirección' : 'Street Address'}
 
         value={values.street}
         onChangeText={set('street')}
         error={errors?.street}
       />
       <Input
-        label="City"
+        label={es ? 'Ciudad' : 'City'}
         value={values.city}
         onChangeText={set('city')}
         error={errors?.city}
       />
       <SelectDropdown
-        label="State"
+        label={es ? 'Estado' : 'State'}
         options={stateOptions}
         value={values.state}
         onChange={set('state')}
-        placeholder="Select state..."
+        placeholder={es ? 'Seleccionar estado...' : 'Select state...'}
         searchable
         error={errors?.state}
       />
       <Input
-        label="ZIP Code"
+        label={es ? 'Código postal (ZIP)' : 'ZIP Code'}
 
         value={values.zip}
         onChangeText={set('zip')}
@@ -56,7 +59,7 @@ export default function USAddressBlock({ values, onChange, errors }: Props) {
         error={errors?.zip}
       />
       <Input
-        label="County (optional)"
+        label={es ? 'Condado (opcional)' : 'County (optional)'}
 
         value={values.county ?? ''}
         onChangeText={set('county')}
